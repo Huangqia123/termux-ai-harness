@@ -104,7 +104,7 @@ Android / Linux / Windows / macOS / 网页版，同一套 renderer，同一套�
 
 | 平台 | 文件 | 说明 |
 | :--- | :--- | :--- |
-| 🤖 **Android** | `TermuxAIHarness-x.y.z-android.apk` | 约 44 KB 的 WebView 壳，要求 Android 7.0+（API 24）。装完打开即用，模型与 `llama-server` 需自备 |
+| 🤖 **Android** | `TermuxAIHarness-x.y.z-android.apk` | 约 13 MB，已内嵌 `llama-server`（90 KB 启动器 + 9 个运行时库）。要求 Android 7.0+（API 24），装完打开自动解压引擎；模型需自备，放进 `files/models` 后启动 |
 | 🐧 **Linux** | `TermuxAIHarness-x.y.z-linux-x86_64.AppImage` | 约 100 MB，`chmod +x` 后双击运行，无需安装依赖 |
 | 🪟 **Windows** | `TermuxAIHarness-x.y.z-win-x64.zip` | 约 100 MB，解压即用；仓库根目录的 `windows/install.ps1` 可做开始菜单快捷方式 |
 | 🍎 **macOS** | `TermuxAIHarness-x.y.z-mac-arm64.zip` / `-mac-x64.zip` | Apple 芯片与 Intel 双包。未签名，首次打开需右键 → 打开 |
@@ -113,7 +113,7 @@ Android / Linux / Windows / macOS / 网页版，同一套 renderer，同一套�
 校验示例：
 
 ```bash
-sha256sum -c SHA256SUMS-1.5.0.txt
+sha256sum -c SHA256SUMS-1.6.5.txt
 ```
 
 ## 🚀 快速开始
