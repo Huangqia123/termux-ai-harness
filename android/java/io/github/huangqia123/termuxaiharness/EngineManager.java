@@ -167,6 +167,52 @@ public class EngineManager {
                 ",\"model\":\"" + (m == null ? "" : m.getName()) + "\"}";
     }
 
+    /** 把用户通过系统文件选择器挑的 gguf 复制到 files/models */
+    public String importModel(android.net.Uri uri) {
+        try {
+            String name = displayName(uri);
+            if (name == null || name.length() == 0) name = "imported.gguf";
+            if (!name.toLowerCase().endsWith(".gguf")) {
+                return "{\"error\":\"只能导入 .gguf 文件，这个文件名是 " + name + "\"}";
+            }
+            File out = new File(getModelsDir(), name);
+            InputStream in = ctx.getContentResolver().openInputStream(uri);
+            if (in == null) return "{\"error\":\"读不到这个文件\"}";
+            OutputStream os = new java.io.FileOutputStream(out);
+            byte[] buf = new byte[8192];
+            int n;
+            long total = 0;
+            while ((n = in.read(buf)) > 0) {
+                os.write(buf, 0, n);
+                total += n;
+            }
+            in.close();
+            os.close();
+            Log.i(TAG, "model imported: " + name + " " + total / 1048576 + "MB");
+            return "{\"path\":\"" + out.getAbsolutePath() + "\",\"name\":\"" + name +
+                    "\",\"size\":" + total + ",\"dir\":\"" + getModelsDir().getAbsolutePath() + "\"}";
+        } catch (Exception e) {
+            Log.e(TAG, "import failed", e);
+            return "{\"error\":\"导入失败：" + String.valueOf(e.getMessage()).replace("\"", "'") + "\"}";
+        }
+    }
+
+    private String displayName(android.net.Uri uri) {
+        android.database.Cursor c = null;
+        try {
+            c = ctx.getContentResolver().query(uri, null, null, null, null);
+            if (c != null && c.moveToFirst()) {
+                int idx = c.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME);
+                if (idx >= 0) return c.getString(idx);
+            }
+        } catch (Exception ignored) {
+        } finally {
+            if (c != null) c.close();
+        }
+        String p = uri.getLastPathSegment();
+        return p == null ? "" : p;
+    }
+
     private static class Pump implements Runnable {
         private final Process p;
 

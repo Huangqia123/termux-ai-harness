@@ -493,12 +493,24 @@ $('btn-open-llama').onclick = () => {
 }
 
 $('btn-add-model').onclick = async () => {
-  const m = await window.api.addModel()
+  let m
+  try {
+    m = await window.api.addModel()
+  } catch (e) {
+    alert('导入失败：' + (e && e.message ? e.message : e))
+    return
+  }
   if (!m) return
+  if (m.error) {
+    alert(m.error)
+    return
+  }
   selected = m.path
-  state.models = state.models.concat([{ ...m, dir: '' }])
+  state.models = state.models.concat([{ ...m, dir: m.dir || '' }])
   renderModels()
   updateStart()
+  // 导入成功直接进聊天
+  if (!$('btn-start').disabled) setTimeout(start, 120)
 }
 
 

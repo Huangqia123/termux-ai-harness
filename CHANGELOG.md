@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.6.6 - 2026-11-29
+
+修「点选择本地 GGUF 没反应」这个硬 bug。
+
+- **Android 端根本没有实现导入**：`android-api.js` 里 `addModel` 直接 `return Promise.resolve(null)`，所以按钮点了跟没点一样。现在接上系统文件选择器（`ACTION_OPEN_DOCUMENT`），选完把文件复制进 App 私有目录 `files/models`，返回真实路径/大小，并自动启动引擎进入聊天
+- 导入放到后台线程做，几百 MB 的模型复制不会卡住界面
+- 选错文件类型（不是 `.gguf`）会明确提示，不再静默吞掉
+- 桌面端给 `model:add` 加了异常兜底：`dialog` 打不开时返回 `{error}`，前端弹窗告诉你原因，而不是什么都没发生
+- 桌面端返回结果补上 `dir` 字段，导入后模型列表能显示所在目录
+- 导入成功后自动拉引擎进聊天，不用再手动点第二次
+- 补 `READ_EXTERNAL_STORAGE`（仅 ≤ Android 12 生效）作为老系统兜底；Android 10+ 走 SAF 不需要这个权限
+- 版本 1.6.6 / versionCode 1066000
+
 ## v1.6.5 - 2026-11-29
 
 修 bug 版本，不动架构。

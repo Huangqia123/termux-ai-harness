@@ -35,6 +35,8 @@ public class MainActivity extends Activity {
     private WebView web;
     private android.webkit.ValueCallback<Uri[]> filePathCallback;
     private static final int REQ_FILE = 1024;
+    private static final int REQ_MODEL = 1025;
+    private boolean waitingModel = false;
     private EngineManager engine;
 
     @Override
@@ -84,6 +86,31 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == REQ_MODEL) {
+            waitingModel = false;
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                final Uri uri = data.getData();
+                try {
+                    getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                } catch (Exception ignored) {
+                }
+                new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        final String json = engine.importModel(uri);
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                jsModelResult(json);
+                            }
+                        });
+                    }
+                }).start();
+            } else {
+                jsModelResult("null");
+            }
+            return;
+        }
         if (requestCode == REQ_FILE) {
             Uri[] results = null;
             if (resultCode == RESULT_OK && data != null) {
@@ -119,6 +146,14 @@ public class MainActivity extends Activity {
     protected void onDestroy() {
         if (engine != null) engine.stop();
         super.onDestroy();
+    }
+
+    private void jsModelResult(String json) {
+        if (web != null) {
+            web.evaluateJavascript(
+                    "window.__onModelPicked&&window.__onModelPicked(" + (json == null ? "null" : json) + ")",
+                    null);
+        }
     }
 
     private static String esc(String s) {
@@ -262,6 +297,27 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 return "{\"installed\":false,\"running\":false,\"port\":8080,\"model\":\"\"}";
             }
+        }
+
+        @JavascriptInterface
+        public void pickModel() {
+            waitingModel = true;
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                    i.addCategory(Intent.CATEGORY_OPENABLE);
+                    i.setType("*/*");
+                    i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                            | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+                    try {
+                        startActivityForResult(i, REQ_MODEL);
+                    } catch (Exception e) {
+                        waitingModel = false;
+                        jsModelResult("{\"error\":\"打不开系统文件选择器\"}");
+                    }
+                }
+            });
         }
 
         @JavascriptInterface

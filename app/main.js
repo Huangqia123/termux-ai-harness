@@ -898,16 +898,22 @@ function registerIpc() {
     return downloadModel(id, win)
   })
 
-  ipcMain.handle('model:add', async () => {
-    const r = await dialog.showOpenDialog(mainWindow, {
-      title: '选择 GGUF 模型',
-      properties: ['openFile'],
-      filters: [{ name: 'GGUF', extensions: ['gguf'] }]
-    })
-    if (r.canceled || !r.filePaths.length) return null
-    const p = r.filePaths[0]
-    const st = fs.statSync(p)
-    return { path: p, name: path.basename(p), size: st.size }
+  ipcMain.handle('model:add', async (e) => {
+    try {
+      const win = BrowserWindow.fromWebContents(e.sender) || mainWindow
+      const r = await dialog.showOpenDialog(win, {
+        title: '选择 GGUF 模型',
+        buttonLabel: '导入',
+        properties: ['openFile'],
+        filters: [{ name: 'GGUF 模型', extensions: ['gguf'] }]
+      })
+      if (r.canceled || !r.filePaths.length) return null
+      const p = r.filePaths[0]
+      const st = fs.statSync(p)
+      return { path: p, name: path.basename(p), size: st.size, dir: path.dirname(p) }
+    } catch (err) {
+      return { error: '打开文件选择器失败：' + (err && err.message ? err.message : err) }
+    }
   })
 
   ipcMain.handle('engine:pick', async () => {

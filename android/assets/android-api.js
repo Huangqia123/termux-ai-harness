@@ -61,7 +61,17 @@
 
     stopEngine: function () { return Promise.resolve() },
     downloadModel: function () { return Promise.reject(new Error('Android 版请在 Termux 里下载模型（仓库里的 download-models.sh）')) },
-    addModel: function () { return Promise.resolve(null) },
+    addModel: function () {
+      return new Promise(function (resolve) {
+        if (!window.AndroidApi || !window.AndroidApi.pickModel) return resolve(null)
+        window.__onModelPicked = function (m) { resolve(m || null) }
+        try {
+          window.AndroidApi.pickModel()
+        } catch (e) {
+          resolve(null)
+        }
+      })
+    },
     pickEngine: function () { return Promise.resolve(null) },
 
     openExternal: function (url) {
