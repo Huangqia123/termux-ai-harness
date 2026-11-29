@@ -9,6 +9,7 @@
   let profiles = []
   let pendingType = 'local'
   let busy = false
+  let activeId = null
 
   const el = (tag, cls, text) => {
     const n = document.createElement(tag)
@@ -362,9 +363,98 @@
     setTimeout(poll, interval)
   }
 
-  function done() {
+  async function done() {
     if (onboard) onboard.classList.add('hidden')
+    try {
+      const r = await api.profileList()
+      profiles = r.profiles || []
+      activeId = r.active
+      if (profiles.length) mountChip()
+    } catch {}
     window.dispatchEvent(new CustomEvent('tah:profile-ready'))
+  }
+
+  /* --------------------------------------------------------- 账号入口与切换 */
+
+  function activeProfile() {
+    return profiles.find((p) => p.id === activeId) || profiles[0] || null
+  }
+
+  function mountChip() {
+    const bar = document.querySelector('.topbar')
+    if (!bar || document.getElementById('acct-chip')) return
+    const btn = el('button', 'btn tiny ghost acct-chip', '')
+    btn.id = 'acct-chip'
+    btn.type = 'button'
+    btn.title = '账号'
+    btn.onclick = () => openSwitcher()
+    const anchor = document.getElementById('btn-lang')
+    if (anchor && anchor.parentNode === bar) bar.insertBefore(btn, anchor)
+    else bar.append(btn)
+    refreshChip(btn)
+  }
+
+  function refreshChip(node) {
+    const btn = node || document.getElementById('acct-chip')
+    if (!btn) return
+    const p = activeProfile()
+    btn.textContent = p ? '👤 ' + p.name : '账号'
+  }
+
+  function openSwitcher() {
+    show()
+    renderSwitch()
+  }
+
+  function renderSwitch() {
+    busy = false
+    body().innerHTML = ''
+    body().append(el('h3', 'ob-step', '切换账号'))
+    const list = el('div', 'ob-grid')
+    for (const p of profiles) {
+      const card = el('button', p.id === activeId ? 'ob-acct is-active' : 'ob-acct')
+      card.type = 'button'
+      card.innerHTML = `<span class="ob-tag ${p.type}">${p.type === 'github' ? '联网' : '离线'}</span>
+        <h3>${p.name}</h3>
+        <p>${p.id === activeId ? '当前使用中' : '点击切换'}</p>`
+      card.onclick = () => pickProfile(p)
+      list.append(card)
+    }
+    body().append(list)
+    foot().innerHTML =
+      '<button class="ob-link" id="ob-new" type="button">+ 新建账号</button>' +
+      '<button class="ob-link" id="ob-close" type="button">关闭</button>'
+    foot().querySelector('#ob-new').onclick = renderChoose
+    foot().querySelector('#ob-close').onclick = done
+  }
+
+  async function pickProfile(p) {
+    if (p.id === activeId) return done()
+    if (p.type === 'github') {
+      await api.profileActivate(p.id)
+      return done()
+    }
+    body().innerHTML = ''
+    body().append(el('h3', 'ob-step', `切换到「${p.name}」`))
+    body().append(el('p', 'ob-hint', '本地账号要验 PIN。'))
+    const form = el('div', 'ob-form')
+    form.innerHTML = `<label>PIN<input id="ob-swpin" type="password" inputmode="numeric" maxlength="32" /></label>
+      <p class="ob-err" id="ob-swerr"></p>
+      <button class="btn primary ob-submit" id="ob-swgo" type="button">切换</button>`
+    body().append(form)
+    foot().innerHTML = '<button class="ob-link" id="ob-back3" type="button">← 返回账号列表</button>'
+    foot().querySelector('#ob-back3').onclick = renderSwitch
+
+    const err = form.querySelector('#ob-swerr')
+    form.querySelector('#ob-swgo').onclick = async () => {
+      const pin = form.querySelector('#ob-swpin').value
+      const r = await api.profileVerify({ id: p.id, pin })
+      if (!r || !r.ok) {
+        err.textContent = r && r.error === 'bad-pin' ? 'PIN 不对' : '切换失败'
+        return
+      }
+      done()
+    }
   }
 
   /* --------------------------------------------------------- 已存在账号时 */
@@ -372,10 +462,12 @@
   async function init() {
     const r = await api.profileList()
     profiles = r.profiles || []
+    activeId = r.active
     if (!profiles.length) show()
+    else mountChip()
   }
 
-  window.TAH_AUTH = { show, init }
+  window.TAH_AUTH = { show, init, openSwitcher }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init)
   else init()
 })()

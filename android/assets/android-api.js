@@ -1,8 +1,16 @@
-// Android 版 API 适配层：App 自身不跑模型，前端连接 Termux 里跑的 llama-server。
-// 全部同步定义，保证 app.js 在顶层注册 onChunk 等回调时 window.api 已存在。
+// Android 版 API 适配层：引擎（llama-server）由 App 自己内嵌并用 Java 拉起，
+// 前端连 127.0.0.1:8080。全部同步定义，保证 app.js 注册回调时 window.api 已存在。
 (function () {
   var EP = 'http://127.0.0.1:8080'
   var ALIVE = false
+
+  function engineStatus() {
+    try {
+      return JSON.parse((window.AndroidApi && window.AndroidApi.engineStatus && window.AndroidApi.engineStatus()) || '{}')
+    } catch (e) {
+      return {}
+    }
+  }
 
   function probe() {
     return fetch(EP + '/health', { cache: 'no-store' })
@@ -10,30 +18,42 @@
       .catch(function () { ALIVE = false; return false })
   }
 
+  function waitAlive(tries) {
+    return probe().then(function (ok) {
+      if (ok || tries <= 0) return ok
+      return new Promise(function (r) { setTimeout(r, 1200) }).then(function () {
+        return waitAlive(tries - 1)
+      })
+    })
+  }
+
   window.api = {
     init: function () {
+      var st = engineStatus()
       return probe().then(function (alive) {
         return {
-          engine: alive ? 'Termux llama-server @ 127.0.0.1:8080' : null,
-          models: alive
-            ? [{
-                name: 'Termux 里的本地模型',
-                size: 0,
-                dir: '127.0.0.1:8080',
-                path: 'termux-llama-server'
-              }]
+          engine: st.installed ? '内嵌 llama.cpp @ 127.0.0.1:8080' : null,
+          models: st.model
+            ? [{ name: st.model, size: 0, dir: 'files/models', path: 'local' }]
             : [],
           catalog: [],
           totalMemGB: 0,
-          cpuThreads: 0
+          cpuThreads: 0,
+          endpoint: EP
         }
       })
     },
 
     startEngine: function () {
-      return probe().then(function (alive) {
+      if (window.AndroidApi && window.AndroidApi.engineStart) window.AndroidApi.engineStart()
+      return waitAlive(8).then(function (alive) {
         if (!alive) {
-          throw new Error('没检测到 llama-server。请在 Termux 里先执行：llama-server -m 你的模型.gguf --port 8080')
+          var st = engineStatus()
+          throw new Error(
+            st.installed
+              ? '引擎已内置，但还没找到模型。把 .gguf 放进 App 的 files/models 目录再点启动。'
+              : '引擎没解压成功，重装一次 APK 试试。'
+          )
         }
         return { endpoint: EP }
       })
