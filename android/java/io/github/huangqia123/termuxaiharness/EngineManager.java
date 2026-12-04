@@ -92,20 +92,23 @@ public class EngineManager {
     public synchronized boolean installIfNeeded() {
         File nb = nativeBin();
         if (nb != null) {
+            // v1.7.5：可执行二进制与 ggml backend 由 PackageManager 解压到 nativeLibraryDir；
+            // 其余依赖（libllama*.so / libcrypto.so.3 等，名字不合 lib*.so 规则）仍从 assets 解压到 files/engine/lib。
+            this.bin = nb;
             root.mkdirs();
             lib.mkdirs();
-            // 依赖库仍从 assets 解压（只需要可读）
-            File[] libs = lib.listFiles();
-            if (libs == null || libs.length == 0) {
+            File[] have = lib.listFiles();
+            if (have == null || have.length == 0) {
                 try {
-                    lib.mkdirs();
                     copyAsset("engine/lib", lib);
+                    File[] libs = lib.listFiles();
+                    if (libs != null) for (File f : libs) f.setReadable(true, false);
                 } catch (IOException e) {
                     log("解压依赖库失败: " + e);
                 }
             }
-            this.bin = nb;
             log("引擎二进制: " + nb.getAbsolutePath());
+            log("nativeLibraryDir: " + nb.getParent());
             return true;
         }
         if (bin.exists() && bin.length() > 0) {
@@ -223,7 +226,13 @@ public class EngineManager {
             pb.redirectErrorStream(true);
             String nativeDir = ctx.getApplicationInfo().nativeLibraryDir;
             pb.environment().put("LD_LIBRARY_PATH",
-                    lib.getAbsolutePath() + (nativeDir == null ? "" : ":" + nativeDir));
+                    (nativeDir == null ? "" : nativeDir + ":") + lib.getAbsolutePath());
+            // 新版 llama.cpp 的 ggml backend 是运行时 dlopen 的（日志里的
+            // "no backends are loaded" 就是它没找到 libggml-cpu.so）。
+            // 默认只在可执行文件所在目录找，所以这里把 nativeLibraryDir 显式指出来。
+            if (nativeDir != null) {
+                pb.environment().put("GGML_BACKEND_PATH", lib.getAbsolutePath() + ":" + nativeDir);
+            }
             pb.environment().put("TMPDIR", ctx.getCacheDir().getAbsolutePath());
             try { new File(ctx.getFilesDir(), "engine.log").delete(); } catch (Exception ignored) { }
             log("启动: " + model.getName() + " ctx=" + ctxSize + " ngl=" + ngl + " t=" + threads);

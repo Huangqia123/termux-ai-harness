@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.7.5 - 2026-12-04
+
+修 `no backends are loaded`（模型正常但引擎 12ms 退出）。
+
+- 真因：新版 llama.cpp 的 ggml CPU 后端是运行时 dlopen 的插件（`libggml-cpu.so`），`ggml_backend_load_all()` 默认只扫可执行文件所在目录；v1.7.3 把可执行文件挪到 `nativeLibraryDir` 后，插件留在 `files/engine/lib`，两边对不上 → 后端一个都没加载
+- `libggml-cpu.so / libggml-base.so / libggml.so / libc++_shared.so` 打包进 `lib/arm64-v8a/`，与可执行文件同目录
+- 名字不合 `lib*.so` 规则的库（`libcrypto.so.3`、`libssl.so.3`）仍从 assets 解压到 `files/engine/lib`
+- `LD_LIBRARY_PATH` 与 `GGML_BACKEND_PATH` 同时覆盖两个目录
+- 新增 `build_apk.sh` 一键构建（含 native 库注入）
+
 ## v1.7.4 - 2026-12-04
 
 - 引擎日志窗口 3 行 → 15 行，缓冲 40 → 80 行，露出被截掉的 `error loading model: ...` 具体原因
