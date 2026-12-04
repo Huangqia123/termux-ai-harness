@@ -1,5 +1,37 @@
 # Changelog
 
+## v1.7.3 - 2026-12-04
+
+修「模型找到了但引擎起不来，报『还没找到模型』」。
+
+- 真因：`llama-server` 放在 `files/engine/` 里 `execve`，Android 10+ 的 `untrusted_app` 域禁止执行应用私有目录二进制，直接 EACCES，进程从没起来过；前端等不到 8080 就猜了个"没找到模型"的错误文案
+- 二进制改为打包成 `lib/arm64-v8a/libllama-server-bin.so` + `extractNativeLibs="true"`，从 `nativeLibraryDir` 执行；依赖 `.so` 仍由 assets 解压到 `files/engine/lib`，`LD_LIBRARY_PATH` 同时含两者
+- 所有 `.so` 的 LOAD 对齐为 0x4000（16KB），兼容 Android 15/16 的 16KB page size
+- `EngineManager` 增加 40 行环形日志 + `engineLog()` JS 接口，启动失败直接回显真实日志尾巴
+- 启动等待从 ~10s 放宽到 ~35s；`statusJson` 补真实模型字节数，界面不再显示 `?`
+- versionCode 1070300 / versionName 1.7.3
+
+## v1.7.2 - 2026-12-04
+
+修「选完 GGUF 进度条闪一下就关」。
+
+- 病根是**时序**：1.7.1 把选文件和复制塞在一个回调里，前端先画浮层再弹选择器；用户取消或文件管理器返回 OK 但 `getData()` 为空时，Promise 立刻 resolve 成"已取消"，前端马上 `hideImportMask()`，看起来就是"闪一下关掉"
+- 拆成两段：`pickGguf()` 只唤起选择器并回传 uri；`importGguf(uri)` 拿到 uri 后才开始复制、才显示进度条
+- `uriFrom(Intent)` 兼容 `getData()` 为空时读 `getClipData()`
+- 失败原因不再吞掉：明确区分"没拿到文件路径"与"打不开系统文件选择器：xxx"，都用 `addSys` 显示在聊天里
+- Android versionCode 1070200 / versionName 1.7.2
+
+## v1.7.1 - 2026-12-04
+
+打开就进对话页，所有设置收进左上角菜单。
+
+- 启动不再停在 setup 页：有模型自动加载，没模型也直接进聊天并提示去菜单导入
+- 新增左上角 ☰ 抽屉菜单：添加 GGUF、上下文限制、GPU 层数、推理强度、Shizuku 权限、应用并重启引擎
+- **GGUF 导入带进度条**：Java 侧按 `OpenableColumns.SIZE` 算百分比，复制时每 1% 回调一次 `window.__onModelProgress`，前端 0%→100% 实时画；完成后自动拉起引擎
+- 引擎启动支持 `-c`（上下文）与 `-ngl`（GPU 层数），`EngineManager.startWithOptions(ctxSize, ngl, threads)`
+- 推理强度映射到真实参数：不思考(enable_thinking=false/256/0.5)、低(384/0.6)、中(512/0.7)、高(768/0.7)、最高(1024/0.8)，存 localStorage，每条消息带上
+- Android versionCode 1070100 / versionName 1.7.1
+
 ## v1.7.0 - 2026-12-04
 
 AI 可以真的动手操作手机了。

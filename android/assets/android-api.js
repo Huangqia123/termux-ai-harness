@@ -34,7 +34,7 @@
         return {
           engine: st.installed ? '内嵌 llama.cpp @ 127.0.0.1:8080' : null,
           models: st.model
-            ? [{ name: st.model, size: 0, dir: 'files/models', path: 'local' }]
+            ? [{ name: st.model, size: (st.size || 0), dir: 'files/models', path: 'local' }]
             : [],
           catalog: [],
           totalMemGB: 0,
@@ -51,13 +51,17 @@
       } else if (window.AndroidApi && window.AndroidApi.engineStart) {
         window.AndroidApi.engineStart()
       }
-      return waitAlive(8).then(function (alive) {
+      return waitAlive(28).then(function (alive) {
         if (!alive) {
           var st = engineStatus()
+          var lg = ''
+          try { lg = (window.AndroidApi && window.AndroidApi.engineLog) ? window.AndroidApi.engineLog() : '' } catch (e) { }
+          var tail = lg ? lg.trim().split('\n').slice(-3).join(' | ') : ''
           throw new Error(
-            st.installed
-              ? '引擎已内置，但还没找到模型。把 .gguf 放进 App 的 files/models 目录再点启动。'
-              : '引擎没解压成功，重装一次 APK 试试。'
+            (st.installed
+              ? '引擎起不来：等了约 35 秒，8080 端口还是没响应。'
+              : '引擎没解压成功，重装一次 APK 试试。') +
+            (tail ? ' 日志：' + tail : ' 没有日志输出，进程可能压根没启动。')
           )
         }
         return { endpoint: EP }
@@ -100,7 +104,7 @@
           window.AndroidApi.engineStartOptions(Number(ctxSize) || 4096, Number(ngl) || 0, Number(threads) || 0)
         }
       } catch (e) { /* 忽略 */ }
-      return waitAlive(10).then(function (alive) { return { ok: alive } })
+      return waitAlive(28).then(function (alive) { return { ok: alive, log: alive ? '' : (window.AndroidApi && window.AndroidApi.engineLog) ? window.AndroidApi.engineLog() : '' } })
     },
 
     addModel: function () {

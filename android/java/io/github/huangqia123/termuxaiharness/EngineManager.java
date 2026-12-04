@@ -23,10 +23,13 @@ public class EngineManager {
 
     private final Context ctx;
     private final File root;
-    private final File bin;
+    private File bin;
     private final File lib;
     private Process proc;
     private volatile boolean wanted;
+    /** 最近日志（环形，最多 40 行），用于把启动失败的真实原因回传前端 */
+    private static final ArrayList<String> recent = new ArrayList<String>();
+    private static final int RECENT_MAX = 40;
 
     public EngineManager(Context ctx) {
         this.ctx = ctx.getApplicationContext();
@@ -55,8 +58,56 @@ public class EngineManager {
         return null;
     }
 
+    /**
+     * Android 10 起 untrusted_app 域不允许 execve 应用私有目录里的可执行文件
+     * （filesDir 下的 llama-server 会被 SELinux 拒绝，报 Permission denied）。
+     * 所以二进制必须放在系统管理的 nativeLibraryDir 才能执行，
+     * 而 .so 依赖库只是 dlopen，不需要执行权限，仍可从 files/engine/lib 提供。
+     */
+    private File nativeBin() {
+        String dir = ctx.getApplicationInfo().nativeLibraryDir;
+        if (dir == null) return null;
+        File f = new File(dir, "libllama-server-bin.so");
+        return (f.exists() && f.length() > 0) ? f : null;
+    }
+
+    private static void log(String line) {
+        Log.i(TAG, line);
+        synchronized (recent) {
+            recent.add(line);
+            while (recent.size() > RECENT_MAX) recent.remove(0);
+        }
+    }
+
+    /** 前端可以拿到最近日志，用来解释为什么起不来 */
+    public String recentLog() {
+        StringBuilder sb = new StringBuilder();
+        synchronized (recent) {
+            for (String l : recent) sb.append(l).append('\n');
+        }
+        return sb.toString();
+    }
+
     /** 首次启动把引擎解压出来 */
     public synchronized boolean installIfNeeded() {
+        File nb = nativeBin();
+        if (nb != null) {
+            root.mkdirs();
+            lib.mkdirs();
+            // 依赖库仍从 assets 解压（只需要可读）
+            File[] libs = lib.listFiles();
+            if (libs == null || libs.length == 0) {
+                try {
+                    lib.mkdirs();
+                    copyAsset("engine/lib", lib);
+                } catch (IOException e) {
+                    log("解压依赖库失败: " + e);
+                }
+            }
+            this.bin = nb;
+            log("引擎二进制: " + nb.getAbsolutePath());
+            return true;
+        }
         if (bin.exists() && bin.length() > 0) {
             bin.setExecutable(true);
             return true;
@@ -75,6 +126,29 @@ public class EngineManager {
         } catch (IOException e) {
             Log.e(TAG, "install failed", e);
             return false;
+        }
+    }
+
+    private void copyAsset(String dir, File dest) throws IOException {
+        AssetManager am = ctx.getAssets();
+        String[] names = am.list(dir);
+        if (names == null || names.length == 0) return;
+        for (String n : names) {
+            String path = dir + "/" + n;
+            String[] sub = am.list(path);
+            if (sub != null && sub.length > 0) {
+                copyAsset(path, dest);
+            } else {
+                File out = new File(dest, n);
+                InputStream in = am.open(path);
+                OutputStream os = new FileOutputStream(out);
+                byte[] b = new byte[8192];
+                int k;
+                while ((k = in.read(b)) > 0) os.write(b, 0, k);
+                in.close();
+                os.close();
+                out.setReadable(true, false);
+            }
         }
     }
 
@@ -147,16 +221,18 @@ public class EngineManager {
             ProcessBuilder pb = new ProcessBuilder(cmd);
             pb.directory(root);
             pb.redirectErrorStream(true);
-            pb.environment().put("LD_LIBRARY_PATH", lib.getAbsolutePath());
+            String nativeDir = ctx.getApplicationInfo().nativeLibraryDir;
+            pb.environment().put("LD_LIBRARY_PATH",
+                    lib.getAbsolutePath() + (nativeDir == null ? "" : ":" + nativeDir));
             pb.environment().put("TMPDIR", ctx.getCacheDir().getAbsolutePath());
+            log("启动: " + model.getName() + " ctx=" + ctxSize + " ngl=" + ngl + " t=" + threads);
             proc = pb.start();
             wanted = true;
-            Log.i(TAG, "engine started: " + model.getName());
             Thread pump = new Thread(new Pump(proc));
             pump.setDaemon(true);
             pump.start();
         } catch (IOException e) {
-            Log.e(TAG, "start failed", e);
+            log("启动失败: " + e);
         }
     }
 
@@ -171,6 +247,7 @@ public class EngineManager {
     public String statusJson() {
         File m = firstModel();
         return "{\"installed\":" + (bin.exists()) +
+                ",\"size\":" + (m == null ? 0 : m.length()) +
                 ",\"running\":" + isRunning() +
                 ",\"port\":" + PORT +
                 ",\"model\":\"" + (m == null ? "" : m.getName()) + "\"}";
@@ -269,7 +346,7 @@ public class EngineManager {
                         new java.io.InputStreamReader(p.getInputStream()));
                 String line;
                 while ((line = br.readLine()) != null) {
-                    Log.i(TAG, line);
+                    log(line);
                 }
             } catch (Exception ignored) {
             }

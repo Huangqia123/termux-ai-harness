@@ -411,6 +411,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public String engineLog() {
+            return engine.recentLog();
+        }
+
+        @JavascriptInterface
         public void engineStartOptions(int ctxSize, int ngl, int threads) {
             new Thread(new Runnable() {
                 @Override
