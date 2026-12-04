@@ -38,6 +38,7 @@ public class MainActivity extends Activity {
     private static final int REQ_MODEL = 1025;
     private boolean waitingModel = false;
     private EngineManager engine;
+    private DeviceBridge device;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -328,6 +329,40 @@ public class MainActivity extends Activity {
                     engine.startIfModel();
                 }
             }).start();
+        }
+
+        /* ------------------------------------------------ v1.7.0 设备控制 */
+
+        private DeviceBridge dev() {
+            if (device == null) device = new DeviceBridge(MainActivity.this);
+            return device;
+        }
+
+        @JavascriptInterface
+        public String deviceStatus() {
+            try {
+                return dev().status().toString();
+            } catch (Exception e) {
+                return "{\"backend\":\"none\",\"error\":\"" + esc(e.getMessage()) + "\"}";
+            }
+        }
+
+        @JavascriptInterface
+        public String deviceExec(String cmd) {
+            try {
+                return dev().exec(cmd).toString();
+            } catch (Exception e) {
+                return "{\"error\":\"" + esc(e.getMessage()) + "\",\"code\":-1}";
+            }
+        }
+
+        @JavascriptInterface
+        public String deviceShot() {
+            try {
+                return dev().shot();
+            } catch (Exception e) {
+                return "";
+            }
         }
     }
 }

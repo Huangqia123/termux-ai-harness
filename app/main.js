@@ -9,6 +9,7 @@ const https = require('node:https')
 const { spawn } = require('node:child_process')
 const net = require('node:net')
 const { readPage, pickUrl } = require('./web')
+const device = require('./device')
 
 const BASE_PORT = 8080
 let activePort = BASE_PORT
@@ -966,6 +967,11 @@ function registerIpc() {
   ipcMain.handle('open:external', (e, url) => {
     if (/^https?:/i.test(url)) shell.openExternal(url)
   })
+
+  // v1.7.0 设备控制：桌面端自己 shell / 通过 adb 管手机
+  ipcMain.handle('device:status', () => device.status())
+  ipcMain.handle('device:exec', (e, cmd) => device.exec(String(cmd || '')))
+  ipcMain.handle('device:shot', () => device.shot())
 }
 
 /* ------------------------------------------------------------------- boot */

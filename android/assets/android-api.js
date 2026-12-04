@@ -120,6 +120,56 @@
     onChunk: function () {},
     onProgress: function () {},
     onEngineLog: function () {},
-    onEngineExit: function () {}
+    onEngineExit: function () {},
+
+    /* ---------------------------------------------- v1.7.0 设备控制 */
+    // 这三个接口调用的是 Java 同步方法，会阻塞 WebView 的 JS 线程，
+    // 所以先让出一帧（setTimeout 0）再调，界面上的“执行中”才能画出来。
+
+    deviceStatus: function () {
+      var self = this
+      return new Promise(function (resolve) {
+        setTimeout(function () {
+          try {
+            var raw = window.AndroidApi && window.AndroidApi.deviceStatus
+              ? window.AndroidApi.deviceStatus()
+              : '{"backend":"none"}'
+            resolve(JSON.parse(raw || '{}'))
+          } catch (e) {
+            resolve({ backend: 'none', error: String(e) })
+          }
+        }, 0)
+      })
+    },
+
+    deviceExec: function (cmd) {
+      return new Promise(function (resolve) {
+        setTimeout(function () {
+          try {
+            var raw = window.AndroidApi && window.AndroidApi.deviceExec
+              ? window.AndroidApi.deviceExec(String(cmd))
+              : '{"error":"这个版本不支持设备控制","code":-1}'
+            resolve(JSON.parse(raw || '{}'))
+          } catch (e) {
+            resolve({ error: String(e), code: -1 })
+          }
+        }, 0)
+      })
+    },
+
+    deviceShot: function () {
+      return new Promise(function (resolve) {
+        setTimeout(function () {
+          try {
+            var b64 = window.AndroidApi && window.AndroidApi.deviceShot
+              ? window.AndroidApi.deviceShot()
+              : ''
+            resolve(b64 ? 'data:image/png;base64,' + b64 : '')
+          } catch (e) {
+            resolve('')
+          }
+        }, 0)
+      })
+    }
   }
 })()

@@ -262,3 +262,45 @@ body {
 .msg.shot { padding: 8px 10px 6px; background: var(--surface); border: 1px solid var(--line); align-self: flex-start; max-width: 78%; }
 .msg.shot img { display: block; width: 100%; border-radius: 8px; cursor: zoom-in; }
 .msg.shot .shot-cap { font-size: 11px; color: var(--muted); margin-top: 6px; word-break: break-all; }
+
+/* ------------------------------------------------ v1.7.0 设备控制面板 */
+#dev-panel {
+  margin: 8px 12px 0;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+#dev-panel.hidden { display: none; }
+.dev-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.dev-status { font-size: 12.5px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; white-space: pre-wrap; }
+.dev-status .ok { color: #2fbf94; }
+.dev-status .bad { color: #ff8b8b; }
+.dev-row { display: flex; gap: 8px; align-items: center; }
+.dev-row input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  background: #0d1117;
+  color: var(--fg, #e6edf3);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+}
+.dev-out {
+  margin: 10px 0 0;
+  padding: 8px 10px;
+  background: #0d1117;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #9fb0c0;
+  white-space: pre-wrap;
+  max-height: 220px;
+  overflow: auto;
+}
+.dev-out:empty { display: none; }

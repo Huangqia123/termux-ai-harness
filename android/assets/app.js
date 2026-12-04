@@ -9,9 +9,17 @@ let booting = false
 let history = []
 
 const SYSTEM_PROMPT_ZH =
-  '你是一个完全本地运行的 AI 助手，跑在 llama.cpp 上。回答简洁、准确，不确定就说不确定，不要编造。'
+  '你是一个完全本地运行的 AI 助手，跑在 llama.cpp 上。回答简洁、准确，不确定就说不确定，不要编造。' +
+  '你还可以操控这台安卓手机：当需要动手机时，单独输出一行 DEV: 加一条 shell 命令（例如 "DEV: input tap 500 800"），' +
+  '应用会真正执行并把结果回灌给你。可用命令只有 input（tap/swipe/text/keyevent）、am start、cmd、dumpsys、wm、pm list、' +
+  'settings get、screencap、getprop、ls、cat /proc。禁止 rm、reboot、卸载、格式化这类破坏性命令。一次最多 3 条。' +
+  '不要编造执行结果，只能依据回灌的真实输出继续。'
 const SYSTEM_PROMPT_EN =
-  'You are a fully local AI assistant running on llama.cpp. Answer briefly and precisely; say you are unsure instead of inventing things.'
+  'You are a fully local AI assistant running on llama.cpp. Answer briefly and precisely; say you are unsure instead of inventing things. ' +
+  'You can also drive this Android phone: when you need to act, print one line starting with "DEV: " followed by a shell command ' +
+  '(e.g. "DEV: input tap 500 800"); the app really runs it and feeds the output back. Allowed: input, am start, cmd, dumpsys, wm, ' +
+  'pm list, settings get, screencap, getprop, ls, cat /proc. Never use rm, reboot, uninstall or formatting. At most 3 commands per turn. ' +
+  'Never fabricate output; only rely on the real result fed back.'
 const systemPrompt = () => (window.I18N && I18N.lang === 'en' ? SYSTEM_PROMPT_EN : SYSTEM_PROMPT_ZH)
 
 /* ----------------------------------------------------------------- boot */
@@ -380,7 +388,7 @@ async function webContext(query) {
   }
 }
 
-async function send(text) {
+async function send(text, loop) {
   const value = text.trim()
   if (!value && !pendingImage) return
   const img = pendingImage
@@ -438,6 +446,21 @@ async function send(text) {
     const answer = (res && res.content) || cur.text || '（空回复）'
     cur.bodyEl.textContent = answer
     history.push({ role: 'assistant', content: answer })
+
+    // AI 想动手机：答案里出现 DEV: 开头的行就执行，结果回灌给它看
+    const cmds = parseDeviceCmds(answer)
+    if (cmds.length) {
+      const ran = await runDeviceCmds(cmds)
+      if (ran.length && !loop) {
+        history.push({
+          role: 'user',
+          content: '（我按你的要求执行了设备命令，真实结果如下）\n' + ran.join('\n') +
+            '\n请根据执行结果回答或继续下一步，不要再假装已经执行过别的命令。'
+        })
+        addSys('🛠 已执行 ' + ran.length + ' 条设备命令，结果回灌给模型')
+        return send('继续', 1)
+      }
+    }
   } catch (e) {
     cur.bodyEl.textContent = '请求失败：' + e.message
     cur.bodyEl.style.color = '#ff8b8b'
@@ -541,6 +564,90 @@ document.addEventListener('drop', async (e) => {
   const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]
   if (f) await takeImageFile(f)
 })
+
+/* ------------------------------------------------- v1.7.0 设备控制 */
+
+/**
+ * 从 AI 回复里抽出 DEV: 命令。最多 3 条，和 Java 层白名单一起构成两道闸。
+ */
+function parseDeviceCmds(text) {
+  const out = []
+  const re = /^\s*DEV[:：]\s*(.+)$/gm
+  let m
+  while ((m = re.exec(text || ''))) {
+    const cmd = m[1].trim().replace(/^`+|\`+$/g, '')
+    if (cmd && out.indexOf(cmd) < 0) out.push(cmd)
+    if (out.length >= 3) break
+  }
+  return out
+}
+
+/** 逐条确认后执行，返回真实结果行（没执行就返回空数组）。 */
+async function runDeviceCmds(cmds) {
+  const st = await window.api.deviceStatus().catch(() => ({ backend: 'none' }))
+  if (!st || st.backend === 'none') {
+    addSys('❌ 设备没有拿到 shell 权限：要么 root，要么装 Termux 并在 Shizuku 里授权')
+    return []
+  }
+  const ran = []
+  for (const cmd of cmds) {
+    const ok = window.confirm(
+      'AI 想在这台手机上执行：\n\n' + cmd + '\n\n权限通道：' + st.backend + '\n执行吗？'
+    )
+    if (!ok) {
+      ran.push('$ ' + cmd + '\n（用户拒绝执行）')
+      continue
+    }
+    addSys('🛠 执行：' + cmd)
+    const r = await window.api.deviceExec(cmd)
+    const body = r.error ? '❌ ' + r.error : String(r.out || '（无输出）').trim()
+    $('dev-out').textContent = '$ ' + cmd + '\n' + body
+    addSys('$ ' + cmd + '\n' + body.slice(0, 600))
+    ran.push('$ ' + cmd + '\n' + body.slice(0, 1500))
+  }
+  return ran
+}
+
+if ($('btn-dev')) {
+  const panel = $('dev-panel')
+
+  const refreshDev = async () => {
+    const st = await window.api.deviceStatus().catch((e) => ({ backend: 'none', error: e.message }))
+    const bad = !st || st.backend === 'none'
+    $('dev-status').innerHTML = bad
+      ? '<span class="bad">未获得权限</span> · ' + (st && st.device ? st.device + ' / ' + st.android : '') +
+        '<br>两种办法：① 手机 root；② 装 Termux，在 Shizuku 里授权 Termux，并打开 allow-external-apps=true'
+      : '<span class="ok">' + st.backend + '</span> · ' + st.device + ' / Android ' + st.android +
+        '<br>可执行 input / am / dumpsys / wm / settings / screencap 等，危险命令在 Java 层硬拦'
+    return st
+  }
+
+  $('btn-dev').onclick = () => {
+    const open = !panel.classList.contains('hidden')
+    panel.classList.toggle('hidden', open)
+    if (!open) refreshDev()
+  }
+  $('dev-close').onclick = () => panel.classList.add('hidden')
+
+  $('dev-run').onclick = async () => {
+    const cmd = $('dev-cmd').value.trim()
+    if (!cmd) return
+    $('dev-out').textContent = '执行中…'
+    const r = await window.api.deviceExec(cmd)
+    $('dev-out').textContent = r.error ? '❌ ' + r.error : String(r.out || '（无输出）').trim()
+  }
+
+  $('dev-shot').onclick = async () => {
+    $('dev-out').textContent = '截屏中…'
+    const url = await window.api.deviceShot()
+    if (!url) {
+      $('dev-out').textContent = '截屏失败：这条路只在 root 下可用（或 Shizuku 下 Termux 写文件后回读）'
+      return
+    }
+    $('dev-out').textContent = ''
+    addShot(url, 'device-screen')
+  }
+}
 
 $('btn-open-site').onclick = () => window.api.openExternal('https://huangqia123.github.io/termux-ai-harness/')
 
