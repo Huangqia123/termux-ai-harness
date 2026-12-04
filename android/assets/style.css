@@ -304,3 +304,54 @@ body {
   overflow: auto;
 }
 .dev-out:empty { display: none; }
+
+/* ------------------------------------------------ v1.7.1 汉堡菜单 / 抽屉 */
+.menu-btn { font-size: 17px; line-height: 1; padding: 4px 9px; margin-right: 4px; }
+
+#drawer-mask {
+  position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 40;
+}
+#drawer-mask.hidden { display: none; }
+
+#drawer {
+  position: fixed; top: 0; left: 0; bottom: 0; width: 292px; max-width: 84vw;
+  background: #0f1419; border-right: 1px solid var(--line); z-index: 41;
+  transform: translateX(-102%); transition: transform .22s ease;
+  overflow-y: auto;
+}
+#drawer:not(.hidden) { transform: translateX(0); }
+#drawer.hidden { display: block; }
+.drawer-inner { padding: 14px 14px 26px; display: flex; flex-direction: column; gap: 10px; }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 6px; }
+
+.drawer-item {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+  width: 100%; text-align: left; padding: 11px 12px;
+  background: var(--surface); color: inherit; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 9px; font-size: 14px;
+}
+.drawer-item small { color: var(--muted); font-size: 11.5px; line-height: 1.45; }
+.drawer-item.primary { border-color: #2fbf94; }
+.drawer-item:active { background: #182028; }
+
+.drawer-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 2px; }
+.drawer-row label { font-size: 13.5px; color: var(--muted); }
+.drawer-row select {
+  background: #0d1117; color: #e6edf3; border: 1px solid var(--line);
+  border-radius: 7px; padding: 6px 8px; font-size: 13px; min-width: 118px;
+}
+
+/* ------------------------------------------------ v1.7.1 导入进度浮层 */
+#import-mask {
+  position: fixed; inset: 0; z-index: 60;
+  background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center;
+}
+#import-mask.hidden { display: none; }
+.import-card {
+  width: 78%; max-width: 340px; padding: 18px 16px;
+  background: #0f1419; border: 1px solid var(--line); border-radius: 12px; text-align: center;
+}
+.import-title { font-size: 13.5px; margin: 0 0 12px; word-break: break-all; }
+.import-bar { height: 8px; background: #0d1117; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.import-bar span { display: block; height: 100%; width: 0%; background: #2fbf94; transition: width .18s linear; }
+.import-pct { font-family: ui-monospace, monospace; font-size: 15px; margin: 10px 0 0; color: #2fbf94; }

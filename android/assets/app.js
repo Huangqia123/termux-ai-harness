@@ -47,7 +47,26 @@ async function boot() {
   renderEngine()
   renderModels()
   updateStart()
+  routeOnBoot()
+}
+
+/** v1.7.1：不再停在设置页。有模型就加载，没模型也先放进对话页，用菜单导入。 */
+function routeOnBoot() {
+  if (!state.modelReady && state.models.length === 0) {
+    enterChatLite()
+    return
+  }
   autoRoute(location.search.includes('shot=1'))
+  if (state.models.length === 0) enterChatLite()
+}
+
+function enterChatLite() {
+  $('setup').classList.add('hidden')
+  $('chat').classList.remove('hidden')
+  $('chat-endpoint').textContent = '引擎未启动'
+  $('chat-model').textContent = '未加载模型'
+  setStatus('还没有模型 · 点左上角 ☰ 添加 GGUF', 'warn')
+  addSys('还没有 GGUF 模型。点左上角 ☰ → 添加 GGUF 模型，选中文件后会显示导入进度，完成即自动加载。')
 }
 
 /* -------------------------------------------------------------- auto boot */
@@ -223,7 +242,8 @@ async function start() {
   setStatus('正在加载模型，首次可能要十几秒', 'ok')
 
   try {
-    const res = await window.api.startEngine({ modelPath: selected, threads: state.cpuThreads, ctx: 4096 })
+    const st0 = loadSettings()
+    const res = await window.api.startEngine({ modelPath: selected, threads: state.cpuThreads, ctx: st0.ctx, ngl: st0.ngl })
     showChat(res.endpoint)
   } catch (e) {
     setStatus('启动失败：' + e.message, 'err')
@@ -240,6 +260,7 @@ async function start() {
 /* ------------------------------------------------------------------ chat */
 
 function showChat(endpoint) {
+  if (!endpoint) { enterChatLite(); return }
   $('setup').classList.add('hidden')
   $('chat').classList.remove('hidden')
   $('chat-endpoint').textContent = endpoint
@@ -439,10 +460,11 @@ async function send(text, loop) {
       cur.bodyEl.textContent = '联网搜索中…'
       system += await webContext(value)
     }
+    const tp = thinkParams(loadSettings().think)
     const res = await window.api.send([
       { role: 'system', content: system },
       ...history.slice(-12)
-    ])
+    ], { think: tp.think, maxTokens: tp.maxTokens, temperature: tp.temp })
     const answer = (res && res.content) || cur.text || '（空回复）'
     cur.bodyEl.textContent = answer
     history.push({ role: 'assistant', content: answer })
@@ -668,6 +690,135 @@ if ($('btn-dev')) {
     $('dev-out').textContent = ''
     addShot(url, 'device-screen')
   }
+}
+
+
+/* ------------------------------------------------- v1.7.1 抽屉与设置 */
+
+const SETTINGS_KEY = 'tah.settings.v171'
+const DEFAULT_SETTINGS = { ctx: 4096, ngl: 0, think: 'mid' }
+
+function loadSettings() {
+  try {
+    const raw = localStorage.getItem(SETTINGS_KEY)
+    return Object.assign({}, DEFAULT_SETTINGS, raw ? JSON.parse(raw) : {})
+  } catch (e) { return Object.assign({}, DEFAULT_SETTINGS) }
+}
+
+function saveSettings(st) {
+  try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(st)) } catch (e) { /* 忽略 */ }
+}
+
+/** 推理强度 -> 采样参数 */
+function thinkParams(level) {
+  switch (level) {
+    case 'off': return { think: false, maxTokens: 256, temp: 0.5 }
+    case 'low': return { think: true, maxTokens: 384, temp: 0.6 }
+    case 'high': return { think: true, maxTokens: 768, temp: 0.7 }
+    case 'max': return { think: true, maxTokens: 1024, temp: 0.8 }
+    default: return { think: true, maxTokens: 512, temp: 0.7 }
+  }
+}
+
+function openDrawer(open) {
+  const d = $('drawer'), m = $('drawer-mask')
+  d.classList.toggle('hidden', !open)
+  m.classList.toggle('hidden', !open)
+  if (open) {
+    const st = loadSettings()
+    $('set-ctx').value = String(st.ctx)
+    $('set-ngl').value = String(st.ngl)
+    $('set-think').value = st.think
+    refreshShizukuState()
+  }
+}
+
+async function refreshShizukuState() {
+  const el = $('drawer-sz-state')
+  if (!el) return
+  const st = await window.api.deviceStatus().catch(() => null)
+  if (!st) { el.textContent = '读不到状态'; return }
+  if (st.shizuku) el.textContent = '已授权 · 通道 ' + st.backend
+  else if (st.shizukuBinder) el.textContent = 'Shizuku 在运行，未授权，点一下申请'
+  else el.textContent = '没有检测到 Shizuku 服务'
+}
+
+if ($('btn-menu')) {
+  $('btn-menu').onclick = () => openDrawer(true)
+  $('drawer-close').onclick = () => openDrawer(false)
+  $('drawer-mask').onclick = () => openDrawer(false)
+
+  $('drawer-import').onclick = () => {
+    openDrawer(false)
+    showImportMask()
+    window.api.importModelWithProgress().then((m) => {
+      hideImportMask()
+      if (!m) { addSys('没有选择文件'); return }
+      if (m.error) { addSys('导入失败：' + m.error); return }
+      addSys('已导入 ' + m.name + '（' + Math.round((m.size || 0) / 1048576) + 'MB），正在加载…')
+      selected = m.path
+      $('chat-model').textContent = m.name
+      setTimeout(() => {
+        const st = loadSettings()
+        window.api.engineStartOptions(st.ctx, st.ngl, state.cpuThreads || 0).then((r) => {
+          if (r && r.ok) {
+            setStatus('模型已加载 · 127.0.0.1:8080', 'ok')
+            $('chat-endpoint').textContent = '127.0.0.1:8080'
+            addSys('模型已加载，可以开始聊了。')
+          } else {
+            addSys('引擎没起来，可能内存不够或模型文件损坏')
+          }
+        })
+      }, 300)
+    })
+  }
+
+  $('drawer-shizuku').onclick = async () => {
+    const st = await window.api.deviceStatus().catch(() => null)
+    if (!st || !st.shizukuBinder) { addSys('先装并启动 Shizuku'); return }
+    if (st.shizuku) { addSys('Shizuku 已授权，通道：' + st.backend); return }
+    window.api.deviceRequestShizuku(778)
+    $('drawer-sz-state').textContent = '已发起申请，去手机弹窗点允许'
+    setTimeout(refreshShizukuState, 1500)
+  }
+
+  $('drawer-apply').onclick = () => {
+    const st = {
+      ctx: Number($('set-ctx').value) || 4096,
+      ngl: Number($('set-ngl').value) || 0,
+      think: $('set-think').value || 'mid'
+    }
+    saveSettings(st)
+    openDrawer(false)
+    addSys('设置已保存：上下文 ' + st.ctx + '，GPU 层数 ' + st.ngl + '，推理强度 ' + st.think)
+    if (!selected) return
+    addSys('正在重启引擎…')
+    window.api.engineStartOptions(st.ctx, st.ngl, state.cpuThreads || 0).then((r) => {
+      addSys(r && r.ok ? '引擎已按新设置重启' : '引擎重启失败，先试试把上下文调小')
+    })
+  }
+}
+
+function showImportMask() {
+  const m = $('import-mask')
+  m.classList.remove('hidden')
+  $('import-bar').style.width = '0%'
+  $('import-pct').textContent = '0%'
+  $('import-name').textContent = '正在导入模型…'
+}
+
+function hideImportMask() {
+  $('import-mask').classList.add('hidden')
+}
+
+/** Java 侧每 1% 调一次 */
+window.__onModelProgress = function (pct) {
+  const p = Math.max(0, Math.min(100, Number(pct) || 0))
+  const bar = $('import-bar')
+  if (bar) bar.style.width = p + '%'
+  const t = $('import-pct')
+  if (t) t.textContent = p + '%'
+  if (p >= 100) setTimeout(hideImportMask, 400)
 }
 
 $('btn-open-site').onclick = () => window.api.openExternal('https://huangqia123.github.io/termux-ai-harness/')

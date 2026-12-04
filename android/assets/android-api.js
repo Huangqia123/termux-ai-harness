@@ -44,8 +44,13 @@
       })
     },
 
-    startEngine: function () {
-      if (window.AndroidApi && window.AndroidApi.engineStart) window.AndroidApi.engineStart()
+    startEngine: function (opts) {
+      opts = opts || {}
+      if (window.AndroidApi && window.AndroidApi.engineStartOptions) {
+        window.AndroidApi.engineStartOptions(Number(opts.ctx) || 4096, Number(opts.ngl) || 0, Number(opts.threads) || 0)
+      } else if (window.AndroidApi && window.AndroidApi.engineStart) {
+        window.AndroidApi.engineStart()
+      }
       return waitAlive(8).then(function (alive) {
         if (!alive) {
           var st = engineStatus()
@@ -61,6 +66,27 @@
 
     stopEngine: function () { return Promise.resolve() },
     downloadModel: function () { return Promise.reject(new Error('Android 版请在 Termux 里下载模型（仓库里的 download-models.sh）')) },
+    importModelWithProgress: function () {
+      return new Promise(function (resolve) {
+        if (!window.AndroidApi || !window.AndroidApi.importModelWithProgress) {
+          return resolve(null)
+        }
+        window.__onModelPicked = function (m) { resolve(m || null) }
+        try {
+          window.AndroidApi.importModelWithProgress()
+        } catch (e) { resolve(null) }
+      })
+    },
+
+    engineStartOptions: function (ctxSize, ngl, threads) {
+      try {
+        if (window.AndroidApi && window.AndroidApi.engineStartOptions) {
+          window.AndroidApi.engineStartOptions(Number(ctxSize) || 4096, Number(ngl) || 0, Number(threads) || 0)
+        }
+      } catch (e) { /* 忽略 */ }
+      return waitAlive(10).then(function (alive) { return { ok: alive } })
+    },
+
     addModel: function () {
       return new Promise(function (resolve) {
         if (!window.AndroidApi || !window.AndroidApi.pickModel) return resolve(null)
@@ -104,11 +130,17 @@
       return Promise.reject(new Error('这个版本不支持读取网页'))
     },
 
-    send: function (messages) {
+    send: function (messages, opts) {
+      opts = opts || {}
       return fetch(EP + '/v1/chat/completions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: messages, max_tokens: 512, temperature: 0.7 })
+        body: JSON.stringify({
+          messages: messages,
+          max_tokens: opts.maxTokens || 512,
+          temperature: typeof opts.temperature === 'number' ? opts.temperature : 0.7,
+          chat_template_kwargs: { enable_thinking: opts.think !== false }
+        })
       })
         .then(function (r) { return r.json() })
         .then(function (j) {

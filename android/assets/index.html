@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file:; style-src 'self' 'unsafe-inline'">
 <title>Termux AI Harness</title>
-<link rel="stylesheet" href="style.css?v=1.7.0">
+<link rel="stylesheet" href="style.css?v=1.7.1">
 </head>
 <body>
 
 <header class="topbar">
+  <button class="btn tiny ghost menu-btn" id="btn-menu" type="button" title="菜单">☰</button>
   <div class="brand">
     <span class="brand-mark">&gt;_</span>
     <span>Termux AI Harness</span>
@@ -106,8 +107,74 @@
   </form>
 </main>
 
-<script src="i18n.js?v=1.7.0"></script>
-<script src="android-api.js"></script>
-<script src="app.js?v=1.7.0"></script>
+<div id="drawer" class="hidden">
+  <div class="drawer-inner">
+    <div class="drawer-head">
+      <strong>设置</strong>
+      <button class="btn tiny ghost" id="drawer-close" type="button">×</button>
+    </div>
+
+    <button class="drawer-item" id="drawer-import" type="button">
+      <span>添加 GGUF 模型</span>
+      <small>从本机文件里挑，复制进 App 私有目录</small>
+    </button>
+
+    <div class="drawer-row">
+      <label for="set-ctx">上下文限制</label>
+      <select id="set-ctx">
+        <option value="512">512</option>
+        <option value="1024">1024</option>
+        <option value="2048">2048</option>
+        <option value="4096">4096</option>
+        <option value="8192">8192</option>
+      </select>
+    </div>
+
+    <div class="drawer-row">
+      <label for="set-ngl">GPU 层数</label>
+      <select id="set-ngl">
+        <option value="0">0（纯 CPU）</option>
+        <option value="8">8</option>
+        <option value="16">16</option>
+        <option value="32">32</option>
+        <option value="99">99（全部）</option>
+      </select>
+    </div>
+
+    <div class="drawer-row">
+      <label for="set-think">推理强度</label>
+      <select id="set-think">
+        <option value="off">不思考</option>
+        <option value="low">低</option>
+        <option value="mid">中</option>
+        <option value="high">高</option>
+        <option value="max">最高</option>
+      </select>
+    </div>
+
+    <button class="drawer-item" id="drawer-shizuku" type="button">
+      <span>Shizuku 权限</span>
+      <small id="drawer-sz-state">检测中…</small>
+    </button>
+
+    <button class="drawer-item primary" id="drawer-apply" type="button">
+      <span>应用设置并重启引擎</span>
+      <small>上下文和 GPU 层数需要重启才生效</small>
+    </button>
+  </div>
+</div>
+<div id="drawer-mask" class="hidden"></div>
+
+<div id="import-mask" class="hidden">
+  <div class="import-card">
+    <p class="import-title" id="import-name">正在导入模型…</p>
+    <div class="import-bar"><span id="import-bar"></span></div>
+    <p class="import-pct" id="import-pct">0%</p>
+  </div>
+</div>
+
+<script src="i18n.js?v=1.7.1"></script>
+<script src="android-api.js?v=1.7.1"></script>
+<script src="app.js?v=1.7.1"></script>
 </body>
 </html>

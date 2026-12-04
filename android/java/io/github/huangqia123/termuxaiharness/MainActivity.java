@@ -36,6 +36,7 @@ public class MainActivity extends Activity {
     private android.webkit.ValueCallback<Uri[]> filePathCallback;
     private static final int REQ_FILE = 1024;
     private static final int REQ_MODEL = 1025;
+    private static final int REQ_MODEL2 = 1031;
     private boolean waitingModel = false;
     private EngineManager engine;
     private DeviceBridge device;
@@ -85,8 +86,50 @@ public class MainActivity extends Activity {
         setContentView(web);
     }
 
+    private void jsProgress(int pct) {
+        if (web == null) return;
+        web.evaluateJavascript("window.__onModelProgress&&window.__onModelProgress(" + pct + ")", null);
+    }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        if (requestCode == REQ_MODEL2) {
+            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
+                final Uri uri = data.getData();
+                try {
+                    getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                } catch (Exception ignored) {
+                }
+                new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        final String json = engine.importModel(uri, new EngineManager.Progress() {
+                            @Override
+                            public void onProgress(int percent) {
+                                runOnUiThread(new Runnable() {
+                                    @Override
+                                    public void run() { jsProgress(percent); }
+                                });
+                            }
+                        });
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                jsModelResult(json);
+                                jsProgress(100);
+                                new Thread(new Runnable() {
+                                    @Override
+                                    public void run() { engine.startIfModel(); }
+                                }).start();
+                            }
+                        });
+                    }
+                }).start();
+            } else {
+                jsModelResult("{\"error\":\"已取消\"}");
+            }
+            return;
+        }
         if (requestCode == REQ_MODEL) {
             waitingModel = false;
             if (resultCode == RESULT_OK && data != null && data.getData() != null) {
@@ -298,6 +341,38 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 return "{\"installed\":false,\"running\":false,\"port\":8080,\"model\":\"\"}";
             }
+        }
+
+        /** v1.7.1：带进度的导入 */
+        @JavascriptInterface
+        public void importModelWithProgress() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                    i.addCategory(Intent.CATEGORY_OPENABLE);
+                    i.setType("*/*");
+                    i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                            | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+                    try {
+                        startActivityForResult(i, REQ_MODEL2);
+                    } catch (Exception e) {
+                        jsModelResult("{\"error\":\"打不开系统文件选择器\"}");
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void engineStartOptions(int ctxSize, int ngl, int threads) {
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    engine.stop();
+                    try { Thread.sleep(600); } catch (InterruptedException ignored) { }
+                    engine.startWithOptions(ctxSize, ngl, threads);
+                }
+            }).start();
         }
 
         @JavascriptInterface

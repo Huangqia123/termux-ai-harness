@@ -109,6 +109,11 @@ public class EngineManager {
 
     /** 有模型就启动，没有就跳过 */
     public synchronized void startIfModel() {
+        startWithOptions(4096, 0, 0);
+    }
+
+    /** v1.7.1：上下文、GPU 层数、线程都可配 */
+    public synchronized void startWithOptions(int ctxSize, int ngl, int threads0) {
         if (isRunning()) return;
         File model = firstModel();
         if (model == null) {
@@ -119,7 +124,7 @@ public class EngineManager {
             Log.w(TAG, "engine binary missing");
             return;
         }
-        int threads = Math.max(2, Math.min(6, Runtime.getRuntime().availableProcessors()));
+        int threads = threads0 > 0 ? threads0 : Math.max(2, Math.min(6, Runtime.getRuntime().availableProcessors()));
         List<String> cmd = new ArrayList<>();
         cmd.add(bin.getAbsolutePath());
         cmd.add("-m");
@@ -129,7 +134,11 @@ public class EngineManager {
         cmd.add("--port");
         cmd.add(String.valueOf(PORT));
         cmd.add("-c");
-        cmd.add("4096");
+        cmd.add(String.valueOf(ctxSize > 0 ? ctxSize : 4096));
+        if (ngl > 0) {
+            cmd.add("-ngl");
+            cmd.add(String.valueOf(ngl));
+        }
         cmd.add("-t");
         cmd.add(String.valueOf(threads));
         cmd.add("--no-warmup");
@@ -167,8 +176,16 @@ public class EngineManager {
                 ",\"model\":\"" + (m == null ? "" : m.getName()) + "\"}";
     }
 
+    public interface Progress {
+        void onProgress(int percent);
+    }
+
     /** 把用户通过系统文件选择器挑的 gguf 复制到 files/models */
     public String importModel(android.net.Uri uri) {
+        return importModel(uri, null);
+    }
+
+    public String importModel(android.net.Uri uri, Progress cb) {
         try {
             String name = displayName(uri);
             if (name == null || name.length() == 0) name = "imported.gguf";
@@ -182,10 +199,20 @@ public class EngineManager {
             byte[] buf = new byte[8192];
             int n;
             long total = 0;
+            long expected = sizeOf(uri);
+            int lastPct = -1;
             while ((n = in.read(buf)) > 0) {
                 os.write(buf, 0, n);
                 total += n;
+                if (cb != null && expected > 0) {
+                    int pct = (int) (total * 100 / expected);
+                    if (pct != lastPct) {
+                        lastPct = pct;
+                        cb.onProgress(Math.min(100, pct));
+                    }
+                }
             }
+            if (cb != null) cb.onProgress(100);
             in.close();
             os.close();
             Log.i(TAG, "model imported: " + name + " " + total / 1048576 + "MB");
@@ -195,6 +222,21 @@ public class EngineManager {
             Log.e(TAG, "import failed", e);
             return "{\"error\":\"导入失败：" + String.valueOf(e.getMessage()).replace("\"", "'") + "\"}";
         }
+    }
+
+    private long sizeOf(android.net.Uri uri) {
+        android.database.Cursor c = null;
+        try {
+            c = ctx.getContentResolver().query(uri, null, null, null, null);
+            if (c != null && c.moveToFirst()) {
+                int idx = c.getColumnIndex(android.provider.OpenableColumns.SIZE);
+                if (idx >= 0) return c.getLong(idx);
+            }
+        } catch (Exception ignored) {
+        } finally {
+            if (c != null) c.close();
+        }
+        return 0;
     }
 
     private String displayName(android.net.Uri uri) {
