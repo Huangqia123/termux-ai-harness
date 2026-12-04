@@ -37,6 +37,7 @@ public class MainActivity extends Activity {
     private static final int REQ_FILE = 1024;
     private static final int REQ_MODEL = 1025;
     private static final int REQ_MODEL2 = 1031;
+    private static final int REQ_MODEL3 = 1032;
     private boolean waitingModel = false;
     private EngineManager engine;
     private DeviceBridge device;
@@ -86,6 +87,22 @@ public class MainActivity extends Activity {
         setContentView(web);
     }
 
+    private String uriFrom(Intent data) {
+        if (data == null) return null;
+        Uri u = data.getData();
+        if (u != null) return u.toString();
+        ClipData c = data.getClipData();
+        if (c != null && c.getItemCount() > 0 && c.getItemAt(0).getUri() != null) {
+            return c.getItemAt(0).getUri().toString();
+        }
+        return null;
+    }
+
+    private void jsCall(String fn, String jsonArg) {
+        if (web == null) return;
+        web.evaluateJavascript("window." + fn + "&&window." + fn + "(" + jsonArg + ")", null);
+    }
+
     private void jsProgress(int pct) {
         if (web == null) return;
         web.evaluateJavascript("window.__onModelProgress&&window.__onModelProgress(" + pct + ")", null);
@@ -93,40 +110,17 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        if (requestCode == REQ_MODEL2) {
-            if (resultCode == RESULT_OK && data != null && data.getData() != null) {
-                final Uri uri = data.getData();
+        if (requestCode == REQ_MODEL3) {
+            String us = uriFrom(data);
+            if (resultCode == RESULT_OK && us != null) {
                 try {
-                    getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                    getContentResolver().takePersistableUriPermission(
+                            Uri.parse(us), Intent.FLAG_GRANT_READ_URI_PERMISSION);
                 } catch (Exception ignored) {
                 }
-                new Thread(new Runnable() {
-                    @Override
-                    public void run() {
-                        final String json = engine.importModel(uri, new EngineManager.Progress() {
-                            @Override
-                            public void onProgress(int percent) {
-                                runOnUiThread(new Runnable() {
-                                    @Override
-                                    public void run() { jsProgress(percent); }
-                                });
-                            }
-                        });
-                        runOnUiThread(new Runnable() {
-                            @Override
-                            public void run() {
-                                jsModelResult(json);
-                                jsProgress(100);
-                                new Thread(new Runnable() {
-                                    @Override
-                                    public void run() { engine.startIfModel(); }
-                                }).start();
-                            }
-                        });
-                    }
-                }).start();
+                jsCall("__onModelUri", "{\"uri\":\"" + us.replace("\\", "\\\\").replace("\"", "\\\"") + "\"}");
             } else {
-                jsModelResult("{\"error\":\"已取消\"}");
+                jsCall("__onModelUri", "{\"error\":\"" + (us == null ? "没拿到文件路径（选择器没返回 uri）" : "已取消") + "\"}");
             }
             return;
         }
@@ -343,7 +337,60 @@ public class MainActivity extends Activity {
             }
         }
 
-        /** v1.7.1：带进度的导入 */
+        /** v1.7.1 修：只负责选文件，选中后把 uri 回给前端 */
+        @JavascriptInterface
+        public void pickGguf() {
+            runOnUiThread(new Runnable() {
+                @Override
+                public void run() {
+                    Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                    i.addCategory(Intent.CATEGORY_OPENABLE);
+                    i.setType("*/*");
+                    i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION
+                            | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+                    try {
+                        startActivityForResult(i, REQ_MODEL3);
+                    } catch (Exception e) {
+                        jsCall("__onModelUri", "{\"error\":\"打不开系统文件选择器："
+                                + String.valueOf(e.getMessage()).replace("\"", "'") + "\"}");
+                    }
+                }
+            });
+        }
+
+        /** 拿到 uri 之后才真正开始复制，进度通过 __onModelProgress 推 */
+        @JavascriptInterface
+        public void importGguf(String uriString) {
+            try {
+                final Uri uri = Uri.parse(uriString);
+                new Thread(new Runnable() {
+                    @Override
+                    public void run() {
+                        final String json = engine.importModel(uri, new EngineManager.Progress() {
+                            @Override
+                            public void onProgress(int percent) {
+                                runOnUiThread(new Runnable() {
+                                    @Override
+                                    public void run() { jsProgress(percent); }
+                                });
+                            }
+                        });
+                        runOnUiThread(new Runnable() {
+                            @Override
+                            public void run() {
+                                jsProgress(100);
+                                jsCall("__onModelImported", json);
+                            }
+                        });
+                    }
+                }).start();
+            } catch (Exception e) {
+                jsCall("__onModelImported", "{\"error\":\""
+                        + String.valueOf(e.getMessage()).replace("\"", "'") + "\"}");
+            }
+        }
+
+        /** 旧接口保留 */
         @JavascriptInterface
         public void importModelWithProgress() {
             runOnUiThread(new Runnable() {

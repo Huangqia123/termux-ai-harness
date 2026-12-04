@@ -748,29 +748,35 @@ if ($('btn-menu')) {
   $('drawer-close').onclick = () => openDrawer(false)
   $('drawer-mask').onclick = () => openDrawer(false)
 
-  $('drawer-import').onclick = () => {
+  $('drawer-import').onclick = async () => {
     openDrawer(false)
+    addSys('请在弹出的文件管理器里选一个 .gguf')
+    const pick = await window.api.pickGguf()
+    if (!pick || pick.error) {
+      addSys('没有选文件：' + ((pick && pick.error) || '未知原因'))
+      return
+    }
+    window.__currentImportUri = pick.uri
     showImportMask()
-    window.api.importModelWithProgress().then((m) => {
-      hideImportMask()
-      if (!m) { addSys('没有选择文件'); return }
-      if (m.error) { addSys('导入失败：' + m.error); return }
-      addSys('已导入 ' + m.name + '（' + Math.round((m.size || 0) / 1048576) + 'MB），正在加载…')
-      selected = m.path
-      $('chat-model').textContent = m.name
-      setTimeout(() => {
-        const st = loadSettings()
-        window.api.engineStartOptions(st.ctx, st.ngl, state.cpuThreads || 0).then((r) => {
-          if (r && r.ok) {
-            setStatus('模型已加载 · 127.0.0.1:8080', 'ok')
-            $('chat-endpoint').textContent = '127.0.0.1:8080'
-            addSys('模型已加载，可以开始聊了。')
-          } else {
-            addSys('引擎没起来，可能内存不够或模型文件损坏')
-          }
-        })
-      }, 300)
-    })
+    const m = await window.api.importGguf(pick.uri)
+    hideImportMask()
+    if (!m) { addSys('导入没有返回结果'); return }
+    if (m.error) { addSys('导入失败：' + m.error); return }
+    addSys('已导入 ' + m.name + '（' + Math.round((m.size || 0) / 1048576) + 'MB），正在加载…')
+    selected = m.path
+    $('chat-model').textContent = m.name
+    setTimeout(() => {
+      const st = loadSettings()
+      window.api.engineStartOptions(st.ctx, st.ngl, state.cpuThreads || 0).then((r) => {
+        if (r && r.ok) {
+          setStatus('模型已加载 · 127.0.0.1:8080', 'ok')
+          $('chat-endpoint').textContent = '127.0.0.1:8080'
+          addSys('模型已加载，可以开始聊了。')
+        } else {
+          addSys('引擎没起来，可能内存不够或模型文件损坏')
+        }
+      })
+    }, 300)
   }
 
   $('drawer-shizuku').onclick = async () => {

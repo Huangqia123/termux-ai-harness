@@ -66,6 +66,22 @@
 
     stopEngine: function () { return Promise.resolve() },
     downloadModel: function () { return Promise.reject(new Error('Android 版请在 Termux 里下载模型（仓库里的 download-models.sh）')) },
+    pickGguf: function () {
+      return new Promise(function (resolve) {
+        if (!window.AndroidApi || !window.AndroidApi.pickGguf) return resolve({ error: '这个版本不支持选择文件' })
+        window.__onModelUri = function (r) { resolve(typeof r === 'string' ? JSON.parse(r) : (r || {})) }
+        try { window.AndroidApi.pickGguf() } catch (e) { resolve({ error: String(e) }) }
+      })
+    },
+
+    importGguf: function (uri) {
+      return new Promise(function (resolve) {
+        if (!window.AndroidApi || !window.AndroidApi.importGguf) return resolve({ error: '这个版本不支持导入' })
+        window.__onModelImported = function (m) { resolve(typeof m === 'string' ? JSON.parse(m) : (m || {})) }
+        try { window.AndroidApi.importGguf(String(uri)) } catch (e) { resolve({ error: String(e) }) }
+      })
+    },
+
     importModelWithProgress: function () {
       return new Promise(function (resolve) {
         if (!window.AndroidApi || !window.AndroidApi.importModelWithProgress) {
