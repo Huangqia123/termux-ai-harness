@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.7.6 - 2026-12-04
+
+- 引擎侧已能正常加载模型（日志 `model loaded` + `listening on http://127.0.0.1:8080`，约 10.9s）
+- 新增 `httpRequest` Java 桥：WebView 页面是 `file://` origin，fetch 到 `http://127.0.0.1` 被网络策略/CORS 拦，改由原生 HttpURLConnection 发起、`evaluateJavascript` 异步回灌
+- `/health` 探测与 `/v1/chat/completions` 请求均走桥，网页版无桥时回退 fetch
+- `GGML_BACKEND_PATH` 改为单一路径（原先拼冒号会被当成一个不存在的目录名，报 `dlopen failed`）
+
 ## v1.7.5 - 2026-12-04
 
 修 `no backends are loaded`（模型正常但引擎 12ms 退出）。

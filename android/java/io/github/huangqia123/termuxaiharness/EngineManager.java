@@ -231,7 +231,8 @@ public class EngineManager {
             // "no backends are loaded" 就是它没找到 libggml-cpu.so）。
             // 默认只在可执行文件所在目录找，所以这里把 nativeLibraryDir 显式指出来。
             if (nativeDir != null) {
-                pb.environment().put("GGML_BACKEND_PATH", lib.getAbsolutePath() + ":" + nativeDir);
+                // 只给单一路径：这条变量被 ggml 当成"一个目录"，拼冒号会被当成不存在的库名
+                pb.environment().put("GGML_BACKEND_PATH", nativeDir);
             }
             pb.environment().put("TMPDIR", ctx.getCacheDir().getAbsolutePath());
             try { new File(ctx.getFilesDir(), "engine.log").delete(); } catch (Exception ignored) { }

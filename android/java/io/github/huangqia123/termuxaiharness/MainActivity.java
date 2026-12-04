@@ -410,6 +410,54 @@ public class MainActivity extends Activity {
             });
         }
 
+        /**
+         * WebView 里 fetch 到 http://127.0.0.1 会被 WebView 的网络策略/CORS 拦掉（页面是 file:// origin），
+         * 所以 HTTP 统一由 Java 侧发起，结果用 evaluateJavascript 回灌。
+         */
+        @JavascriptInterface
+        public void httpRequest(final String reqId, final String path, final String body) {
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    String out;
+                    try {
+                        HttpURLConnection c = (HttpURLConnection) new URL("http://127.0.0.1:" + EngineManager.PORT + path).openConnection();
+                        c.setConnectTimeout(3000);
+                        c.setReadTimeout(180000);
+                        c.setRequestProperty("Accept", "application/json");
+                        if (body != null) {
+                            c.setRequestMethod("POST");
+                            c.setDoOutput(true);
+                            c.setRequestProperty("Content-Type", "application/json");
+                            java.io.OutputStream os = c.getOutputStream();
+                            os.write(body.getBytes("UTF-8"));
+                            os.close();
+                        }
+                        int code = c.getResponseCode();
+                        java.io.InputStream is = code >= 400 ? c.getErrorStream() : c.getInputStream();
+                        StringBuilder sb = new StringBuilder();
+                        if (is != null) {
+                            BufferedReader br = new BufferedReader(new InputStreamReader(is, "UTF-8"));
+                            String line;
+                            while ((line = br.readLine()) != null) sb.append(line);
+                            br.close();
+                        }
+                        c.disconnect();
+                        out = "{\"status\":" + code + ",\"body\":" + JSONObject.quote(sb.toString()) + "}";
+                    } catch (Exception e) {
+                        out = "{\"error\":" + JSONObject.quote(e.toString()) + "}";
+                    }
+                    final String r = out;
+                    runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            web.evaluateJavascript("window.__onHttpResult(" + JSONObject.quote(reqId) + "," + r + ")", null);
+                        }
+                    });
+                }
+            }).start();
+        }
+
         @JavascriptInterface
         public String modelInfo() {
             return engine.modelInfoJson();

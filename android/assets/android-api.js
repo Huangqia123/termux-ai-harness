@@ -12,7 +12,37 @@
     }
   }
 
+  // ---- WebView 里 fetch 到 127.0.0.1 会被网络策略拦，走 Java 桥 ----
+  window.__httpPending = {};
+  window.__onHttpResult = function (id, res) {
+    var cb = window.__httpPending[id];
+    if (cb) { delete window.__httpPending[id]; cb(res || { error: 'empty' }) }
+  };
+  function hasBridge() {
+    return !!(window.AndroidApi && window.AndroidApi.httpRequest)
+  }
+  function nativeHttp(path, bodyObj) {
+    return new Promise(function (resolve, reject) {
+      var id = 'q' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)
+      var timer = setTimeout(function () {
+        if (window.__httpPending[id]) { delete window.__httpPending[id]; reject(new Error('请求超时')) }
+      }, 185000)
+      window.__httpPending[id] = function (res) { clearTimeout(timer); resolve(res) }
+      try {
+        window.AndroidApi.httpRequest(id, path, bodyObj == null ? null : JSON.stringify(bodyObj))
+      } catch (e) {
+        clearTimeout(timer); delete window.__httpPending[id]; reject(e)
+      }
+    })
+  }
+
   function probe() {
+    if (hasBridge()) {
+      return nativeHttp('/health', null).then(function (r) {
+        ALIVE = !!(r && r.status && r.status < 500)
+        return ALIVE
+      }).catch(function () { ALIVE = false; return false })
+    }
     return fetch(EP + '/health', { cache: 'no-store' })
       .then(function (r) { ALIVE = r.ok; return ALIVE })
       .catch(function () { ALIVE = false; return false })
@@ -158,6 +188,23 @@
 
     send: function (messages, opts) {
       opts = opts || {}
+      var payload = {
+        messages: messages,
+        max_tokens: opts.maxTokens || 512,
+        temperature: typeof opts.temperature === 'number' ? opts.temperature : 0.7,
+        chat_template_kwargs: { enable_thinking: opts.think !== false }
+      }
+      if (hasBridge()) {
+        return nativeHttp('/v1/chat/completions', payload).then(function (r) {
+          if (r.error) throw new Error(r.error)
+          var j = null
+          try { j = JSON.parse(r.body || '') } catch (e) { }
+          if (!j) throw new Error('服务器返回了非 JSON 内容：' + String(r.body || '').slice(0, 120))
+          if (j.error) throw new Error(j.error.message || String(j.error))
+          var c = j.choices && j.choices[0] && j.choices[0].message ? j.choices[0].message.content : ''
+          return { content: c || '' }
+        })
+      }
       return fetch(EP + '/v1/chat/completions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
