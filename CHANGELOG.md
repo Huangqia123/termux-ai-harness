@@ -15,7 +15,8 @@ AI 可以真的动手操作手机了。
 - 每条命令执行前仍会弹系统确认框，显示命令原文和当前权限通道
 - 桌面端同步：新增 `app/device.js`，本机走 `bash -lc` / `powershell`，本机装了 adb 且有已授权设备时自动走 `adb shell`；截屏用 `adb shell screencap` + `pull` 回传 base64
 - Android versionCode 1070001 / versionName 1.7.0（Shizuku 通道为第二次重打包），静态资源后缀 `?v=1.7.0`
-- 依赖：`dev.rikka.shizuku:api:12.2.0`、`dev.rikka.shizuku:provider:12.2.0`，aar 随仓库放在 `android/libs/`
+- **v1.7.0 第三次打包（1070002）修闪退**：`api:12.2.0` 的 AAR 不带 AIDL 类（只 5 个文件、无 aidl 目录），`ShizukuProvider` 初始化时 `NoClassDefFoundError` 直接崩，provider 没注册所以 Shizuku 列表也看不到。改 `api:13.1.5` + `aidl:13.1.5` + `provider:13.1.5`，执行改走 `Shizuku.bindUserService` + 自建 `ShellService`（shell 身份跑 `Runtime.exec`）
+- 依赖：`dev.rikka.shizuku:api/aidl/provider:13.1.5`，aar 放 `android/libs/`
 
 ## v1.6.6 - 2026-11-29
 
