@@ -411,6 +411,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public String modelInfo() {
+            return engine.modelInfoJson();
+        }
+
+        @JavascriptInterface
         public String engineLog() {
             return engine.recentLog();
         }

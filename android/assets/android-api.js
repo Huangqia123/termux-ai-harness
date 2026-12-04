@@ -56,11 +56,17 @@
           var st = engineStatus()
           var lg = ''
           try { lg = (window.AndroidApi && window.AndroidApi.engineLog) ? window.AndroidApi.engineLog() : '' } catch (e) { }
-          var tail = lg ? lg.trim().split('\n').slice(-3).join(' | ') : ''
+          var mi = null
+          try { mi = (window.AndroidApi && window.AndroidApi.modelInfo) ? JSON.parse(window.AndroidApi.modelInfo()) : null } catch (e) { }
+          var head = mi && !mi.none
+            ? ('文件头：' + mi.magic + ' / v' + mi.version + ' / ' + mi.tensors + ' tensors / ' + (mi.size / 1048576).toFixed(0) + 'MB')
+            : '没有模型文件'
+          var tail = lg ? lg.trim().split('\n').slice(-15).join(' | ') : ''
           throw new Error(
             (st.installed
               ? '引擎起不来：等了约 35 秒，8080 端口还是没响应。'
               : '引擎没解压成功，重装一次 APK 试试。') +
+            ' ' + head + '.' +
             (tail ? ' 日志：' + tail : ' 没有日志输出，进程可能压根没启动。')
           )
         }

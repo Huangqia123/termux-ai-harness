@@ -29,7 +29,7 @@ public class EngineManager {
     private volatile boolean wanted;
     /** 最近日志（环形，最多 40 行），用于把启动失败的真实原因回传前端 */
     private static final ArrayList<String> recent = new ArrayList<String>();
-    private static final int RECENT_MAX = 40;
+    private static final int RECENT_MAX = 80;
 
     public EngineManager(Context ctx) {
         this.ctx = ctx.getApplicationContext();
@@ -225,6 +225,7 @@ public class EngineManager {
             pb.environment().put("LD_LIBRARY_PATH",
                     lib.getAbsolutePath() + (nativeDir == null ? "" : ":" + nativeDir));
             pb.environment().put("TMPDIR", ctx.getCacheDir().getAbsolutePath());
+            try { new File(ctx.getFilesDir(), "engine.log").delete(); } catch (Exception ignored) { }
             log("启动: " + model.getName() + " ctx=" + ctxSize + " ngl=" + ngl + " t=" + threads);
             proc = pb.start();
             wanted = true;
@@ -242,6 +243,33 @@ public class EngineManager {
             proc.destroy();
             proc = null;
         }
+    }
+
+    /** 读模型文件头，区分"文件坏了"和"引擎不认" */
+    public String modelInfoJson() {
+        File m = firstModel();
+        if (m == null) return "{\"none\":true}";
+        String magic = "?";
+        long ver = -1;
+        long tensors = -1;
+        try {
+            java.io.RandomAccessFile raf = new java.io.RandomAccessFile(m, "r");
+            byte[] b4 = new byte[4];
+            raf.readFully(b4);
+            magic = new String(b4, "US-ASCII");
+            byte[] v = new byte[4];
+            raf.readFully(v);
+            ver = (v[0] & 0xFFL) | ((v[1] & 0xFFL) << 8) | ((v[2] & 0xFFL) << 16) | ((v[3] & 0xFFL) << 24);
+            byte[] t = new byte[8];
+            raf.readFully(t);
+            tensors = 0;
+            for (int i = 7; i >= 0; i--) tensors = (tensors << 8) | (t[i] & 0xFFL);
+            raf.close();
+        } catch (Exception e) {
+            magic = "read-error:" + e.getClass().getSimpleName();
+        }
+        return "{\"name\":\"" + m.getName() + "\",\"size\":" + m.length() +
+                ",\"magic\":\"" + magic + "\",\"version\":" + ver + ",\"tensors\":" + tensors + "}";
     }
 
     public String statusJson() {
