@@ -76,6 +76,8 @@ Android / Linux / Windows / macOS / 网页版，同一套 renderer，同一套�
 | **中英双语** | 右上角一键切换，静态文案走 `data-i18n`，动态提示走 `I18N.tx()`，语言状态记在 `localStorage` |
 | **模型管理** | 按内存推荐档位、列出候选 GGUF、显示体积与量化方式，选完自己下 |
 
+| **操控手机** | v1.7.0 起：模型输出 `DEV: input tap 500 800` 这类命令，应用真的执行并把 shell 输出回灌。权限走 root（`su -c`）或 Shizuku（借 Termux 的 `RUN_COMMAND` 跑 `rish`），白名单 + 黑名单双闸在 Java 层硬拦，不依赖界面确认 |
+
 ## 🖼️ 界面
 
 <div align="center">
