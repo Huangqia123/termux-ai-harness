@@ -12,6 +12,8 @@ import android.util.Base64;
 
 import org.json.JSONObject;
 
+import rikka.shizuku.Shizuku;
+
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -81,10 +83,14 @@ public class DeviceBridge {
         try {
             o.put("android", Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")");
             o.put("device", Build.MANUFACTURER + " " + Build.MODEL);
+            boolean sz = shizukuReady();
             o.put("root", hasRoot());
+            o.put("shizuku", sz);
+            o.put("shizukuBinder", shizukuBinder());
             o.put("termux", hasTermux());
             o.put("rish", hasTermux());
-            o.put("backend", hasRoot() ? "root" : (hasTermux() ? "shizuku" : "none"));
+            String backend = sz ? "shizuku" : (hasRoot() ? "root" : (hasTermux() ? "shizuku-rish" : "none"));
+            o.put("backend", backend);
         } catch (Exception e) {
             // 忽略
         }
@@ -119,6 +125,19 @@ public class DeviceBridge {
         }
 
         long t0 = System.currentTimeMillis();
+
+        if (shizukuReady()) {
+            String out = shizukuExec(trim, 12000);
+            try {
+                if (out == null) return err(o, "Shizuku 通道执行超时");
+                o.put("backend", "shizuku");
+                o.put("out", out);
+                o.put("code", 0);
+                o.put("ms", System.currentTimeMillis() - t0);
+                return o;
+            } catch (Exception e) { return err(o, e.getMessage()); }
+        }
+
         if (hasRoot()) {
             String out = rawExec(new String[]{"su", "-c", trim}, 12000);
             if (out == null) return err(o, "root 执行超时或失败");
@@ -146,8 +165,61 @@ public class DeviceBridge {
         return err(o, "没有可用权限：手机未 root，也没装 Termux（Shizuku 需要 Termux 作为执行载体）");
     }
 
-    /** 截图，仅 root 通道直接读二进制；返回 base64 PNG。 */
+    /* ------------------------------------------------------- Shizuku 通道 */
+
+    public static boolean shizukuBinder() {
+        try { return Shizuku.pingBinder(); } catch (Throwable t) { return false; }
+    }
+
+    public static boolean shizukuReady() {
+        try {
+            return Shizuku.pingBinder() && Shizuku.checkSelfPermission() == PackageManager.PERMISSION_GRANTED;
+        } catch (Throwable t) { return false; }
+    }
+
+    public static void requestShizukuPermission(int code) {
+        try { Shizuku.requestPermission(code); } catch (Throwable t) { /* 交给前端提示 */ }
+    }
+
+    /** 用 Shizuku 的 shell 身份跑命令，读干净 stdout+stderr。 */
+    private String shizukuExec(String cmd, int timeoutMs) {
+        Process p = null;
+        try {
+            p = Shizuku.newProcess(new String[]{"sh", "-c", cmd}, null, null);
+            final Process proc = p;
+            final ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            final Thread t = new Thread(new Runnable() {
+                public void run() {
+                    try {
+                        InputStream in = proc.getInputStream();
+                        byte[] buf = new byte[4096];
+                        int n;
+                        while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
+                    } catch (Exception ignored) { }
+                }
+            });
+            t.start();
+            if (!p.waitFor(timeoutMs, TimeUnit.MILLISECONDS)) {
+                try { p.destroy(); } catch (Exception ignored) { }
+                return null;
+            }
+            t.join(1000);
+            return new String(bos.toByteArray(), "UTF-8");
+        } catch (Throwable e) {
+            return null;
+        } finally {
+            if (p != null) try { p.destroy(); } catch (Exception ignored) { }
+        }
+    }
+
+    /** 截图：Shizuku 通道直接把 screencap 的 PNG 从 stdout 读回来；万不得已退回 root。 */
     public String shot() {
+        if (shizukuReady()) {
+            byte[] bytes = shizukuBytes(new String[]{"sh", "-c", "screencap -p"}, 10000);
+            if (bytes != null && bytes.length > 100) {
+                return Base64.encodeToString(bytes, Base64.NO_WRAP);
+            }
+        }
         if (!hasRoot()) return "";
         String tmp = "/data/local/tmp/tah_shot.png";
         rawExec(new String[]{"su", "-c", "screencap -p " + tmp}, 8000);
@@ -222,6 +294,24 @@ public class DeviceBridge {
             p.waitFor(timeoutMs, TimeUnit.MILLISECONDS);
             return bos.toByteArray();
         } catch (Exception e) {
+            return null;
+        } finally {
+            if (p != null) try { p.destroy(); } catch (Exception ignored) { }
+        }
+    }
+
+    private byte[] shizukuBytes(String[] argv, int timeoutMs) {
+        Process p = null;
+        try {
+            p = Shizuku.newProcess(argv, null, null);
+            ByteArrayOutputStream bos = new ByteArrayOutputStream();
+            InputStream in = p.getInputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
+            p.waitFor(timeoutMs, TimeUnit.MILLISECONDS);
+            return bos.toByteArray();
+        } catch (Throwable e) {
             return null;
         } finally {
             if (p != null) try { p.destroy(); } catch (Exception ignored) { }

@@ -157,6 +157,14 @@
       })
     },
 
+    deviceRequestShizuku: function (code) {
+      try {
+        if (window.AndroidApi && window.AndroidApi.deviceRequestShizuku) {
+          window.AndroidApi.deviceRequestShizuku(code || 778)
+        }
+      } catch (e) { /* 前端只负责触发，结果靠状态刷新 */ }
+    },
+
     deviceShot: function () {
       return new Promise(function (resolve) {
         setTimeout(function () {

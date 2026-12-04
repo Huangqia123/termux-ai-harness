@@ -357,6 +357,11 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void deviceRequestShizuku(int code) {
+            DeviceBridge.requestShizukuPermission(code);
+        }
+
+        @JavascriptInterface
         public String deviceShot() {
             try {
                 return dev().shot();

@@ -614,9 +614,23 @@ if ($('btn-dev')) {
   const refreshDev = async () => {
     const st = await window.api.deviceStatus().catch((e) => ({ backend: 'none', error: e.message }))
     const bad = !st || st.backend === 'none'
+    const szBtn = $('dev-shizuku')
+    const szNote = $('dev-sz-note')
+
+    if (st && st.shizuku) {
+      szBtn.style.display = 'none'
+      szNote.innerHTML = '<span class="ok">Shizuku 已授权</span>'
+    } else if (st && st.shizukuBinder) {
+      szBtn.style.display = 'inline-flex'
+      szNote.innerHTML = 'Shizuku 在运行，但还没给本应用授权——点左边按钮，然后在弹窗里选「允许」'
+    } else {
+      szBtn.style.display = 'none'
+      szNote.innerHTML = '没检测到 Shizuku 服务：先装并启动 Shizuku，再回来刷新'
+    }
+
     $('dev-status').innerHTML = bad
       ? '<span class="bad">未获得权限</span> · ' + (st && st.device ? st.device + ' / ' + st.android : '') +
-        '<br>两种办法：① 手机 root；② 装 Termux，在 Shizuku 里授权 Termux，并打开 allow-external-apps=true'
+        '<br>三条路：① Shizuku（推荐，先装 Shizuku 再点上方授权）；② 手机 root；③ 装 Termux 并让 Shizuku 授权 Termux'
       : '<span class="ok">' + st.backend + '</span> · ' + st.device + ' / Android ' + st.android +
         '<br>可执行 input / am / dumpsys / wm / settings / screencap 等，危险命令在 Java 层硬拦'
     return st
@@ -628,6 +642,13 @@ if ($('btn-dev')) {
     if (!open) refreshDev()
   }
   $('dev-close').onclick = () => panel.classList.add('hidden')
+
+  $('dev-shizuku').onclick = async () => {
+    window.api.deviceRequestShizuku(778)
+    $('dev-sz-note').textContent = '已发起请求，请在手机弹窗里点「允许」…'
+    setTimeout(refreshDev, 1200)
+    setTimeout(refreshDev, 4000)
+  }
 
   $('dev-run').onclick = async () => {
     const cmd = $('dev-cmd').value.trim()

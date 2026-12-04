@@ -6,14 +6,16 @@ AI 可以真的动手操作手机了。
 
 - 新增 **DEV: 协议**：模型需要动设备时，单独输出一行 `DEV: input tap 500 800` 这样的命令，应用会执行并把真实输出回灌给它，再让它继续推理；一轮最多 3 条，防止死循环
 - 新增 **设备控制面板**（聊天页「设备」按钮）：显示当前权限通道、手机型号与 Android 版本，可手敲命令、可一键截屏
-- **权限通道双路**：
-  - `root`：`su -c` 直接执行，最省事
-  - `Shizuku`：App 自己没有 Shizuku binder，所以借 Termux 的 `RUN_COMMAND` 去跑 `rish -c`，结果通过 `PendingIntent` 广播回传（需要 Termux 里 `allow-external-apps=true`、Shizuku 已授权 Termux）
-  - 两条都没有时明确告诉你缺什么，不静默失败
+- **权限通道三路**（优先级 Shizuku > root > Termux）：
+  - `Shizuku`：内置 `ShizukuProvider` + `moe.shizuku.manager.permission.API_V23` 声明，App **直接出现在 Shizuku 应用授权列表**里；面板点「申请 Shizuku 权限」授权后走 `Shizuku.newProcess`，以 shell 身份执行，不需要 root、不需要 Termux
+  - `root`：`su -c` 直接执行
+  - `Termux` 兜底：借 `RUN_COMMAND` 跑 `rish -c`
+  - 都没有时明确告诉你缺什么，不静默失败
 - **安全双闸**：白名单只放 `input / am / cmd / dumpsys / wm / pm list / settings / screencap / getprop / ls / cat /proc / svc / monkey / uiautomator` 这类命令；`rm -rf`、`reboot`、`mkfs`、`dd`、卸载、禁用、清数据、写 `/system`、`setprop persist` 在 Java 层直接拒绝——不依赖界面确认，防止提示词注入把确认流程绕过去
 - 每条命令执行前仍会弹系统确认框，显示命令原文和当前权限通道
 - 桌面端同步：新增 `app/device.js`，本机走 `bash -lc` / `powershell`，本机装了 adb 且有已授权设备时自动走 `adb shell`；截屏用 `adb shell screencap` + `pull` 回传 base64
-- Android versionCode 1070000 / versionName 1.7.0，静态资源后缀 `?v=1.7.0`
+- Android versionCode 1070001 / versionName 1.7.0（Shizuku 通道为第二次重打包），静态资源后缀 `?v=1.7.0`
+- 依赖：`dev.rikka.shizuku:api:12.2.0`、`dev.rikka.shizuku:provider:12.2.0`，aar 随仓库放在 `android/libs/`
 
 ## v1.6.6 - 2026-11-29
 

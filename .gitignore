@@ -13,3 +13,6 @@ android/build_out/
 android/*.apk
 android/local.properties
 android/*.idsig
+
+# Shizuku 依赖：只留 aar，解包目录不进版本库
+android/libs/*/
