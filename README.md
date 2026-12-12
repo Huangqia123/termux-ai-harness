@@ -208,7 +208,7 @@ cd android && cat BUILD.md
 <details>
 <summary><b>Android 装完打不开模型？</summary>
 
-APK 只是 44 KB 的界面壳，模型和 `llama-server` 需要另外放。推荐先用 Termux 把 `llama-server` 装好，再让 App 指向它。
+从 v1.6 起 APK 已内嵌 `llama-server`（约 13 MB，含 9 个运行时库），装完打开会自动解压引擎；模型仍需自备，放进 `files/models` 或在启动页选 GGUF。老版本（44 KB 界面壳）才需要另外装 `llama-server`。
 </details>
 
 ## 📄 许可与致谢
