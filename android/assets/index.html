@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: file:; style-src 'self' 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; img-src 'self' data: file:; style-src 'self' 'unsafe-inline'">
 <title>Termux AI Harness</title>
 <link rel="stylesheet" href="style.css?v=1.7.6">
 </head>
@@ -156,6 +156,37 @@
       <span>Shizuku 权限</span>
       <small id="drawer-sz-state">检测中…</small>
     </button>
+
+    <div class="drawer-remote">
+      <span class="rm-title">云端引擎 · 家里电脑 / 云主机</span>
+      <input id="set-remote-base" type="url" inputmode="url" placeholder="https://xxx.trycloudflare.com" autocomplete="off" spellcheck="false">
+      <input id="set-remote-token" type="text" placeholder="令牌 TOKEN（X-Exam-Token）" autocomplete="off" spellcheck="false">
+      <div class="rm-btns">
+        <button class="btn" id="btn-remote-test" type="button">测试连接</button>
+        <button class="btn" id="btn-remote-save" type="button">保存并切换</button>
+      </div>
+      <span class="rm-state" id="remote-state">未配置 · 正在用本机内嵌引擎</span>
+    </div>
+
+    <div class="drawer-remote">
+      <span class="rm-title">无线调试 · 内置 adb</span>
+      <input id="adb-pair-addr" type="text" inputmode="text" placeholder="配对地址 192.168.1.7:37123" autocomplete="off" spellcheck="false">
+      <input id="adb-pair-code" type="text" inputmode="numeric" placeholder="六位配对码" autocomplete="off" spellcheck="false">
+      <div class="rm-btns">
+        <button class="btn" id="adb-pair-btn" type="button">配对</button>
+        <button class="btn" id="adb-connect-btn" type="button">连接</button>
+      </div>
+      <input id="adb-conn-addr" type="text" inputmode="text" placeholder="调试端口 127.0.0.1:41234" autocomplete="off" spellcheck="false">
+      <div class="rm-btns">
+        <button class="btn" id="adb-devices-btn" type="button">设备</button>
+        <button class="btn" id="adb-test-btn" type="button">跑 id</button>
+      </div>
+      <div class="rm-btns">
+        <button class="btn ghost" id="adb-diag-btn" type="button">自检（导出原始输出）</button>
+      </div>
+      <span class="rm-state" id="adb-state">检测中…</span>
+      <textarea id="adb-log" readonly placeholder="自检/报错的原始输出会落在这里，可长按复制" style="height:120px;resize:vertical"></textarea>
+    </div>
 
     <button class="drawer-item primary" id="drawer-apply" type="button">
       <span>应用设置并重启引擎</span>

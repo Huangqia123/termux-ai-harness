@@ -207,6 +207,128 @@ public class MainActivity extends Activity {
 
     public class Bridge {
 
+        /* ---------------- 无线调试（内置 adb 客户端） ---------------- */
+
+        private AdbRunner adbRunner;
+
+        private AdbRunner adb() {
+            if (adbRunner == null) adbRunner = new AdbRunner(MainActivity.this);
+            return adbRunner;
+        }
+
+        private String adbPack(AdbRunner.Result r) {
+            JSONObject o = new JSONObject();
+            try {
+                o.put("ok", r.ok);
+                o.put("code", r.code);
+                o.put("out", r.out == null ? "" : r.out);
+                o.put("err", r.err == null ? "" : r.err);
+            } catch (Exception ignored) {
+            }
+            return o.toString();
+        }
+
+        @JavascriptInterface
+        public String adbInfo() {
+            JSONObject o = new JSONObject();
+            try {
+                o.put("installed", adb().installed());
+                o.put("bin", adb().binPath());
+                o.put("libDir", getApplicationInfo().nativeLibraryDir);
+                o.put("key", adb().keyFingerprint());
+                o.put("ver", adb().installed() ? adb().version().out : "");
+            } catch (Exception e) {
+                try {
+                    o.put("error", String.valueOf(e.getMessage()));
+                } catch (Exception ignored) {
+                }
+            }
+            return o.toString();
+        }
+
+        @JavascriptInterface
+        public String localIp() {
+            try {
+                java.util.Enumeration<java.net.NetworkInterface> it =
+                        java.net.NetworkInterface.getNetworkInterfaces();
+                String fallback = "";
+                while (it != null && it.hasMoreElements()) {
+                    java.net.NetworkInterface ni = it.nextElement();
+                    if (!ni.isUp() || ni.isLoopback()) continue;
+                    String name = ni.getName() == null ? "" : ni.getName().toLowerCase();
+                    if (!name.startsWith("wlan") && !name.startsWith("ap")) continue;
+                    java.util.Enumeration<java.net.InetAddress> addrs = ni.getInetAddresses();
+                    while (addrs.hasMoreElements()) {
+                        java.net.InetAddress a = addrs.nextElement();
+                        if (a instanceof java.net.Inet4Address && !a.isLoopbackAddress()) {
+                            String ip = a.getHostAddress();
+                            if (ip != null && ip.startsWith("192.168.")) return ip;
+                            if (ip != null && fallback.isEmpty()) fallback = ip;
+                        }
+                    }
+                }
+                return fallback;
+            } catch (Exception e) {
+                return "";
+            }
+        }
+
+        @JavascriptInterface
+        public String adbDiag() {
+            JSONObject o = new JSONObject();
+            try {
+                AdbRunner r = adb();
+                o.put("installed", r.installed());
+                o.put("bin", r.binPath());
+                o.put("libDir", getApplicationInfo().nativeLibraryDir);
+                java.io.File bin = new java.io.File(r.binPath());
+                o.put("binSize", bin.isFile() ? bin.length() : -1);
+                java.io.File[] libs = new java.io.File(getApplicationInfo().nativeLibraryDir).listFiles();
+                o.put("libCount", libs == null ? -1 : libs.length);
+                o.put("key", r.keyFingerprint());
+                AdbRunner.Result v = r.version();
+                o.put("ok", v.ok);
+                o.put("code", v.code);
+                o.put("raw", ((v.out == null ? "" : v.out) + " " + (v.err == null ? "" : v.err)).trim());
+            } catch (Exception e) {
+                try {
+                    o.put("error", String.valueOf(e.getMessage()));
+                } catch (Exception ignored) {
+                }
+            }
+            return o.toString();
+        }
+
+        @JavascriptInterface
+        public String adbPair(String hostPort, String code) {
+            return adbPack(adb().pair(hostPort, code));
+        }
+
+        @JavascriptInterface
+        public String adbConnect(String hostPort) {
+            return adbPack(adb().connect(hostPort));
+        }
+
+        @JavascriptInterface
+        public String adbDisconnect(String hostPort) {
+            return adbPack(adb().disconnect(hostPort));
+        }
+
+        @JavascriptInterface
+        public String adbDevices() {
+            return adbPack(adb().devices());
+        }
+
+        @JavascriptInterface
+        public String adbKill() {
+            return adbPack(adb().killServer());
+        }
+
+        @JavascriptInterface
+        public String adbShell(String serial, String cmd) {
+            return adbPack(adb().shell(serial, cmd));
+        }
+
         @JavascriptInterface
         public void openExternal(String url) {
             try {

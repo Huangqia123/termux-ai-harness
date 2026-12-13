@@ -1,5 +1,36 @@
 # Changelog
 
+## v1.8.0 - 2026-12-13
+
+内置 adb 走无线调试，摆脱 Shizuku 依赖；连同 v1.7.7–v1.7.9 的云端引擎一并开源。
+
+### 云端引擎（v1.7.7）
+
+- 新增 `cloud/gateway.py`：纯标准库令牌网关，强制 `X-Exam-Token`，CORS 全开，SSE 流式转发
+- `android-api.js` 增加远端分支：配置了 `harness.remote.base` 就走公网 https，未配置仍走 `127.0.0.1:8080`
+- `index.html` 的 CSP 放开 `connect-src`，否则跨域请求被 `default-src 'self'` 全部拦掉
+- `app.js` 增加 `enterRemoteChat()`，没有 GGUF 模型也能直接进对话
+- 抽屉新增「云端引擎」区块：地址 / 令牌 / 测试连接 / 保存并切换
+- 实测：云端握手 3022ms、首字 1753ms、流式 5.4 字/秒
+
+### 内置 adb（v1.8.0）
+
+- 新增 `AdbRunner.java`：用 `ProcessBuilder` 执行打包进 APK 的 `libadb-bin.so`，超时销毁，stdout/stderr 双线程读取
+- Termux `android-tools 37.0.1` 的 aarch64 adb 连同 57 个依赖库一起打进 APK（`android/tools/` 有完整的依赖收拢与重建脚本）
+- `MainActivity` 的 `Bridge` 新增 `adbInfo/adbDiag/adbPair/adbConnect/adbDisconnect/adbDevices/adbKill/adbShell/localIp`
+- 修 `Method not found`：`@JavascriptInterface` 按「方法名 + 参数个数」匹配，JS 侧改为 `apply` 展开，严格按签名传 0/1/2 个参数
+- 修链接器报错：彻底弃用 `patchelf`，改为只原地改写 `.dynstr` 里的 DT_NEEDED 字符串，ELF 结构不动（`libc++_shared.so` 保持原始 1,423,696 字节）
+- 抽屉新增「无线调试 · 内置 adb」面板：配对地址 / 六位配对码 / 配对 / 连接 / 调试端口 / 设备 / 跑 id / 自检
+- 新增自检：把 `adb version` 的完整原始输出落进可复制的文本框，排障不用再猜
+- 自动填入本机局域网 IP，IP 变化时高亮提醒，只留端口手工填
+- 连接成功后自动跑 `adb devices` 校验，取真实序列号并提示「可以跑 id 了」
+- 真机验证：`adb version` → `exit 0`、`Running on Linux 5.15.180-android13-8 (aarch64)`，62 个库全部被链接器接受
+
+### 已知限制
+
+- 免费匿名隧道（Cloudflare quick / pinggy / localhost.run）都不稳定：Cloudflare 同 IP 会 429，pinggy 对浏览器 UA 插播 HTML 页，localhost.run 重连即换域名。要稳定需具名隧道 + 自有域名
+- 无线调试需先配对再连接，配对端口与连接端口不是同一个
+
 ## v1.7.6 - 2026-12-04
 
 - 引擎侧已能正常加载模型（日志 `model loaded` + `listening on http://127.0.0.1:8080`，约 10.9s）

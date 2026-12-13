@@ -16,3 +16,19 @@ android/*.idsig
 
 # Shizuku 依赖：只留 aar，解包目录不进版本库
 android/libs/*/
+
+# 编辑备份
+*.bak
+
+# adb 预编译库：体积大且可从 Termux 源重建（见 android/tools/重建干净库.py）
+android/native_so/libabsl_*.so
+android/native_so/libadb-bin.so
+android/native_so/libcxx_t.so
+android/native_so/libz1.so
+android/native_so/libzstd1.so
+android/native_so/libbrotli*.so
+android/native_so/liblz4.so*
+android/native_so/libprotobuf.so*
+android/native_so/libfmt.so*
+android/native_so/libutf8_validity.so
+android/native_so/libdouble-conversion.so

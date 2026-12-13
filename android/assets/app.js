@@ -47,7 +47,26 @@ async function boot() {
   renderEngine()
   renderModels()
   updateStart()
+  if (state && state.remote) { enterRemoteChat(); return }
   routeOnBoot()
+}
+
+/** v1.7.7：配置了云端引擎就直接进对话，不再要求本机有 GGUF */
+function enterRemoteChat() {
+  const ep = state.endpoint || ''
+  const host = ep.replace(/^https?:\/\//, '')
+  $('setup').classList.add('hidden')
+  $('chat').classList.remove('hidden')
+  $('chat-endpoint').textContent = '云端 · ' + host
+  $('chat-model').textContent = '远端引擎'
+  if (state.alive) {
+    setStatus('云端引擎已连接', 'ok')
+    addSys('已连到家里的电脑（' + host + '），直接聊。断开就在 ☰ 里清空地址。')
+  } else {
+    setStatus('云端连不上 · 检查家里电脑是否开着', 'err')
+    addSys('云端地址已配置但握手失败：' + host + '。家里电脑关机、隧道换了地址、或令牌不对都会这样。')
+  }
+  $('input').focus()
 }
 
 /** v1.7.1：不再停在设置页。有模型就加载，没模型也先放进对话页，用菜单导入。 */
@@ -729,7 +748,139 @@ function openDrawer(open) {
     $('set-ctx').value = String(st.ctx)
     $('set-ngl').value = String(st.ngl)
     $('set-think').value = st.think
+    const rc = (window.api.getRemote && window.api.getRemote()) || { base: '', token: '' }
+    $('set-remote-base').value = rc.base || ''
+    $('set-remote-token').value = rc.token || ''
+    const s = $('remote-state')
+    if (rc.base) {
+      s.className = 'rm-state ok'
+      s.textContent = '已配置：' + rc.base.replace(/^https?:\/\//, '')
+    } else {
+      s.className = 'rm-state'
+      s.textContent = '未配置 · 正在用本机内嵌引擎'
+    }
     refreshShizukuState()
+    probeAdb()
+  }
+}
+
+/* ------------------------------------------------ 无线调试（内置 adb） */
+let adbSerial = ''
+
+function fillLocalIp() {
+  const ip = (window.api && window.api.localIp) ? window.api.localIp() : ''
+  if (!ip) return
+  const fix = (id) => {
+    const el = $(id)
+    if (!el) return
+    const v = (el.value || '').trim()
+    const port = v.indexOf(':') >= 0 ? v.split(':').pop() : ''
+    const curIp = v.indexOf(':') >= 0 ? v.split(':')[0] : ''
+    if (curIp && curIp !== '127.0.0.1' && curIp !== ip) {
+      el.value = ip + (port ? ':' + port : '')
+      el.classList.add('flash')
+      setTimeout(() => el.classList.remove('flash'), 1200)
+    } else if (!curIp) {
+      el.value = ip + (port ? ':' + port : '')
+    }
+  }
+  fix('adb-pair-addr')
+  fix('adb-conn-addr')
+}
+
+async function probeAdb() {
+  const el = $('adb-state')
+  if (!el || !window.api.adbInfo) { if (el) el.textContent = '这个版本没有内置 adb'; return }
+  try {
+    const info = await window.api.adbInfo()
+    if (!info.installed) {
+      el.className = 'rm-state err'
+      el.textContent = 'adb 二进制缺失：' + (info.bin || '未知路径')
+      return
+    }
+    adbSerial = localStorage.getItem('harness.adb.serial') || ''
+    if (!$('adb-conn-addr').value.trim()) $('adb-conn-addr').value = adbSerial
+    fillLocalIp()
+    el.className = 'rm-state ok'
+    const v = (info.ver || '').split('\n')[0]
+    el.textContent = 'adb 就绪 · ' + v + (adbSerial ? ' · 已连 ' + adbSerial : '')
+  } catch (e) {
+    el.className = 'rm-state err'
+    el.textContent = '探测失败：' + e.message
+  }
+}
+
+function adbRaw(text) {
+  const box = $('adb-log')
+  if (!box) return
+  box.value = (box.value ? box.value + '\n---\n' : '') + text
+  box.scrollTop = box.scrollHeight
+}
+
+function adbShow(msg, kind, raw) {
+  const el = $('adb-state')
+  if (el) {
+    el.className = 'rm-state ' + (kind || '')
+    el.textContent = msg
+  }
+  addSys('[adb] ' + msg)
+  if (raw) adbRaw(raw)
+}
+
+async function adbPairNow() {
+  const addr = $('adb-pair-addr').value.trim()
+  const code = $('adb-pair-code').value.trim()
+  if (!addr) return adbShow('先填配对地址（弹窗里那一行 IP:端口）', 'err')
+  if (!/^\d{6}$/.test(code)) return adbShow('配对码是六位数字', 'err')
+  adbShow('配对中，别切走…（最多 40 秒）')
+  try {
+    const r = await window.api.adbPair(addr, code)
+    const text = ((r.out || '') + ' ' + (r.err || '')).trim()
+    if (/Successfully paired/i.test(text)) {
+      adbShow('配对成功，接着点「连接」', 'ok')
+    } else if (/failed|Unable|error/i.test(text)) {
+      adbShow('配对失败：' + text.slice(0, 140), 'err', text)
+    } else {
+      adbShow(text ? text.slice(0, 160) : '没有输出，可能码过期了，重开弹窗再试', r.ok ? 'ok' : 'err', text)
+    }
+  } catch (e) {
+    adbShow('配对异常：' + e.message, 'err')
+  }
+}
+
+async function adbConnectNow() {
+  let addr = $('adb-conn-addr').value.trim()
+  if (!addr) return adbShow('先填调试端口（无线调试主页面那个 IP:端口）', 'err')
+  if (addr.indexOf(':') < 0) addr = '127.0.0.1:' + addr
+  adbShow('连接中…')
+  try {
+    const r = await window.api.adbConnect(addr)
+    const text = ((r.out || '') + ' ' + (r.err || '')).trim()
+    if (/connected to|already connected/i.test(text)) {
+      adbSerial = addr
+      localStorage.setItem('harness.adb.serial', addr)
+      try {
+        const d = await window.api.adbDevices()
+        const out = ((d.out || '') + ' ' + (d.err || '')).trim()
+        const live = out.split('\n').map(x => x.trim())
+          .filter(x => /\sdevice$/.test(x) && !/^List of devices/.test(x))
+        if (live.length) {
+          adbSerial = live[0].split(/\s+/)[0]
+          localStorage.setItem('harness.adb.serial', adbSerial)
+          adbShow('已连上 ' + adbSerial + ' · 可以跑 id 了', 'ok', out)
+        } else {
+          adbShow('已连上 ' + addr + '，但设备列表里还没看到它', 'err', out)
+        }
+      } catch (e) {
+        adbShow('已连上 ' + addr, 'ok')
+      }
+    } else if (/unauthorized/i.test(text)) {
+      adbShow('未授权：解锁平板，点弹窗里的「允许」', 'err')
+    } else {
+      adbShow(text ? text.slice(0, 160) : '连不上，检查端口和无线调试开关', r.ok ? 'ok' : 'err', text)
+    }
+  } catch (e) {
+    adbShow('连接异常：' + e.message, 'err')
   }
 }
 
@@ -786,6 +937,98 @@ if ($('btn-menu')) {
     window.api.deviceRequestShizuku(778)
     $('drawer-sz-state').textContent = '已发起申请，去手机弹窗点允许'
     setTimeout(refreshShizukuState, 1500)
+  }
+
+  $('btn-remote-test').onclick = async () => {
+    const base = $('set-remote-base').value.trim()
+    const token = $('set-remote-token').value.trim()
+    const s = $('remote-state')
+    if (!base) { s.className = 'rm-state err'; s.textContent = '先填服务地址'; return }
+    s.className = 'rm-state'
+    s.textContent = '正在握手…'
+    try {
+      const d = await window.api.testRemote(base, token)
+      const ms = (d.models && d.models.length) ? d.models.join(', ') : '模型未知'
+      s.className = 'rm-state ok'
+      s.textContent = '通了 · ' + ms + '（' + (d.engine || 'ok') + '）'
+    } catch (e) {
+      s.className = 'rm-state err'
+      s.textContent = '连不上：' + e.message
+    }
+  }
+
+  $('btn-remote-save').onclick = async () => {
+    const base = $('set-remote-base').value.trim()
+    const token = $('set-remote-token').value.trim()
+    const s = $('remote-state')
+    s.className = 'rm-state'
+    s.textContent = '保存中…'
+    const r = await window.api.setRemote(base, token)
+    state = r || state
+    renderEngine()
+    if (!base) {
+      s.textContent = '已清空 · 下次启动用本机引擎'
+      addSys('云端配置已清空，重启 App 后回到本机引擎。')
+      return
+    }
+    openDrawer(false)
+    enterRemoteChat()
+  }
+
+  $('adb-diag-btn').onclick = async () => {
+    adbShow('自检中…')
+    try {
+      const d = await window.api.adbDiag()
+      const lines = [
+        'installed : ' + d.installed,
+        'bin       : ' + d.bin,
+        'binSize   : ' + d.binSize,
+        'libDir    : ' + d.libDir,
+        'libCount  : ' + d.libCount,
+        'key       : ' + (d.key || '(空，首次运行会生成)'),
+        'exit      : ' + d.code,
+        '--- raw ---',
+        d.raw || '(无输出)'
+      ]
+      adbRaw(lines.join('\n'))
+      if (d.installed && d.ok) adbShow('自检通过，adb 能跑', 'ok')
+      else if (d.installed) adbShow('二进制在，但跑不起来，看下面原始输出', 'err')
+      else adbShow('二进制缺失', 'err')
+    } catch (e) {
+      adbShow('自检异常：' + e.message, 'err')
+    }
+  }
+
+  $('adb-pair-btn').onclick = adbPairNow
+  $('adb-connect-btn').onclick = adbConnectNow
+  $('adb-devices-btn').onclick = async () => {
+    adbShow('查设备…')
+    try {
+      const r = await window.api.adbDevices()
+      adbShow(((r.out || '') + ' ' + (r.err || '')).trim().replace(/\n+/g, ' | ').slice(0, 200) || '空', r.ok ? 'ok' : 'err')
+    } catch (e) { adbShow('失败：' + e.message, 'err') }
+  }
+  $('adb-test-btn').onclick = async () => {
+    if (!adbSerial) {
+      try {
+        const d = await window.api.adbDevices()
+        const out = ((d.out || '') + ' ' + (d.err || '')).trim()
+        const live = out.split('\n').map(x => x.trim())
+          .filter(x => /\sdevice$/.test(x) && !/^List of devices/.test(x))
+        if (live.length) {
+          adbSerial = live[0].split(/\s+/)[0]
+          localStorage.setItem('harness.adb.serial', adbSerial)
+        } else {
+          return adbShow('还没有在线设备，先配对再连接', 'err', out)
+        }
+      } catch (e) { return adbShow('抓设备失败：' + e.message, 'err') }
+    }
+    adbShow('执行 id …')
+    try {
+      const r = await window.api.adbShell(adbSerial, 'id')
+      const text = ((r.out || '') + ' ' + (r.err || '')).trim()
+      adbShow(text ? text.slice(0, 200) : '没有输出', r.ok ? 'ok' : 'err')
+    } catch (e) { adbShow('失败：' + e.message, 'err') }
   }
 
   $('drawer-apply').onclick = () => {

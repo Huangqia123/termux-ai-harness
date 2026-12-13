@@ -4,6 +4,48 @@
   var EP = 'http://127.0.0.1:8080'
   var ALIVE = false
 
+  /* ============================================================
+     v1.7.1 远端引擎（家里电脑 / 云主机）
+     配置了远端地址后，健康检查与对话都直接走公网 https，
+     不再依赖机身内嵌的 llama-server；没配置就完全维持原行为。
+     ============================================================ */
+  var R_BASE = 'harness.remote.base'
+  var R_TOKEN = 'harness.remote.token'
+
+  function remoteCfg() {
+    var b = '', t = ''
+    try {
+      b = (localStorage.getItem(R_BASE) || '').trim().replace(/\/+$/, '')
+      t = (localStorage.getItem(R_TOKEN) || '').trim()
+    } catch (e) { }
+    if (!b) return null
+    return { base: b, token: t }
+  }
+
+  function remoteHeaders(extra) {
+    var h = { 'Content-Type': 'application/json' }
+    var c = remoteCfg()
+    if (c && c.token) h['X-Exam-Token'] = c.token
+    if (extra) for (var k in extra) h[k] = extra[k]
+    return h
+  }
+
+  function remoteGet(path) {
+    var c = remoteCfg()
+    if (!c) return Promise.reject(new Error('未配置远端引擎'))
+    return fetch(c.base + path, { cache: 'no-store', headers: remoteHeaders() })
+  }
+
+  function remotePost(path, payload) {
+    var c = remoteCfg()
+    if (!c) return Promise.reject(new Error('未配置远端引擎'))
+    return fetch(c.base + path, {
+      method: 'POST',
+      headers: remoteHeaders(),
+      body: JSON.stringify(payload)
+    })
+  }
+
   function engineStatus() {
     try {
       return JSON.parse((window.AndroidApi && window.AndroidApi.engineStatus && window.AndroidApi.engineStatus()) || '{}')
@@ -37,6 +79,12 @@
   }
 
   function probe() {
+    if (remoteCfg()) {
+      return remoteGet('/health').then(function (r) {
+        ALIVE = !!r.ok
+        return ALIVE
+      }).catch(function () { ALIVE = false; return false })
+    }
     if (hasBridge()) {
       return nativeHttp('/health', null).then(function (r) {
         ALIVE = !!(r && r.status && r.status < 500)
@@ -60,21 +108,66 @@
   window.api = {
     init: function () {
       var st = engineStatus()
+      var rc = remoteCfg()
       return probe().then(function (alive) {
         return {
-          engine: st.installed ? '内嵌 llama.cpp @ 127.0.0.1:8080' : null,
-          models: st.model
-            ? [{ name: st.model, size: (st.size || 0), dir: 'files/models', path: 'local' }]
-            : [],
+          engine: rc
+            ? ('远端引擎 @ ' + rc.base.replace(/^https?:\/\//, ''))
+            : (st.installed ? '内嵌 llama.cpp @ 127.0.0.1:8080' : null),
+          models: rc
+            ? [{ name: '远端模型', size: 0, dir: rc.base, path: 'remote' }]
+            : (st.model
+              ? [{ name: st.model, size: (st.size || 0), dir: 'files/models', path: 'local' }]
+              : []),
           catalog: [],
           totalMemGB: 0,
           cpuThreads: 0,
-          endpoint: EP
+          endpoint: rc ? rc.base : EP,
+          remote: !!rc,
+          alive: !!alive
         }
       })
     },
 
+    /* ---------------- 远端引擎设置 ---------------- */
+    getRemote: function () {
+      var rc = remoteCfg()
+      return rc || { base: '', token: '' }
+    },
+    setRemote: function (base, token) {
+      base = String(base || '').trim().replace(/\/+$/, '')
+      token = String(token || '').trim()
+      try {
+        if (base) {
+          localStorage.setItem(R_BASE, base)
+          localStorage.setItem(R_TOKEN, token)
+        } else {
+          localStorage.removeItem(R_BASE)
+          localStorage.removeItem(R_TOKEN)
+        }
+      } catch (e) { }
+      ALIVE = false
+      return this.init()
+    },
+    testRemote: function (base, token) {
+      base = String(base || '').trim().replace(/\/+$/, '')
+      return fetch(base + '/health', {
+        cache: 'no-store',
+        headers: { 'X-Exam-Token': String(token || '').trim() }
+      }).then(function (r) {
+        if (r.status === 401) throw new Error('令牌不对（401）')
+        if (!r.ok) throw new Error('HTTP ' + r.status)
+        return r.json()
+      })
+    },
+
     startEngine: function (opts) {
+      if (remoteCfg()) {
+        return probe().then(function (alive) {
+          if (!alive) throw new Error('远端引擎连不上，检查地址/令牌，或家里电脑是否开着')
+          return { endpoint: remoteCfg().base }
+        })
+      }
       opts = opts || {}
       if (window.AndroidApi && window.AndroidApi.engineStartOptions) {
         window.AndroidApi.engineStartOptions(Number(opts.ctx) || 4096, Number(opts.ngl) || 0, Number(opts.threads) || 0)
@@ -194,6 +287,23 @@
         temperature: typeof opts.temperature === 'number' ? opts.temperature : 0.7,
         chat_template_kwargs: { enable_thinking: opts.think !== false }
       }
+      if (remoteCfg()) {
+        // 远端是 OpenAI 兼容网关，去掉 llama.cpp 专属字段
+        var rp = {
+          messages: messages,
+          max_tokens: opts.maxTokens || 512,
+          temperature: typeof opts.temperature === 'number' ? opts.temperature : 0.7
+        }
+        return remotePost('/v1/chat/completions', rp).then(function (r) {
+          if (r.status === 401) throw new Error('远端令牌不对（401），检查设置里的 TOKEN')
+          if (!r.ok) throw new Error('远端返回 HTTP ' + r.status)
+          return r.json()
+        }).then(function (j) {
+          if (j.error) throw new Error(j.error.message || String(j.error))
+          var c = j && j.choices && j.choices[0] && j.choices[0].message ? j.choices[0].message.content : ''
+          return { content: c || '' }
+        })
+      }
       if (hasBridge()) {
         return nativeHttp('/v1/chat/completions', payload).then(function (r) {
           if (r.error) throw new Error(r.error)
@@ -221,6 +331,40 @@
           return { content: c || '' }
         })
     },
+
+    /* ---------------------------------------------- 无线调试（内置 adb 客户端） */
+    // Java 侧是同步方法，会阻塞 JS 线程；先让出一帧再调，界面上的“执行中”才画得出来。
+    // WebView 的 @JavascriptInterface 按「方法名 + 参数个数」匹配，
+    // 多传或少传一个参数都会抛 "Method not found"，所以这里必须严格按签名传。
+    _adb: function (name, args) {
+      return new Promise(function (resolve, reject) {
+        if (!window.AndroidApi || typeof window.AndroidApi[name] !== 'function') {
+          return reject(new Error('这个版本没有内置 adb 桥'));
+        }
+        setTimeout(function () {
+          try {
+            var raw = window.AndroidApi[name].apply(window.AndroidApi, args || []);
+            resolve(JSON.parse(raw || '{}'));
+          } catch (e) {
+            reject(e);
+          }
+        }, 30);
+      });
+    },
+    localIp: function () {
+    try {
+      if (!window.AndroidApi || typeof window.AndroidApi.localIp !== 'function') return '';
+      return String(window.AndroidApi.localIp() || '');
+    } catch (e) { return ''; }
+  },
+  adbInfo: function () { return this._adb('adbInfo', []); },
+    adbDiag: function () { return this._adb('adbDiag', []); },
+    adbPair: function (addr, code) { return this._adb('adbPair', [String(addr || ''), String(code || '')]); },
+    adbConnect: function (addr) { return this._adb('adbConnect', [String(addr || '')]); },
+    adbDisconnect: function (addr) { return this._adb('adbDisconnect', [String(addr || '')]); },
+    adbDevices: function () { return this._adb('adbDevices', []); },
+    adbKill: function () { return this._adb('adbKill', []); },
+    adbShell: function (serial, cmd) { return this._adb('adbShell', [String(serial || ''), String(cmd || '')]); },
 
     onChunk: function () {},
     onProgress: function () {},
