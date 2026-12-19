@@ -41,7 +41,4 @@
 
   <!-- Cursor underscore -->
   <rect x="560" y="676" width="236" height="46" rx="23" fill="url(#mark)"/>
-
-  <!-- Small neural node at the prompt vertex -->
-  <circle cx="458" cy="536" r="21" fill="#E8FFF7"/>
 </svg>
