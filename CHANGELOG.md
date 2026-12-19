@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.8.6 - 2026-12-19
+
+全平台换用新品牌图标（终端 `>_` + 本地 AI 星芒），并发布图标 + 字标组合。
+
+- 新增纯 SVG 矢量主图标 `build/icons/logo.svg`，同步替换 Android、Electron 桌面端和文档站点 favicon
+- 新增 `TERMUX AI™ HARNESS` 横向字标组合 `build/icons/logo-lockup.svg`，README 顶部统一使用
+- Android `versionCode` 1080600，`versionName` 1.8.6；桌面端同步升至 1.8.6
+- 重新打包 Android APK，并与 Linux / Windows / macOS 安装包一起发布
+
 ## v1.8.5 - 2026-12-19
 
 修截图读取路径没有真正落实超时的 bug。
