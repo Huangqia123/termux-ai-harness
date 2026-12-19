@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="84" x2="904" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B1412"/>
+      <stop offset="0.55" stop-color="#050B09"/>
+      <stop offset="1" stop-color="#020504"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(500 468) rotate(90) scale(430)">
+      <stop offset="0" stop-color="#2EE6A6" stop-opacity="0.17"/>
+      <stop offset="0.55" stop-color="#2EE6A6" stop-opacity="0.045"/>
+      <stop offset="1" stop-color="#2EE6A6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="92" y1="72" x2="936" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45E6B8"/>
+      <stop offset="0.45" stop-color="#1B8E72"/>
+      <stop offset="1" stop-color="#114E40"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="276" y1="330" x2="780" y2="712" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45F2C0"/>
+      <stop offset="0.48" stop-color="#2EE6A6"/>
+      <stop offset="1" stop-color="#0FCB91"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="556" y1="230" x2="806" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.58" stop-color="#D9FFEF"/>
+      <stop offset="1" stop-color="#8EFFD8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- App tile -->
+  <rect x="36" y="36" width="952" height="952" rx="228" fill="url(#bg)"/>
+  <rect x="36" y="36" width="952" height="952" rx="228" fill="url(#glow)"/>
+  <rect x="43" y="43" width="938" height="938" rx="221" stroke="url(#ring)" stroke-width="14"/>
+  <rect x="62" y="62" width="900" height="900" rx="204" stroke="#A7FFE3" stroke-opacity="0.10" stroke-width="3"/>
+
+  <!-- Terminal prompt: harnessed local AI shell -->
+  <path d="M288 350L458 536L288 722" stroke="url(#mark)" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- AI spark / local intelligence -->
+  <path d="M680 222C694 300 742 348 820 362C742 376 694 424 680 502C666 424 618 376 540 362C618 348 666 300 680 222Z" fill="url(#spark)"/>
+
+  <!-- Cursor underscore -->
+  <rect x="560" y="676" width="236" height="46" rx="23" fill="url(#mark)"/>
+
+  <!-- Small neural node at the prompt vertex -->
+  <circle cx="458" cy="536" r="21" fill="#E8FFF7"/>
+</svg>
