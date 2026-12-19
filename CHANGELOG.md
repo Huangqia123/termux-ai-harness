@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.8.5 - 2026-12-19
+
+修截图读取路径没有真正落实超时的 bug。
+
+- `DeviceBridge.rawExecBytes` 改为异步线程读 stdout，主线程按 deadline 轮询进程状态；超时立即 `destroy()` 并返回 null，不再被 `su -c cat` 的阻塞 `read()` 卡死调用线程
+- `rawExec` 同步改用 `waitForProcess`，捕获中断并恢复线程中断标记，避免超时/中断失效
+- Android `versionCode` 1080500，`versionName` 1.8.5
+
 ## v1.8.0 - 2026-12-13
 
 内置 adb 走无线调试，摆脱 Shizuku 依赖；连同 v1.7.7–v1.7.9 的云端引擎一并开源。

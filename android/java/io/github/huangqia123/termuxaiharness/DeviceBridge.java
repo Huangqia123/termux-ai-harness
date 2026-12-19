@@ -277,13 +277,17 @@ public class DeviceBridge {
                     } catch (Exception ignored) { }
                 }
             });
+            t.setDaemon(true);
             t.start();
-            if (!p.waitFor(timeoutMs, TimeUnit.MILLISECONDS)) {
+            if (!waitForProcess(p, timeoutMs)) {
                 p.destroy();
                 return null;
             }
             t.join(1000);
             return new String(bos.toByteArray(), "UTF-8");
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return null;
         } catch (Exception e) {
             return null;
         } finally {
@@ -293,19 +297,53 @@ public class DeviceBridge {
 
     private byte[] rawExecBytes(String[] argv, int timeoutMs) {
         Process p = null;
+        Thread reader = null;
+        final ByteArrayOutputStream bos = new ByteArrayOutputStream();
         try {
             p = Runtime.getRuntime().exec(argv);
-            ByteArrayOutputStream bos = new ByteArrayOutputStream();
-            InputStream in = p.getInputStream();
-            byte[] buf = new byte[8192];
-            int n;
-            while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
-            p.waitFor(timeoutMs, TimeUnit.MILLISECONDS);
+            final InputStream in = p.getInputStream();
+            reader = new Thread(new Runnable() {
+                public void run() {
+                    try {
+                        byte[] buf = new byte[8192];
+                        int n;
+                        while ((n = in.read(buf)) > 0) bos.write(buf, 0, n);
+                    } catch (Exception ignored) { }
+                }
+            });
+            reader.setDaemon(true);
+            reader.start();
+            if (!waitForProcess(p, timeoutMs)) {
+                p.destroy();
+                return null;
+            }
+            reader.join(1000);
             return bos.toByteArray();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return null;
         } catch (Exception e) {
             return null;
         } finally {
             if (p != null) try { p.destroy(); } catch (Exception ignored) { }
+        }
+    }
+
+    private boolean waitForProcess(Process p, int timeoutMs) throws InterruptedException {
+        long deadline = System.currentTimeMillis() + timeoutMs;
+        while (System.currentTimeMillis() < deadline) {
+            try {
+                p.exitValue();
+                return true;
+            } catch (IllegalThreadStateException running) {
+                Thread.sleep(Math.min(50L, Math.max(0L, deadline - System.currentTimeMillis())));
+            }
+        }
+        try {
+            p.exitValue();
+            return true;
+        } catch (IllegalThreadStateException running) {
+            return false;
         }
     }
 
