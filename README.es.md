@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="build/icons/512x512.png" width="128" alt="Termux AI Harness" />
-
-# Termux AI Harness
+<img src="build/icons/logo-lockup.png" width="560" alt="Termux AI Harness" />
 
 **Convierte cualquier máquina en una terminal de IA sin conexión**
 

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="640" viewBox="0 0 1800 640" fill="none">
+  <defs>
+    <linearGradient id="bannerBg" x1="80" y1="30" x2="1720" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B1412"/>
+      <stop offset="0.55" stop-color="#050B09"/>
+      <stop offset="1" stop-color="#020504"/>
+    </linearGradient>
+    <radialGradient id="bannerGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(960 320) rotate(90) scale(760 900)">
+      <stop offset="0" stop-color="#2EE6A6" stop-opacity="0.11"/>
+      <stop offset="0.62" stop-color="#2EE6A6" stop-opacity="0.025"/>
+      <stop offset="1" stop-color="#2EE6A6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bannerRing" x1="70" y1="26" x2="1734" y2="620" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45E6B8"/>
+      <stop offset="0.45" stop-color="#1B8E72"/>
+      <stop offset="1" stop-color="#114E40"/>
+    </linearGradient>
+    
+    <linearGradient id="ic-bg" x1="120" y1="84" x2="904" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B1412"/>
+      <stop offset="0.55" stop-color="#050B09"/>
+      <stop offset="1" stop-color="#020504"/>
+    </linearGradient>
+    <radialGradient id="ic-glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(500 468) rotate(90) scale(430)">
+      <stop offset="0" stop-color="#2EE6A6" stop-opacity="0.17"/>
+      <stop offset="0.55" stop-color="#2EE6A6" stop-opacity="0.045"/>
+      <stop offset="1" stop-color="#2EE6A6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ic-ring" x1="92" y1="72" x2="936" y2="940" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45E6B8"/>
+      <stop offset="0.45" stop-color="#1B8E72"/>
+      <stop offset="1" stop-color="#114E40"/>
+    </linearGradient>
+    <linearGradient id="ic-mark" x1="276" y1="330" x2="780" y2="712" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#45F2C0"/>
+      <stop offset="0.48" stop-color="#2EE6A6"/>
+      <stop offset="1" stop-color="#0FCB91"/>
+    </linearGradient>
+    <linearGradient id="ic-spark" x1="556" y1="230" x2="806" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.58" stop-color="#D9FFEF"/>
+      <stop offset="1" stop-color="#8EFFD8"/>
+    </linearGradient>
+  
+  </defs>
+  <rect x="18" y="18" width="1764" height="604" rx="128" fill="url(#bannerBg)"/>
+  <rect x="18" y="18" width="1764" height="604" rx="128" fill="url(#bannerGlow)"/>
+  <rect x="25" y="25" width="1750" height="590" rx="121" stroke="url(#bannerRing)" stroke-width="12"/>
+  <rect x="44" y="44" width="1712" height="552" rx="104" stroke="#A7FFE3" stroke-opacity="0.08" stroke-width="2"/>
+  <g transform="translate(58 98) scale(0.44)">
+
+  
+
+  <!-- App tile -->
+  <rect x="36" y="36" width="952" height="952" rx="228" fill="url(#ic-bg)"/>
+  <rect x="36" y="36" width="952" height="952" rx="228" fill="url(#ic-glow)"/>
+  <rect x="43" y="43" width="938" height="938" rx="221" stroke="url(#ic-ring)" stroke-width="14"/>
+  <rect x="62" y="62" width="900" height="900" rx="204" stroke="#A7FFE3" stroke-opacity="0.10" stroke-width="3"/>
+
+  <!-- Terminal prompt: harnessed local AI shell -->
+  <path d="M288 350L458 536L288 722" stroke="url(#ic-mark)" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- AI spark / local intelligence -->
+  <path d="M680 222C694 300 742 348 820 362C742 376 694 424 680 502C666 424 618 376 540 362C618 348 666 300 680 222Z" fill="url(#ic-spark)"/>
+
+  <!-- Cursor underscore -->
+  <rect x="560" y="676" width="236" height="46" rx="23" fill="url(#ic-mark)"/>
+
+  </g>
+  <g aria-label="TERMUX AI" fill-rule="evenodd" clip-rule="evenodd">
+  <path d="M603.384 223.64H558.24V198.8H677.904V223.64H632.76V350.0H603.384Z" fill="#F2FFF9"/>
+  <path d="M705.184 198.8H814.48V223.64H734.56V261.872H808.216V286.28H734.56V325.16H814.48V350.0H705.184Z" fill="#F2FFF9"/>
+  <path d="M964.88 299.888V350.0H935.5039999999999V306.584L922.544 292.112H875.4559999999999V350.0H846.0799999999999V198.8H940.904L964.016 222.128V267.92L949.328 282.824ZM875.4559999999999 267.92H927.512L935.072 260.36V230.98399999999998L927.512 223.424H875.4559999999999Z" fill="#F2FFF9"/>
+  <path d="M1001.8799999999999 198.8H1029.096L1074.024 296.432H1074.456L1119.6 198.8H1146.8159999999998V350.0H1118.52V257.984H1118.088L1083.312 328.832H1065.168L1030.608 257.984H1030.176V350.0H1001.8799999999999Z" fill="#F2FFF9"/>
+  <path d="M1184.896 324.08V198.8H1214.272V313.928L1225.288 324.944H1267.624L1278.6399999999999 313.928V198.8H1308.016V324.08L1282.096 350.0H1210.816Z" fill="#F2FFF9"/>
+  <path d="M1385.8400000000001 272.024 1335.296 198.8H1368.344L1402.472 248.48000000000002L1436.6000000000001 198.8H1469.6480000000001L1419.104 272.88800000000003L1471.808 350.0H1438.76L1402.472 296.648L1366.184 350.0H1333.136Z" fill="#F2FFF9"/>
+  <path d="M1571.264 198.8H1598.048L1653.3439999999998 350.0H1623.5359999999998L1611.224 316.52H1558.088L1545.7759999999998 350.0H1515.9679999999998ZM1604.744 292.328 1584.656 234.872H1584.224L1564.7839999999999 292.328Z" fill="#2EE6A6"/>
+  <path d="M1679.5439999999999 198.8H1708.92V350.0H1679.5439999999999Z" fill="#2EE6A6"/>
+  </g>
+  <g aria-label="HARNESS" fill-rule="evenodd" clip-rule="evenodd">
+  <path d="M562.25 409.0H568.97V430.63H592.77V409.0H599.49V458.0H592.77V436.51H568.97V458.0H562.25Z" fill="#77B8A6"/>
+  <path d="M655.36 409.0H662.08L679.72 458.0H672.79L668.45 445.54H649.0600000000001L644.72 458.0H637.79ZM666.7 439.87 658.79 416.98H658.65L650.88 439.87Z" fill="#77B8A6"/>
+  <path d="M754.0 442.6V458.0H747.28V444.28L741.47 438.05H724.74V458.0H718.02V409.0H746.93L753.72 415.79V431.05L748.3299999999999 436.44ZM724.74 432.31H743.92L747.0699999999999 429.23V417.82L743.92 414.74H724.74Z" fill="#77B8A6"/>
+  <path d="M796.15 409.0H802.4499999999999L826.74 446.94H826.88V409.0H833.3199999999999V458.0H827.02L802.73 420.06H802.59V458.0H796.15Z" fill="#77B8A6"/>
+  <path d="M875.8199999999999 409.0H908.7199999999999V414.88H882.54V430.49H906.6899999999999V436.3H882.54V452.12H908.7199999999999V458.0H875.8199999999999Z" fill="#77B8A6"/>
+  <path d="M948.0699999999999 451.21V445.89H954.7199999999999V449.04L957.7299999999999 452.12H973.7599999999999L976.8399999999999 448.97V438.89L973.7599999999999 435.88H954.9999999999999L948.2099999999999 429.02V415.79L954.9999999999999 409.0H976.1399999999999L982.9299999999998 415.79V421.18H976.3499999999999V417.96L973.2699999999999 414.88H957.9399999999999L954.8599999999999 417.96V426.92L957.9399999999999 430.0H976.6999999999999L983.4899999999999 436.79V451.07L976.56 458.0H954.8599999999999Z" fill="#77B8A6"/>
+  <path d="M1023.54 451.21V445.89H1030.1899999999998V449.04L1033.1999999999998 452.12H1049.23L1052.31 448.97V438.89L1049.23 435.88H1030.47L1023.68 429.02V415.79L1030.47 409.0H1051.61L1058.3999999999999 415.79V421.18H1051.82V417.96L1048.74 414.88H1033.4099999999999L1030.33 417.96V426.92L1033.4099999999999 430.0H1052.1699999999998L1058.96 436.79V451.07L1052.03 458.0H1030.33Z" fill="#77B8A6"/>
+  </g>
+</svg>

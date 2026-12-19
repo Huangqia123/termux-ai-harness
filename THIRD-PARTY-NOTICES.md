@@ -42,6 +42,16 @@ Llama 3.2 Community License 关键义务：
 
 本项目的脚本以 "Built with Llama" 之外的方式与模型解耦——脚本本身不含任何模型权重，模型由用户自行下载或从本仓库 Release 获取。
 
+
+## 字体（Logo 字标）
+
+- 字体：Chakra Petch（Bold / Medium）
+- 作者：The Chakra Petch Project Authors
+- 许可：SIL Open Font License 1.1
+- 来源：https://github.com/google/fonts/tree/main/ofl/chakrapetch
+- 用途：仅用于 `build/icons/logo-lockup.svg` 与 `build/icons/wordmark.svg` 的字标轮廓路径（已转为矢量轮廓，不随项目分发字体文件）
+- 许可全文：`licenses/ChakraPetch-OFL.txt`
+
 ## 免责
 
 模型输出由模型自身生成，本项目不提供任何关于输出准确性、合法性或适用性的担保。使用本地模型处理数据时，请自行评估隐私与合规风险。
