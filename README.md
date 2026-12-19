@@ -20,6 +20,14 @@
 
 [官网](https://huangqia123.github.io/termux-ai-harness/) · [使用手册](https://huangqia123.github.io/termux-ai-harness/manual/) · [下载](#-下载安装) · [常见问题](#-常见问题)
 
+![简体中文](https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-%E2%9C%93-58a6ff?style=for-the-badge)
+![繁體中文](https://img.shields.io/badge/%E7%B9%81%E9%AB%94%E4%B8%AD%E6%96%87-%E2%9C%93-58a6ff?style=for-the-badge)
+![English (US)](https://img.shields.io/badge/English%20%28US%29-%E2%9C%93-58a6ff?style=for-the-badge)
+![English (UK)](https://img.shields.io/badge/English%20%28UK%29-%E2%9C%93-58a6ff?style=for-the-badge)
+![Français](https://img.shields.io/badge/Fran%C3%A7ais-%E2%9C%93-58a6ff?style=for-the-badge)
+![Español](https://img.shields.io/badge/Espa%C3%B1ol-%E2%9C%93-58a6ff?style=for-the-badge)
+![العربية](https://img.shields.io/badge/%D8%A7%D9%84%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%E2%9C%93-58a6ff?style=for-the-badge)
+
 </div>
 
 ---
@@ -73,7 +81,7 @@ Android / Linux / Windows / macOS / 网页版，同一套 renderer，同一套�
 | **联网搜索** | 输入框旁「联网」开关，Bing → DuckDuckGo → 中文维基百科 三级回退，全部免费、不需要 Key，结果喂给模型并要求标注来源 |
 | **看图** | 输入框旁「图片」按钮，支持 `Ctrl+V` 粘贴与拖拽，图片压到最长边 1024 转 JPEG，走 OpenAI `image_url` 协议；需要开多模态的 `llama-server` |
 | **网页读取** | 聊天里带网址，应用用离屏窗口真实打开它，取渲染后正文 + 首屏截图交给模型，不经过任何第三方 API |
-| **中英双语** | 右上角一键切换，静态文案走 `data-i18n`，动态提示走 `I18N.tx()`，语言状态记在 `localStorage` |
+| **多语言界面** | 简体中文 · 繁體中文 · English (US) · English (UK) · Français · Español · العربية；静态文案走 `data-i18n`，动态提示走 `I18N.tx()`，语言状态记在 `localStorage` |
 | **模型管理** | 按内存推荐档位、列出候选 GGUF、显示体积与量化方式，选完自己下 |
 
 | **操控手机** | v1.7.0 起：模型输出 `DEV: input tap 500 800` 这类命令，应用真的执行并把 shell 输出回灌。权限首选 **Shizuku**（内置 `ShizukuProvider`，App 直接出现在 Shizuku 授权列表，授权后走 `Shizuku.newProcess`），其次 root（`su -c`），最后 Termux `rish` 兜底；白名单 + 黑名单双闸在 Java 层硬拦，不依赖界面确认 |
