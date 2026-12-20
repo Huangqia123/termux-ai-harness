@@ -1,0 +1,22 @@
+name: Build Unsigned HarmonyOS HAP
+
+# 需要一台装有 DevEco Studio 命令行工具 / HarmonyOS SDK 的 self-hosted runner（标签 harmonyos）。
+on:
+  workflow_dispatch:
+
+jobs:
+  harmony-unsigned:
+    runs-on: [self-hosted, harmonyos]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build unsigned HAP
+        run: bash harmony/scripts/build-unsigned-hap.sh
+
+      - name: Upload unsigned HAP
+        uses: actions/upload-artifact@v4
+        with:
+          name: TermuxAIHarness-2.0.0-harmonyos-unsigned
+          path: harmony/dist/*.hap
+          if-no-files-found: error

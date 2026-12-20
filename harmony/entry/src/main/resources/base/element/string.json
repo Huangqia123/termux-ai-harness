@@ -1,0 +1,16 @@
+{
+  "string": [
+    {
+      "name": "module_desc",
+      "value": "Termux AI Harness entry module"
+    },
+    {
+      "name": "EntryAbility_desc",
+      "value": "Termux AI Harness"
+    },
+    {
+      "name": "EntryAbility_label",
+      "value": "Termux AI Harness"
+    }
+  ]
+}

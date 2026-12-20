@@ -32,3 +32,15 @@ android/native_so/libprotobuf.so*
 android/native_so/libfmt.so*
 android/native_so/libutf8_validity.so
 android/native_so/libdouble-conversion.so
+
+# iOS / HarmonyOS build artifacts
+ios/build/
+ios/dist/
+ios/DerivedData/
+harmony/build/
+harmony/dist/
+harmony/entry/build/
+harmony/.hvigor/
+harmony/oh_modules/
+harmony/entry/oh_modules/
+harmony/local.properties

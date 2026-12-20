@@ -1,0 +1,9 @@
+{
+  "name": "entry",
+  "version": "2.0.0",
+  "description": "Termux AI Harness HarmonyOS NEXT entry module",
+  "main": "",
+  "author": "Huangqia123",
+  "license": "MIT",
+  "dependencies": {}
+}
