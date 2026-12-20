@@ -1,0 +1,7 @@
+83643ae418529d71edd50c976f2a500f887b2037b8ed6be46a39e4efae5555b9  TermuxAIHarness-2.0.0-android.apk
+758a3af903a40d2306610b5fa4631c99ecc93f8f81b537b41fe71096881bece2  TermuxAIHarness-2.0.0-linux-x86_64.AppImage
+5a8e7d3a8d4f6cce5032752d2deabe3e87f5efde07d30445cc29b5ba5ba4bb4e  TermuxAIHarness-2.0.0-win-x64.zip
+5525ba7f82122655693b40f7e437864d292c11ba2c03eaa28cee47280f4eebca  TermuxAIHarness-2.0.0-mac-arm64.zip
+40bb1c88f68bdf042faa8569597b287613fd4ba212a98de613feb0e073a1c0e0  TermuxAIHarness-2.0.0-mac-x64.zip
+8b0229f70f42439abc7df54ce1e05962b65be9c2e34f097a10b7f239d0e2baf4  TermuxAIHarness-2.0.0-ios-unsigned.ipa
+b07ad7fb352986570f70fa805c4946f16683e9ea4f7262c35967144d4fcf4f77  TermuxAIHarness-2.0.0-harmonyos-unsigned.hap

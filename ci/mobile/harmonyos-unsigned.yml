@@ -1,18 +1,42 @@
 name: Build Unsigned HarmonyOS HAP
 
-# 需要一台装有 DevEco Studio 命令行工具 / HarmonyOS SDK 的 self-hosted runner（标签 harmonyos）。
 on:
   workflow_dispatch:
+  push:
+    tags:
+      - 'v2.*'
 
 jobs:
   harmony-unsigned:
-    runs-on: [self-hosted, harmonyos]
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Download HarmonyOS Command Line Tools 6.1.1.280
+        run: |
+          mkdir -p "$RUNNER_TEMP/hmos"
+          curl -L --retry 3 -o "$RUNNER_TEMP/hmos/tools.zip" https://libsdl.org/harmonyos-devtools/commandline-tools-linux-x64-6.1.1.280.zip
+          unzip -q -o "$RUNNER_TEMP/hmos/tools.zip" -d "$RUNNER_TEMP/hmos"
+          mkdir -p "$RUNNER_TEMP/hmos/command-line-tools/tool/node/bin"
+          ln -sf "$(command -v node)" "$RUNNER_TEMP/hmos/command-line-tools/tool/node/bin/node"
+          ln -sf "$(command -v npm)"  "$RUNNER_TEMP/hmos/command-line-tools/tool/node/bin/npm"
+          ln -sf "$(command -v npx)"  "$RUNNER_TEMP/hmos/command-line-tools/tool/node/bin/npx"
+
       - name: Build unsigned HAP
-        run: bash harmony/scripts/build-unsigned-hap.sh
+        env:
+          T: ${{ runner.temp }}/hmos/command-line-tools
+        run: |
+          export PATH="$T/bin:$PATH"
+          export DEVECO_NODE_HOME="$T/tool/node"
+          export DEVECO_SDK_HOME="$T/sdk"
+          export LD_LIBRARY_PATH="$T/sdk/default/hms/toolchains/lib:$T/sdk/default/openharmony/toolchains/lib:$T/sdk/default/openharmony/previewer/common/bin:$T/sdk/default/hms/previewer/common/bin:${LD_LIBRARY_PATH:-}"
+          bash harmony/scripts/build-unsigned-hap.sh
 
       - name: Upload unsigned HAP
         uses: actions/upload-artifact@v4

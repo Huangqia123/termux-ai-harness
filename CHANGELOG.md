@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.0.0 - 2026-12-20
+
+**Termux AI Harness 2.0.0 · 移动端扩展版。** 在 1.8.7 的全平台桌面/Android 版本之上，新增 iOS / iPadOS 与 HarmonyOS NEXT 的未签名安装包。
+
+- 新增 iOS / iPadOS 工程 `ios/`：SwiftUI + WKWebView 原生外壳，内置网页界面，Bundle ID `io.github.huangqia123.termuxaiharness`，版本 2.0.0（Build 200），最低 iOS 15.0
+- 新增 HarmonyOS NEXT 工程 `harmony/`：Stage 模型 + ArkUI Web 组件，Bundle ID `io.github.huangqia123.termuxaiharness`，versionName 2.0.0 / versionCode 2000000，支持 phone / tablet
+- 发布未签名 `.ipa` 与 `.hap`，需用户自行用 Apple ID / 自签证书或 DevEco Studio 手动签名后安装
+- iOS 未签名包由 GitHub Actions `macos-26` Runner 使用 Xcode 实际构建；HarmonyOS 未签名包由 HarmonyOS Command Line Tools 6.1.1（hvigorw + API 23 SDK）实际构建
+- Android、Linux、Windows、macOS 版本同步升至 2.0.0，一并提供全平台发行包与 `SHA256SUMS-2.0.0.txt`
+- 移动端当前为网页界面外壳，独立 `llama.cpp` 进程内推理将在后续版本接入；iOS / HarmonyOS 暂不能直接运行本地 `llama-server`
+
 ## v1.8.7 - 2026-12-20
 
 界面左上角品牌标识也换成新图标（终端 `>_` + AI 星芒），不再使用旧的 CSS 占位 `>_`。

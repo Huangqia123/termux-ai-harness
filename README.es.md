@@ -30,6 +30,8 @@ Inferencia local con llama.cpp · sin claves API · funciona sin conexión
 
 ---
 
+> **v2.0.0 ya está disponible (20/12/2026)**: añade paquetes sin firmar de iOS / iPadOS `.ipa` y HarmonyOS NEXT `.hap` (requieren firma manual), con Android / Linux / Windows / macOS actualizados a 2.0.0. Los paquetes móviles envuelven actualmente la interfaz web integrada; la inferencia `llama.cpp` autónoma en proceso llegará en una versión posterior.<br>Descarga: [Releases v2.0.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.0.0) · Sumas de verificación: [SHA256SUMS-2.0.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/SHA256SUMS-2.0.0.txt)
+
 ## Descripción general 🧊
 
 **Termux AI Harness** es una terminal de IA que se ejecuta en tu propio dispositivo. Usa el `llama-server` de [llama.cpp](https://github.com/ggml-org/llama.cpp) como motor de inferencia y delante coloca un cliente de chat que ejecuta comandos — todo pasa por `127.0.0.1`, así que funciona sin conexión.

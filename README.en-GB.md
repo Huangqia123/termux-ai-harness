@@ -30,6 +30,8 @@ Local llama.cpp inference · zero API keys · works without a network
 
 ---
 
+> **v2.0.0 is out (20 Dec 2026)**: adds unsigned iOS / iPadOS `.ipa` and HarmonyOS NEXT `.hap` builds (manual signing required), with Android / Linux / Windows / macOS upgraded to 2.0.0. The mobile packages currently wrap the built-in web UI; standalone in-process `llama.cpp` inference is coming in a later release.<br>Download: [Releases v2.0.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.0.0) · Checksums: [SHA256SUMS-2.0.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/SHA256SUMS-2.0.0.txt)
+
 ## Project Overview 🧊
 
 **Termux AI Harness** is an AI terminal that runs on your own device. It uses the `llama-server` from [llama.cpp](https://github.com/ggml-org/llama.cpp) as the inference backend and puts a command-running chat client in front of it — everything stays on `127.0.0.1`, so it works without a network.

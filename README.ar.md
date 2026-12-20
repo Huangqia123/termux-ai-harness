@@ -32,6 +32,8 @@
 
 ---
 
+> **صدر الإصدار v2.0.0 (2026-12-20)**: يضيف حزم iOS / iPadOS غير الموقّعة `.ipa` وحزم HarmonyOS NEXT غير الموقّعة `.hap` (يلزم التوقيع اليدوي)، مع ترقية Android / Linux / Windows / macOS إلى 2.0.0. تغلّف حزم الجوال حاليًا واجهة الويب المدمجة؛ وسيأتي استدلال `llama.cpp` المستقل داخل العملية في إصدار لاحق.<br>التنزيل: [Releases v2.0.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.0.0) · المجاميع الاختبارية: [SHA256SUMS-2.0.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/SHA256SUMS-2.0.0.txt)
+
 ## نظرة عامة على المشروع 🧊
 
 **Termux AI Harness** طرفية ذكاء اصطناعي تعمل على جهازك أنت. تستخدم `llama-server` من [llama.cpp](https://github.com/ggml-org/llama.cpp) خلفيةً للاستدلال، وتضع أمامه عميل محادثة قادرًا على تنفيذ الأوامر — كل شيء يبقى على `127.0.0.1`، لذلك يعمل دون اتصال بالشبكة.

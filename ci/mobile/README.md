@@ -2,7 +2,7 @@
 
 这两个文件是 2.0.0 移动端未签名打包的 GitHub Actions 工作流模板：
 
-- `ios-unsigned.yml`：macOS Runner 上调 `ios/scripts/build-unsigned-ipa.sh`，上传未签名 `.ipa` artifact
-- `harmonyos-unsigned.yml`：在带 `harmonyos` 标签的 self-hosted Runner 上调 `harmony/scripts/build-unsigned-hap.sh`，上传未签名 `.hap` artifact
+- `ios-unsigned.yml`：`macos-26` Runner 调 `ios/scripts/build-unsigned-ipa.sh`，上传未签名 `.ipa` artifact
+- `harmonyos-unsigned.yml`：`ubuntu-latest` 下载 HarmonyOS Command Line Tools 6.1.1.280（hvigor + API 24 SDK），调 `harmony/scripts/build-unsigned-hap.sh`，上传未签名 `.hap` artifact
 
-当前仓库 OAuth 推送凭据没有 `workflow` scope，无法直接推送到 `.github/workflows/`。可以在 GitHub 网页端手动复制过去，或给推送凭据补上 `workflow` scope 后再移动。
+仓库内 `.github/workflows/mobile.yml` 已启用 iOS 构建并成功产出 2.0.0 未签名 `.ipa`。新的 PR/提交如果要改 `.github/workflows/`，需要带 `workflow` scope 的凭据或通过 GitHub 网页端提交。

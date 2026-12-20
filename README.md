@@ -30,6 +30,8 @@
 
 ---
 
+> **v2.0.0 已发布（2026-12-20）**：新增 iOS / iPadOS 未签名 `.ipa` 与 HarmonyOS NEXT 未签名 `.hap`，均需手动签名后安装；Android / Linux / Windows / macOS 同步升级。当前移动端为内置网页外壳，独立 `llama.cpp` 进程内推理将在后续版本接入。<br>下载：[Releases v2.0.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.0.0) · 校验：[SHA256SUMS-2.0.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/SHA256SUMS-2.0.0.txt)
+
 ## 项目概述 🧊
 
 **Termux AI Harness** 是一个跑在你自己设备上的 AI 终端。它把 [llama.cpp](https://github.com/ggml-org/llama.cpp) 的 `llama-server` 当推理后端，前面套一个会执行命令的聊天客户端 —— 全程 `127.0.0.1`，不联网也能用。

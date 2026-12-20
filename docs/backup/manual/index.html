@@ -187,8 +187,8 @@
         <li>8GB 以上：跑 3B，<code>-c 2048</code>，这是推荐起点。</li>
       </ul>
       <div class="warn"><strong>留一半内存给系统。</strong>Android 的内存回收很凶，<code>llama-server</code> 常驻超过可用内存的一半，很容易被系统直接杀掉，表现为“聊两句就断”。</div>
-      <h2>暂不支持</h2>
-      <p>纯血鸿蒙（HarmonyOS NEXT）没有可用的 POSIX shell，装不了 llama.cpp；iOS / iPadOS 沙箱不允许 fork/exec 外部二进制。这两项不是待办，是环境本身不满足。</p>
+      <h2>移动端说明</h2>
+      <p>iOS / iPadOS 与 HarmonyOS NEXT 自 2.0.0 起提供<strong>未签名</strong>原生外壳包（<code>.ipa</code> / <code>.hap</code>），需用 AltStore / Sideloadly / Xcode 或 DevEco Studio 手动签名后安装。当前版本内置网页界面，独立 <code>llama.cpp</code> 进程内推理尚未接入；Android 仍建议走 Termux + APK 的完整本地推理方案。</p>
     </section>
 
     <!-- 03 -->
@@ -197,11 +197,11 @@
       <h1>拿到安装包，并确认它没坏</h1>
       <p>官网首页的下载区会实时从 GitHub Releases 拉版本号和文件名，点平台名直接开始下载，默认走国内加速节点，文件与 GitHub 原包逐字节一致。</p>
       <h2>从命令行取</h2>
-<pre><code># 以 v1.5.0 为例，换成 latest 可自动取最新
-curl -L -O https://github.com/Huangqia123/termux-ai-harness/releases/download/v1.5.0/TermuxAIHarness-1.5.0-android.apk
-curl -L -O https://github.com/Huangqia123/termux-ai-harness/releases/download/v1.5.0/SHA256SUMS-1.5.0.txt</code></pre>
+<pre><code># 以 v2.0.0 为例，换成 latest 可自动取最新
+curl -L -O https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/TermuxAIHarness-2.0.0-android.apk
+curl -L -O https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/SHA256SUMS-2.0.0.txt</code></pre>
       <h2>校验</h2>
-<pre><code>sha256sum -c SHA256SUMS-1.5.0.txt</code></pre>
+<pre><code>sha256sum -c SHA256SUMS-2.0.0.txt</code></pre>
       <p>看到每行 <code>OK</code> 就说明文件完整。加速节点偶尔抽风时不一定是文件坏，也可以点每张下载卡下面的「GitHub 原链」重下一次。</p>
       <div class="note">如果你是直接克隆仓库用脚本（不装 GUI），这一步可以跳过——脚本就在仓库 <code>bin/</code> 和 <code>install.sh</code> 里。</div>
     </section>
@@ -492,11 +492,11 @@ bash install.sh --system     # 装到 /usr/local/bin，需要写权限</code></p
       <div class="kicker">20 · 收尾</div>
       <h1>更新、许可、以及怎么提问题</h1>
       <h2>看有什么新东西</h2>
-      <p><code>CHANGELOG.md</code> 按版本记录，最新的是 v1.5.0：新增「深度思考」（支持 Qwen3 / R1 蒸馏这类会吐 <code>reasoning_content</code> 的模型）和「联网搜索」（Bing → DuckDuckGo → 中文维基三级回退，全免费、不要 API key）。</p>
+      <p><code>CHANGELOG.md</code> 按版本记录，最新的是 v2.0.0：新增 iOS / iPadOS 未签名 <code>.ipa</code> 与 HarmonyOS NEXT 未签名 <code>.hap</code>，Android / Linux / Windows / macOS 同步升级并附全平台 <code>SHA256SUMS-2.0.0.txt</code>。</p>
       <h2>升级</h2>
 <pre><code>git pull
 bash install.sh
-# 桌面端 / APK：重新从 Releases 下载对应平台的新包</code></pre>
+# 桌面端 / APK / iOS IPA / HarmonyOS HAP：重新从 Releases 下载对应平台的新包</code></pre>
       <h2>遇到问题</h2>
       <p>去 <a href="https://github.com/Huangqia123/termux-ai-harness/issues" target="_blank" rel="noopener">Issues</a> 提，附上：平台、机型与内存、模型文件名、<code>-c/-t</code> 参数、完整报错行。少一样都很难定位。</p>
       <h2>许可</h2>
