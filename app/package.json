@@ -1,6 +1,6 @@
 {
   "name": "termux-ai-harness-app",
-  "version": "1.8.6",
+  "version": "1.8.7",
   "description": "Termux AI Harness desktop app — offline AI terminal with model bootstrap",
   "main": "main.js",
   "author": {
@@ -28,6 +28,12 @@
       "device.js",
       "preload.js",
       "renderer/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icons/512x512.png",
+        "to": "icon.png"
+      }
     ],
     "linux": {
       "target": [

@@ -977,7 +977,10 @@ function registerIpc() {
 /* ------------------------------------------------------------------- boot */
 
 function createWindow() {
-  mainWindow = new BrowserWindow({
+  const iconPath = app.isPackaged
+    ? path.join(process.resourcesPath, 'icon.png')
+    : path.join(__dirname, 'build', 'icons', '512x512.png')
+  const winOpts = {
     width: 1040,
     height: 760,
     minWidth: 720,
@@ -990,7 +993,9 @@ function createWindow() {
       contextIsolation: true,
       nodeIntegration: false
     }
-  })
+  }
+  if (fs.existsSync(iconPath)) winOpts.icon = iconPath
+  mainWindow = new BrowserWindow(winOpts)
   const shot = !!process.env.TAH_SHOT
   mainWindow.loadFile(path.join(__dirname, 'renderer', 'index.html'), shot ? { query: { shot: '1' } } : undefined)
 

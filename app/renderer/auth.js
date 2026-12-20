@@ -169,7 +169,7 @@
     if (!onboard) {
       onboard = el('div', 'onboard')
       onboard.innerHTML = `<div class="ob-card"><div class="ob-head">
-        <span class="brand-mark">&gt;_</span>
+        <img class="brand-mark" src="logo.svg" width="26" height="26" alt="" />
         <div><h2>设置账号</h2><p class="ob-sub">所有数据只留在这台设备上，不上传、不联网</p></div>
       </div><div class="ob-body"></div><div class="ob-foot"></div></div>`
       document.body.append(onboard)

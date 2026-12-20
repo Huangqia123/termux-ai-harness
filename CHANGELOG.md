@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.8.7 - 2026-12-20
+
+界面左上角品牌标识也换成新图标（终端 `>_` + AI 星芒），不再使用旧的 CSS 占位 `>_`。
+
+- 桌面端、网页版、Android 内置页面顶栏统一使用新 Logo SVG
+- 修复 Electron 窗口未设置 `BrowserWindow.icon` 导致 Linux 标题栏显示默认图标的问题
+- Android `versionCode` 1080700，`versionName` 1.8.7；桌面端同步升至 1.8.7
+
 ## v1.8.6 - 2026-12-19
 
 全平台换用新品牌图标（终端 `>_` + 本地 AI 星芒），并发布图标 + 字标组合。
