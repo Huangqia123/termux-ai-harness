@@ -1,44 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="bg" x1="120" y1="84" x2="904" y2="940" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#0B1412"/>
-      <stop offset="0.55" stop-color="#050B09"/>
-      <stop offset="1" stop-color="#020504"/>
+    <linearGradient id="bg" x1="8" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0E1A16"/>
+      <stop offset="0.55" stop-color="#060D0B"/>
+      <stop offset="1" stop-color="#030706"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(500 468) rotate(90) scale(430)">
-      <stop offset="0" stop-color="#2EE6A6" stop-opacity="0.17"/>
-      <stop offset="0.55" stop-color="#2EE6A6" stop-opacity="0.045"/>
-      <stop offset="1" stop-color="#2EE6A6" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="ring" x1="92" y1="72" x2="936" y2="940" gradientUnits="userSpaceOnUse">
+    <linearGradient id="ring" x1="3" y1="3" x2="61" y2="61" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#45E6B8"/>
-      <stop offset="0.45" stop-color="#1B8E72"/>
+      <stop offset="0.5" stop-color="#1B8E72"/>
       <stop offset="1" stop-color="#114E40"/>
     </linearGradient>
-    <linearGradient id="mark" x1="276" y1="330" x2="780" y2="712" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#45F2C0"/>
-      <stop offset="0.48" stop-color="#2EE6A6"/>
+    <linearGradient id="mark" x1="16" y1="22" x2="48" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#52F5C6"/>
+      <stop offset="0.55" stop-color="#2EE6A6"/>
       <stop offset="1" stop-color="#0FCB91"/>
     </linearGradient>
-    <linearGradient id="spark" x1="556" y1="230" x2="806" y2="496" gradientUnits="userSpaceOnUse">
+    <linearGradient id="spark" x1="46" y1="8" x2="46" y2="30" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="0.58" stop-color="#D9FFEF"/>
-      <stop offset="1" stop-color="#8EFFD8"/>
+      <stop offset="0.6" stop-color="#E2FFF3"/>
+      <stop offset="1" stop-color="#9BFFDD"/>
     </linearGradient>
   </defs>
-
-  <!-- App tile -->
-  <rect x="36" y="36" width="952" height="952" rx="228" fill="url(#bg)"/>
-  <rect x="36" y="36" width="952" height="952" rx="228" fill="url(#glow)"/>
-  <rect x="43" y="43" width="938" height="938" rx="221" stroke="url(#ring)" stroke-width="14"/>
-  <rect x="62" y="62" width="900" height="900" rx="204" stroke="#A7FFE3" stroke-opacity="0.10" stroke-width="3"/>
-
-  <!-- Terminal prompt: harnessed local AI shell -->
-  <path d="M288 350L458 536L288 722" stroke="url(#mark)" stroke-width="92" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- AI spark / local intelligence -->
-  <path d="M680 222C694 300 742 348 820 362C742 376 694 424 680 502C666 424 618 376 540 362C618 348 666 300 680 222Z" fill="url(#spark)"/>
-
-  <!-- Cursor underscore -->
-  <rect x="560" y="676" width="236" height="46" rx="23" fill="url(#mark)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="13" fill="url(#bg)"/>
+  <rect x="2.2" y="2.2" width="59.6" height="59.6" rx="12.4" stroke="url(#ring)" stroke-width="1.4"/>
+  <!-- terminal prompt >_ -->
+  <path d="M17 22.5L30 32L17 41.5" stroke="url(#mark)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="35" y="38.6" width="15" height="3.6" rx="1.8" fill="url(#mark)"/>
+  <!-- AI 星芒 -->
+  <path d="M46 7.5C47.2 15.2 50.3 18.5 57.5 19.5C50.3 20.5 47.2 23.8 46 31.5C44.8 23.8 41.7 20.5 34.5 19.5C41.7 18.5 44.8 15.2 46 7.5Z" fill="url(#spark)"/>
 </svg>
