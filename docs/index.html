@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Termux AI Harness — 你自己的本地 AI 终端</title>
-<meta name="description" content="Termux AI Harness 2.0.0：不依赖 Termux、不需要 API Key 的本地 AI 终端。Android 内置 llama-server 引擎，桌面端一键连接本机引擎，支持 Windows / macOS / Linux / Web / iOS / HarmonyOS。">
+<title>Termux AI Harness — 你自己的本地 AI 助手</title>
+<meta name="description" content="Termux AI Harness 2.0.0：不依赖 Termux、不需要 API Key 的本地 AI 助手。Android 内置 llama-server 引擎，桌面端一键连接本机引擎，支持 Windows / macOS / Linux / Web / iOS / HarmonyOS。">
 <meta property="og:title" content="Termux AI Harness v2.0.0">
-<meta property="og:description" content="你的设备，就是一台本地 AI 终端。无需 Termux，无需云端，无需 API Key。">
+<meta property="og:description" content="你的设备，就是一台本地 AI 助手。无需 Termux，无需云端，无需 API Key。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://huangqia123.github.io/termux-ai-harness/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -259,6 +259,63 @@ h1 .accent { color: var(--accent); }
   animation: blink 1.1s steps(1) infinite;
 }
 @keyframes blink { 50% { opacity: 0 } }
+
+/* ---------- app window (GUI demo) ---------- */
+.appwin {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+  overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.5);
+}
+.appwin-bar {
+  display: flex; align-items: center; gap: 10px; padding: 11px 14px;
+  background: #0b0d13; border-bottom: 1px solid var(--line); font-size: 13px;
+}
+.appwin-logo { border-radius: 5px; display: block; flex-shrink: 0; }
+.appwin-title { font-weight: 700; letter-spacing: -.01em; }
+.appwin-status {
+  display: inline-flex; align-items: center; gap: 7px; margin-left: auto;
+  font-family: var(--mono); font-size: 11.5px; color: var(--accent);
+  border: 1px solid rgba(0,229,160,.26); background: rgba(0,229,160,.06);
+  border-radius: 999px; padding: 4px 10px;
+}
+.appwin-status i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.appwin-zoom {
+  font-family: var(--mono); font-size: 11px; color: var(--muted);
+  border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px;
+}
+.appwin-model {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 9px 14px; border-bottom: 1px solid var(--line);
+  font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+  background: rgba(255,255,255,.015);
+}
+.appwin-chip { color: var(--text); background: rgba(0,229,160,.07); border: 1px solid rgba(0,229,160,.18); border-radius: 5px; padding: 2px 7px; }
+.appwin-url { color: var(--muted); }
+.appwin-actions { margin-left: auto; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; font-family: system-ui, sans-serif; font-size: 11.5px; }
+.appwin-chat { padding: 18px 16px 8px; display: flex; flex-direction: column; gap: 10px; }
+.bubble { max-width: 88%; padding: 9px 13px; border-radius: 12px; font-size: 13.5px; line-height: 1.65; }
+.bubble.user { align-self: flex-end; background: rgba(0,229,160,.12); border: 1px solid rgba(0,229,160,.25); color: #dcfff2; border-bottom-right-radius: 4px; }
+.bubble.ai { align-self: flex-start; background: #12151d; border: 1px solid var(--line); color: #d7dce8; border-bottom-left-radius: 4px; max-width: 94%; }
+.bubble-think { display: flex; gap: 8px; align-items: baseline; color: var(--muted); font-size: 12px; margin-bottom: 8px; padding-bottom: 8px; border-bottom: 1px dashed var(--line); }
+.mini-tag { font-family: var(--mono); font-size: 10px; color: #b9a6ff; border: 1px solid rgba(185,166,255,.3); border-radius: 4px; padding: 1px 5px; flex-shrink: 0; }
+.bubble-cmd { font-family: var(--mono); font-size: 12.5px; color: var(--accent); background: #0a0d13; border: 1px solid var(--line); border-radius: 7px; padding: 8px 10px; }
+.cmd-prefix { color: var(--amber); margin-right: 6px; }
+.bubble-conf { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 7px; }
+.bubble-y { color: #04120c; background: var(--accent); border-radius: 4px; padding: 0 6px; font-weight: 700; margin-left: 4px; }
+.bubble-out { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin-top: 8px; line-height: 1.75; }
+.appwin-input {
+  display: flex; align-items: center; gap: 8px; padding: 10px 14px 13px;
+  border-top: 1px solid var(--line); background: rgba(255,255,255,.015); margin-top: 6px;
+}
+.appwin-btn { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 7px; padding: 5px 9px; flex-shrink: 0; }
+.appwin-field { flex: 1; font-size: 12.5px; color: #5c6577; background: #0c0f16; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.appwin-toggle { font-size: 12px; color: var(--muted); flex-shrink: 0; white-space: nowrap; }
+.appwin-send { font-size: 12px; font-weight: 600; color: #04120c; background: var(--accent); border-radius: 7px; padding: 6px 13px; flex-shrink: 0; }
+@media (max-width: 640px) {
+  .appwin-status { font-size: 10px; padding: 3px 7px; }
+  .appwin-zoom, .appwin-url { display: none; }
+  .bubble { font-size: 12px; }
+  .bubble-cmd, .bubble-out, .bubble-conf { font-size: 10.5px; }
+}
 
 /* ---------- sections ---------- */
 section { padding: 68px 0; }
@@ -516,9 +573,9 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
       <span><span data-ver>v2.0.0</span><span data-i18n="hero.badgeRest"> · 本地推理 · 零 API Key · 无需 Termux</span></span>
     </div>
 
-    <h1 data-i18n="hero.title">给任何一台设备，<br>装上自己的<span class="accent">本地 AI 终端</span>。</h1>
+    <h1 data-i18n="hero.title">给任何一台设备，<br>装上自己的<span class="accent">本地 AI 助手</span>。</h1>
 
-    <p class="hero-sub" data-i18n="hero.sub">一台平板、一台旧笔记本、一块开发板。内置引擎，装上即跑——<strong>不用再装 Termux</strong>，不用 API Key，不上传一句话。<br><strong>termuxai</strong> 负责对话，<strong>termuxai-harness</strong> 把自然语言变成 shell 命令，先给你看，按 <code>y</code> 才执行。</p>
+    <p class="hero-sub" data-i18n="hero.sub">一台平板、一台旧笔记本、一块开发板。引擎内置，装上即跑——<strong>不用再装 Termux</strong>，不用 API Key，不上传一句话。<br>图形界面打开就进聊天：模型把命令以 <code>CMD:</code> 交给你，先展示，按 <code>y</code> 才执行。</p>
 
     <div class="hero-pills" data-i18n="hero.pills">
       <span>Android 内置 <b>llama-server</b></span>
@@ -533,31 +590,34 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
     </div>
     <p class="hero-mobile-note" data-i18n="hero.mobileNote">2.0.0 新增：iOS / iPadOS 未签名 <code>.ipa</code> 与 HarmonyOS NEXT 未签名 <code>.hap</code>，需手动签名后安装。</p>
 
-    <div class="terminal">
-      <div class="term-bar">
-        <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
-        <span class="term-title">termuxai-harness — 本地终端</span>
+    <div class="appwin">
+      <div class="appwin-bar">
+        <img class="appwin-logo" src="icon.svg" width="22" height="22" alt="" />
+        <span class="appwin-title">Termux AI Harness</span>
+        <span class="appwin-status"><i></i><span data-i18n="demo.ready">服务已就绪</span> · http://127.0.0.1:8080</span>
+        <span class="appwin-zoom">中</span>
       </div>
-      <div class="term-body">
-        <div class="term-line"><span class="prompt">$</span> <span class="cmd">llama-server -m qwen2.5-3b-instruct-q4_k_m.gguf -c 2048 --port 8080 -t 4</span></div>
-        <div class="term-line"><span class="ok">main: server is listening on http://127.0.0.1:8080</span></div>
-        <div class="term-line">&nbsp;</div>
-        <div class="term-line"><span class="prompt">$</span> <span class="cmd">termuxai-harness</span></div>
-        <div class="term-line"><span class="out">[Termux AI Harness] endpoint: http://127.0.0.1:8080/v1/chat/completions</span></div>
-        <div class="term-line"><span class="out">[Termux AI Harness] mode: human in the loop</span></div>
-        <div class="term-line">&nbsp;</div>
-        <div class="term-line"><span class="prompt">Task&gt;</span> <span class="cmd" data-i18n="term.task">看看当前目录里最大的文件</span></div>
-        <div class="term-line"><span class="out">generated&gt;</span></div>
-        <div class="term-line"><span class="cmd">ls -S | head -n 1</span></div>
-        <div class="term-line"><span class="out">run it? [y/N]</span> <span class="cmd">y</span></div>
-        <div class="term-line"><span class="out">--- output ---</span></div>
-        <div class="term-line"><span class="cmd">qwen2.5-3b-instruct-q4_k_m.gguf</span></div>
-        <div class="term-line"><span class="out">--- exit code: 0 ---</span></div>
-        <div class="term-line">&nbsp;</div>
-        <div class="term-line"><span class="prompt">Task&gt;</span> <span class="cmd" data-i18n="term.ask">你是什么模型</span></div>
-        <div class="term-line"><span class="prompt">answer&gt;</span></div>
-        <div class="term-line"><span class="cmd" data-i18n="term.answer">我是 Qwen2.5-3B，跑在 127.0.0.1:8080，不联网也能回答。</span></div>
-        <div class="term-line"><span class="prompt">Task&gt;</span> <span class="cursor"></span></div>
+      <div class="appwin-model">
+        <span class="appwin-chip">qwen2.5-3b-instruct-q4_k_m.gguf</span>
+        <span class="appwin-url">http://127.0.0.1:8080</span>
+        <span class="appwin-actions" data-i18n="demo.actions">设备 · 重启服务</span>
+      </div>
+      <div class="appwin-chat">
+        <div class="bubble user" data-i18n="term.task">看看当前目录里最大的文件</div>
+        <div class="bubble ai">
+          <div class="bubble-think"><span class="mini-tag">THINK</span><span data-i18n="demo.think">先按体积排序，再取第一行告诉你。</span></div>
+          <div class="bubble-cmd"><span class="cmd-prefix">CMD:</span> ls -S | head -n 1</div>
+          <div class="bubble-conf"><span data-i18n="demo.confirm">run it? [y/N]</span> <span class="bubble-y">y</span></div>
+          <div class="bubble-out">— output —<br>qwen2.5-3b-instruct-q4_k_m.gguf<br>— exit code: 0 —</div>
+        </div>
+        <div class="bubble user" data-i18n="term.ask">你是什么模型</div>
+        <div class="bubble ai" data-i18n="term.answer">我是 Qwen2.5-3B，跑在 127.0.0.1:8080，不联网也能回答。</div>
+      </div>
+      <div class="appwin-input">
+        <span class="appwin-btn" data-i18n="demo.img">图片</span>
+        <span class="appwin-field" data-i18n="demo.placeholder">问点什么，或让它干活…（支持粘贴图片）</span>
+        <span class="appwin-toggle">▢ <span data-i18n="demo.net">联网</span></span>
+        <span class="appwin-send" data-i18n="demo.send">发送</span>
       </div>
     </div>
   </div>
@@ -862,49 +922,37 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
     </div>
 
     <div class="code-panel reveal">
-      <button class="copy-btn" data-copy="code-android" data-i18n="ins.copy">copy</button>
-
       <div class="tab-pane" id="code-android">
         <ul class="step-list">
           <li><b>01</b><span data-i18n="ins.a1">下载 <code>TermuxAIHarness-*-android.apk</code> 并安装（允许一次「未知来源」）。</span></li>
           <li><b>02</b><span data-i18n="ins.a2">首次打开自动解压内置的 llama-server 引擎，进入引导页。</span></li>
           <li><b>03</b><span data-i18n="ins.a3">点「添加 GGUF」选一个模型，或按内存推荐一键下载；随后自动启动引擎进入聊天。</span></li>
         </ul>
-        <pre><span class="out"># 不需要 Termux，不需要 root，不需要电脑</span>
-安装 APK → 选择 GGUF → 开始对话</pre>
+        <div class="note" style="margin-top:0"><div class="ico">✓</div><p data-i18n="ins.a4"><strong>全程在应用内完成：</strong>不需要 Termux，不需要 root，不需要电脑。</p></div>
       </div>
 
       <div class="tab-pane" id="code-win" style="display:none">
         <ul class="step-list">
           <li><b>01</b><span data-i18n="ins.w1">解压 <code>TermuxAIHarness-*-win-x64.zip</code>，双击 exe（SmartScreen 选「仍要运行」）。</span></li>
-          <li><b>02</b><span data-i18n="ins.w2">准备 <code>llama-server.exe</code>：放进 PATH，或在应用里手动指定路径。</span></li>
-          <li><b>03</b><span data-i18n="ins.w3">在界面里挑本地 GGUF 或一键下载推荐模型，自动起引擎。</span></li>
+          <li><b>02</b><span data-i18n="ins.w2">应用会自动查找本机的 <code>llama-server.exe</code>，找不到时在界面里手动指定路径。</span></li>
+          <li><b>03</b><span data-i18n="ins.w3">在界面里挑本地 GGUF 或一键下载推荐模型，自动启动引擎进入聊天。</span></li>
         </ul>
       </div>
 
       <div class="tab-pane" id="code-unix" style="display:none">
         <ul class="step-list">
-          <li><b>01</b><span data-i18n="ins.u1">下载对应 AppImage / zip，<code>chmod +x</code> 后运行。</span></li>
-          <li><b>02</b><span data-i18n="ins.u2">准备 <code>llama-server</code>：放进 PATH（如 <code>~/.local/bin</code>），或在应用里手动指定。</span></li>
-          <li><b>03</b><span data-i18n="ins.u3">选模型或一键下载，自动拉起引擎。命令行党也可以继续用 <code>install.sh</code> 装 <code>termuxai</code> / <code>termuxai-harness</code>。</span></li>
+          <li><b>01</b><span data-i18n="ins.u1">下载对应的 AppImage（macOS 选 arm64 / x64 的 zip 包），解压后打开应用。</span></li>
+          <li><b>02</b><span data-i18n="ins.u2">应用会自动发现本机的 <code>llama-server</code>（常见目录与 PATH），找不到时在界面里手动指定。</span></li>
+          <li><b>03</b><span data-i18n="ins.u3">在界面里选模型或一键下载，引擎自动启动并进入聊天。</span></li>
         </ul>
-        <pre><span class="out"># 可选：终端脚本（Linux / macOS）</span>
-chmod +x TermuxAIHarness-*.AppImage
-./TermuxAIHarness-*.AppImage
-
-<span class="out"># 想要纯终端体验</span>
-git clone https://github.com/Huangqia123/termux-ai-harness.git
-cd termux-ai-harness &amp;&amp; bash install.sh</pre>
       </div>
 
       <div class="tab-pane" id="code-web" style="display:none">
         <ul class="step-list">
           <li><b>01</b><span data-i18n="ins.b1">打开网页版 <a href="web/">docs/web/</a>，无需安装任何东西。</span></li>
-          <li><b>02</b><span data-i18n="ins.b2">在本机启动 <code>llama-server</code>（默认端口 8080）。</span></li>
+          <li><b>02</b><span data-i18n="ins.b2">本机已有一份正在运行的 <code>llama-server</code>（桌面端应用启动后的默认端口 8080，或你自己的服务）。</span></li>
           <li><b>03</b><span data-i18n="ins.b3">页面会自动探测 <code>127.0.0.1:8080</code>，也可手动填入地址。</span></li>
         </ul>
-        <pre><span class="out"># 本机启动引擎（任选一个 GGUF 模型）</span>
-llama-server -m qwen2.5-3b-instruct-q4_k_m.gguf -c 2048 --port 8080 -t 4</pre>
       </div>
     </div>
   </div>
@@ -939,9 +987,17 @@ const I18N = {
     "nav.install": "安装",
 
     "hero.badgeRest": " · 本地推理 · 零 API Key · 无需 Termux",
-    "hero.title": "给任何一台设备，<br>装上自己的<span class=\"accent\">本地 AI 终端</span>。",
-    "hero.sub": "一台平板、一台旧笔记本、一块开发板。内置引擎，装上即跑——<strong>不用再装 Termux</strong>，不用 API Key，不上传一句话。<br><strong>termuxai</strong> 负责对话，<strong>termuxai-harness</strong> 把自然语言变成 shell 命令，先给你看，按 <code>y</code> 才执行。",
+    "hero.title": "给任何一台设备，<br>装上自己的<span class=\"accent\">本地 AI 助手</span>。",
+    "hero.sub": "一台平板、一台旧笔记本、一块开发板。引擎内置，装上即跑——<strong>不用再装 Termux</strong>，不用 API Key，不上传一句话。<br>图形界面打开就进聊天：模型把命令以 <code>CMD:</code> 交给你，先展示，按 <code>y</code> 才执行。",
     "hero.pills": "<span>Android 内置 <b>llama-server</b></span><span><b>0</b> 条云端请求</span><span><b>7</b> 端同源</span><span><b>CMD / TEXT</b> 人在回路</span>",
+    "demo.ready": "服务已就绪",
+    "demo.actions": "设备 · 重启服务",
+    "demo.think": "先按体积排序，再取第一行告诉你。",
+    "demo.confirm": "run it? [y/N]",
+    "demo.img": "图片",
+    "demo.placeholder": "问点什么，或让它干活…（支持粘贴图片）",
+    "demo.net": "联网",
+    "demo.send": "发送",
     "hero.ctaPre": "下载",
     "hero.cta2": "查看源码",
     "hero.mobileNote": "2.0.0 新增：iOS / iPadOS 未签名 <code>.ipa</code> 与 HarmonyOS NEXT 未签名 <code>.hap</code>，需手动签名后安装。",
@@ -1034,18 +1090,18 @@ const I18N = {
     "ins.tabWin": "Windows",
     "ins.tabUnix": "macOS / Linux",
     "ins.tabWeb": "网页版",
-    "ins.copy": "copy",
     "ins.a1": "下载 <code>TermuxAIHarness-*-android.apk</code> 并安装（允许一次「未知来源」）。",
     "ins.a2": "首次打开自动解压内置的 llama-server 引擎，进入引导页。",
     "ins.a3": "点「添加 GGUF」选一个模型，或按内存推荐一键下载；随后自动启动引擎进入聊天。",
+    "ins.a4": "<strong>全程在应用内完成：</strong>不需要 Termux，不需要 root，不需要电脑。",
     "ins.w1": "解压 <code>TermuxAIHarness-*-win-x64.zip</code>，双击 exe（SmartScreen 选「仍要运行」）。",
-    "ins.w2": "准备 <code>llama-server.exe</code>：放进 PATH，或在应用里手动指定路径。",
+    "ins.w2": "应用会自动查找本机的 <code>llama-server.exe</code>，找不到时在界面里手动指定路径。",
     "ins.w3": "在界面里挑本地 GGUF 或一键下载推荐模型，自动起引擎。",
-    "ins.u1": "下载对应 AppImage / zip，<code>chmod +x</code> 后运行。",
-    "ins.u2": "准备 <code>llama-server</code>：放进 PATH（如 <code>~/.local/bin</code>），或在应用里手动指定。",
-    "ins.u3": "选模型或一键下载，自动拉起引擎。命令行党也可以继续用 <code>install.sh</code> 装 <code>termuxai</code> / <code>termuxai-harness</code>。",
+    "ins.u1": "下载对应的 AppImage（macOS 选 arm64 / x64 的 zip 包），解压后打开应用。",
+    "ins.u2": "应用会自动发现本机的 <code>llama-server</code>（常见目录与 PATH），找不到时在界面里手动指定。",
+    "ins.u3": "在界面里选模型或一键下载，引擎自动启动并进入聊天。",
     "ins.b1": "打开网页版 <a href=\"web/\">docs/web/</a>，无需安装任何东西。",
-    "ins.b2": "在本机启动 <code>llama-server</code>（默认端口 8080）。",
+    "ins.b2": "本机已有一份正在运行的 <code>llama-server</code>（桌面端应用启动后的默认端口 8080，或你自己的服务）。",
     "ins.b3": "页面会自动探测 <code>127.0.0.1:8080</code>，也可手动填入地址。",
 
     "foot.repo": "仓库",
@@ -1061,9 +1117,17 @@ const I18N = {
     "nav.install": "Install",
 
     "hero.badgeRest": " · Local inference · No API key · No Termux needed",
-    "hero.title": "Turn any device into<br>your own <span class=\"accent\">local AI terminal</span>.",
-    "hero.sub": "A tablet, an old laptop, a single-board computer. The engine is built in, so it runs the moment you install it — <strong>no Termux required</strong>, no API key, nothing uploaded.<br><strong>termuxai</strong> handles the conversation. <strong>termuxai-harness</strong> turns plain language into shell commands, shows you the command, and runs it only after you press <code>y</code>.",
+    "hero.title": "Turn any device into<br>your own <span class=\"accent\">local AI assistant</span>.",
+    "hero.sub": "A tablet, an old laptop, a single-board computer. The engine is built in, so it runs the moment you install it — <strong>no Termux required</strong>, no API key, nothing uploaded.<br>Open the app and you are in chat: the model hands commands over as <code>CMD:</code>, shows them first, and runs them only after you press <code>y</code>.",
     "hero.pills": "<span>Android ships <b>llama-server</b></span><span><b>Zero cloud</b> calls</span><span><b>7</b> platforms, one app</span><span><b>CMD / TEXT</b> human in the loop</span>",
+    "demo.ready": "Engine ready",
+    "demo.actions": "Device · Restart",
+    "demo.think": "Sort by size, then take the first line.",
+    "demo.confirm": "run it? [y/N]",
+    "demo.img": "Image",
+    "demo.placeholder": "Ask anything, or tell it to do something… (paste images too)",
+    "demo.net": "Web",
+    "demo.send": "Send",
     "hero.ctaPre": "Download",
     "hero.cta2": "View source",
     "hero.mobileNote": "New in 2.0.0: unsigned iOS / iPadOS <code>.ipa</code> and HarmonyOS NEXT <code>.hap</code> builds — sign them manually before installing.",
@@ -1156,18 +1220,18 @@ const I18N = {
     "ins.tabWin": "Windows",
     "ins.tabUnix": "macOS / Linux",
     "ins.tabWeb": "Web",
-    "ins.copy": "copy",
     "ins.a1": "Download <code>TermuxAIHarness-*-android.apk</code> and install it (allow unknown sources once).",
     "ins.a2": "First launch unpacks the bundled llama-server engine and opens the setup screen.",
     "ins.a3": "Tap \u201cAdd GGUF\u201d to pick a model or download the recommended one; the engine starts and you land in chat.",
+    "ins.a4": "<strong>All inside the app:</strong> no Termux, no root, no computer needed.",
     "ins.w1": "Unzip <code>TermuxAIHarness-*-win-x64.zip</code> and double-click the exe (SmartScreen: More info → Run anyway).",
-    "ins.w2": "Get <code>llama-server.exe</code> onto PATH, or point the app to it manually.",
+    "ins.w2": "The app automatically looks for <code>llama-server.exe</code> on your machine; if not found, point it to the path in the UI.",
     "ins.w3": "Pick a local GGUF or download a recommended model in the UI; the engine starts automatically.",
-    "ins.u1": "Download the matching AppImage / zip, then <code>chmod +x</code> and run.",
-    "ins.u2": "Get <code>llama-server</code> onto PATH (e.g. <code>~/.local/bin</code>), or point the app to it manually.",
-    "ins.u3": "Pick or download a model and the engine starts. Terminal fans can still run <code>install.sh</code> to get <code>termuxai</code> / <code>termuxai-harness</code>.",
+    "ins.u1": "Download the matching AppImage (or the arm64 / x64 zip on macOS) and open the app.",
+    "ins.u2": "The app automatically discovers your local <code>llama-server</code> (common paths and PATH); if not found, set the path in the UI.",
+    "ins.u3": "Pick or download a model in the UI; the engine starts and drops you into chat.",
     "ins.b1": "Open the web app at <a href=\"web/\">docs/web/</a> — nothing to install.",
-    "ins.b2": "Start <code>llama-server</code> on your machine (default port 8080).",
+    "ins.b2": "Have a <code>llama-server</code> running locally (the desktop app starts one on port 8080, or use your own).",
     "ins.b3": "The page auto-detects <code>127.0.0.1:8080</code>, or enter the address manually.",
 
     "foot.repo": "Repository",
@@ -1187,15 +1251,15 @@ function applyLang(lang) {
   });
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
   document.title = lang === 'zh'
-    ? 'Termux AI Harness — 你自己的本地 AI 终端'
-    : 'Termux AI Harness — Your own local AI terminal';
+    ? 'Termux AI Harness — 你自己的本地 AI 助手'
+    : 'Termux AI Harness — Your own local AI assistant';
   document.querySelectorAll('.lang-btn').forEach(function (b) {
     b.classList.toggle('active', b.getAttribute('data-lang') === lang);
   });
   var meta = document.querySelector('meta[name="description"]');
   if (meta) meta.setAttribute('content', lang === 'zh'
-    ? 'Termux AI Harness 2.0.0：不依赖 Termux、不需要 API Key 的本地 AI 终端。Android 内置 llama-server 引擎，支持 Windows / macOS / Linux / Web / iOS / HarmonyOS。'
-    : 'Termux AI Harness 2.0.0: a local AI terminal with no Termux dependency and no API key. Android bundles llama-server; Windows, macOS, Linux, Web, iOS and HarmonyOS builds included.');
+    ? 'Termux AI Harness 2.0.0：不依赖 Termux、不需要 API Key 的本地 AI 助手。Android 内置 llama-server 引擎，支持 Windows / macOS / Linux / Web / iOS / HarmonyOS。'
+    : 'Termux AI Harness 2.0.0: a local AI assistant with no Termux dependency and no API key. Android bundles llama-server; Windows, macOS, Linux, Web, iOS and HarmonyOS builds included.');
   var t = document.getElementById('lsTime');
   if (t && t.dataset.raw) paintStatsTime(t);
   try { localStorage.setItem('tah-lang', lang); } catch (e) {}
@@ -1224,8 +1288,6 @@ tabs.forEach(function (tab) {
       var el = document.getElementById('code-' + p);
       if (el) el.style.display = p === which ? 'block' : 'none';
     });
-    var btn = document.querySelector('.copy-btn');
-    if (btn) btn.setAttribute('data-copy', 'code-' + which);
   });
 });
 

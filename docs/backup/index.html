@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Termux AI Harness — 不用 Termux，你的设备本身就是 AI 服务器</title>
-<meta name="description" content="Termux AI Harness 备用站。彻底摆脱 Termux 依赖的本地 AI 终端：Android 内置 llama-server 引擎，桌面端自动发现本机引擎，7 端同源，完全离线。">
+<meta name="description" content="Termux AI Harness 备用站。彻底摆脱 Termux 依赖的本地 AI 助手：Android 内置 llama-server 引擎，桌面端自动发现本机引擎，7 端同源，完全离线。">
 <meta property="og:title" content="Termux AI Harness v2.0.0 · 备用站">
-<meta property="og:description" content="不用 Termux，也不用云。你的权重、你的机器、你的终端。">
+<meta property="og:description" content="不用 Termux，也不用云。你的权重、你的机器、你的助手。">
 <meta property="og:type" content="website">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
 <style>
@@ -92,8 +92,20 @@ h1{font-size:clamp(2.25rem,4.3vw,3.5rem);line-height:1.16;font-weight:900;letter
 .dot{width:9px;height:9px;border-radius:50%}
 .dot.r{background:#FF5F57}.dot.y{background:#FEBC2E}.dot.g{background:#28C840}
 .win-title{margin-left:8px;font:500 11px/1 var(--mono);color:var(--dim-2);letter-spacing:.02em}
-.term{position:absolute;left:0;top:0;width:100%;height:270px;z-index:1}
-.term-body{padding:14px 15px;font:400 11.6px/1.75 var(--mono);color:#9AA4BB;height:206px;overflow:hidden}
+.term{position:absolute;left:0;top:0;width:100%;height:248px;z-index:1;display:flex;flex-direction:column}
+.term .win-bar{align-items:center;gap:7px}
+.term .win-bar img{border-radius:4px;display:block;flex-shrink:0}
+.app-status{margin-left:auto;font:500 10px/1 var(--mono);color:var(--cyan);border:1px solid rgba(34,211,238,.28);background:rgba(34,211,238,.07);padding:4px 7px;border-radius:99px;white-space:nowrap}
+.app-status i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--cyan);margin-right:4px;vertical-align:1px}
+.model-strip{display:flex;align-items:center;gap:8px;padding:7px 12px;border-bottom:1px solid var(--line);font:400 10.5px/1 var(--mono);color:var(--dim-2);background:rgba(255,255,255,.016);flex-wrap:wrap}
+.model-strip code{color:#C9B8FF;background:rgba(139,92,246,.12);padding:2px 5px;border-radius:4px;font-size:10.5px}
+.model-strip em{margin-left:auto;font-style:normal;display:flex;gap:6px}
+.model-strip em b{font-weight:500;color:var(--dim);border:1px solid var(--line-2);border-radius:5px;padding:3px 6px}
+.term-body{padding:14px 15px;font:400 11.6px/1.75 var(--mono);color:#9AA4BB;flex:1;overflow:hidden}
+.chat-demo{margin-top:12px;border-top:1px dashed rgba(255,255,255,.08);padding-top:10px}
+.chat-demo .u{color:#D9D2FF}
+.chat-demo .ui-tag{font:500 9.5px/1 var(--mono);color:var(--cyan);border:1px solid rgba(34,211,238,.3);padding:2px 5px;border-radius:4px;margin-right:5px}
+.chat-demo .ui-tag.warm{color:var(--amber);border-color:rgba(245,184,96,.3)}
 .term-body div{margin-bottom:1px;white-space:pre-wrap;word-break:break-all}
 .t-prompt{color:#7C6CFF}
 .t-cmd{color:#E4E8F4}
@@ -202,6 +214,14 @@ tbody tr:hover{background:rgba(255,255,255,.022)}
 .arrow{margin-top:auto;font:500 11.5px/1 var(--mono);color:var(--violet);display:flex;align-items:center;gap:5px}
 .dl.pending{border-style:dashed;opacity:.78}
 
+.flowbox{border-radius:13px;border:1px solid var(--line);background:#080A11;overflow:hidden;box-shadow:0 22px 50px -32px rgba(0,0,0,.9)}
+.flow-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02);font:500 10.5px/1 var(--mono);color:var(--dim);letter-spacing:.05em}
+.flow-body{padding:6px 14px 10px}
+.flow-row{display:flex;gap:12px;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.07);font-size:12.8px;color:#A5AEC3;line-height:1.75}
+.flow-row:last-child{border-bottom:0}
+.flow-k{flex-shrink:0;min-width:62px;font:500 10.5px/1.9 var(--mono);color:#C9B8FF}
+.flow-row b{color:var(--txt);font-weight:600}
+.flow-row code{font-family:var(--mono);font-size:11.5px;color:#C9B8FF;background:rgba(139,92,246,.12);padding:1px 5px;border-radius:4px}
 .acc-note{color:var(--dim);font-size:12.5px;line-height:1.8;margin:16px 0 10px}
 .acc-note b{color:var(--txt)}
 .acc-note code{font-family:var(--mono);color:#C9B8FF}
@@ -265,8 +285,8 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
   .feat-grid{grid-template-columns:1fr}
   .dl-grid{grid-template-columns:1fr}
   .demo{height:520px}
-  .term{height:230px}
-  .term-body{height:170px}
+  .term{height:248px}
+  .term-body{height:158px}
   .phone{width:100%;height:300px;bottom:0;border-radius:20px}
   .chat{height:236px;padding-top:24px}
   .f-bottom{flex-direction:column;gap:10px}
@@ -331,8 +351,14 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
       <div class="demo reveal">
         <div class="win term">
           <div class="win-bar">
-            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-            <span class="win-title">termuxai-harness — 本地引擎</span>
+            <img src="../icon.svg" width="15" height="15" alt="" />
+            <span class="win-title">Termux AI Harness · 桌面端 v2.0.0</span>
+            <span class="app-status"><i></i>服务已就绪 · 127.0.0.1:8080</span>
+          </div>
+          <div class="model-strip">
+            <code>qwen2.5-3b-instruct-q4_k_m.gguf</code>
+            <span>http://127.0.0.1:8080</span>
+            <em><b>设备</b><b>重启服务</b></em>
           </div>
           <div class="term-body" id="termBody"></div>
         </div>
@@ -438,7 +464,7 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
     <div class="sec-head reveal">
       <div class="kicker">Quick Start</div>
       <h2>三步，<span class="soft">从空机器到能对话。</span></h2>
-      <p>Android 端引擎已内置，装完就能选模型；桌面端只需本机有一份 llama-server。两边都不需要注册任何东西。</p>
+      <p>Android 端引擎已内置，装完就能选模型；桌面端只需本机找得到一份 llama-server（应用会自动发现，也能在界面里手动指定）。两边都不需要注册。</p>
     </div>
 
     <div class="start-grid">
@@ -447,7 +473,7 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
           <div class="step-n">1</div>
           <div>
             <h4>下载对应安装包</h4>
-            <p>Android 直接装 APK（内置引擎）；Windows / macOS / Linux 解压或 chmod +x 后运行；iOS / 鸿蒙需要自签。</p>
+            <p>Android 直接装 APK（内置引擎）；Windows / macOS / Linux 解压后打开应用；iOS / 鸿蒙需要自签。</p>
           </div>
         </div>
         <div class="step">
@@ -461,44 +487,27 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
           <div class="step-n">3</div>
           <div>
             <h4>打开就聊</h4>
-            <p>引擎默认监听 <code>127.0.0.1:8080</code>，被占自动顺延。健康检查通过后自动切进聊天，也可以继续用终端里的 <code>termuxai-harness</code>。</p>
+            <p>引擎默认监听 <code>127.0.0.1:8080</code>，被占自动顺延。健康检查通过后自动切进聊天，全程在图形界面里，不用敲任何命令。</p>
           </div>
         </div>
       </div>
 
       <div class="reveal">
-        <div class="codebox">
-          <div class="code-head"><span>ANDROID</span><button class="copy" data-copy="下载并安装 TermuxAIHarness-*-android.apk → 首次打开自动解压内置 llama-server → 在应用里导入 GGUF 或一键下载推荐模型 → 自动启动引擎进入聊天（全程不需要 Termux / root）">复制</button></div>
-          <div class="code-body"><span class="c-com"># 不需要 Termux，不需要 root</span>
-1. 安装 TermuxAIHarness-*-android.apk
-2. 首次打开：自动解压内置 llama-server
-3. 导入 .gguf 或一键下载推荐模型
-4. 引擎就绪 → 直接开聊</div>
+        <div class="flowbox">
+          <div class="flow-head"><span>APP · 全程在界面里完成</span><span>无需 Termux</span></div>
+          <div class="flow-body">
+            <div class="flow-row"><span class="flow-k">Android</span><div>安装 <b>APK</b> → 首次打开自动解压内置引擎 → 点「添加 GGUF」选本地模型，或按内存推荐一键下载 → <b>直接开聊</b>。不需要 Termux，不需要 root。</div></div>
+            <div class="flow-row"><span class="flow-k">Windows</span><div>解压 <b>ZIP</b> 双击 exe → 应用自动查找 <code>llama-server.exe</code>（找不到就在界面里指定路径）→ 选模型 → <b>直接开聊</b>。</div></div>
+            <div class="flow-row"><span class="flow-k">macOS</span><div>解压 <b>ZIP</b>（arm64 / x64 按芯片选）→ 首次右键 → 打开 → 应用自动发现本机 <code>llama-server</code> → 选模型 → <b>直接开聊</b>。</div></div>
+            <div class="flow-row"><span class="flow-k">Linux</span><div>运行 <b>AppImage</b> → 应用自动发现本机 <code>llama-server</code> → 选模型或一键下载 → <b>直接开聊</b>。</div></div>
+            <div class="flow-row"><span class="flow-k">模型</span><div>0.5B / 1.5B / 3B 三档共 6 个预调模型可一键下载，也可以自己挑 GGUF；<code>8080</code> 被占自动顺延 <code>8081–8091</code>。</div></div>
+            <div class="flow-row"><span class="flow-k">隐私</span><div>全程只走 <code>127.0.0.1</code>，断网、飞行模式照常工作；不注册、不登录、不上传。</div></div>
+          </div>
         </div>
 
-        <div class="codebox">
-          <div class="code-head"><span>DESKTOP</span><button class="copy" data-copy="llama-server -m qwen2.5-3b-instruct-q4_k_m.gguf -c 2048 --port 8080 -t 4">复制</button></div>
-          <div class="code-body"><span class="c-com"># 本机任意目录有一份 llama-server 即可（PATH 或手动指定）</span>
-llama-server -m qwen2.5-3b-instruct-q4_k_m.gguf \
-  -c 2048 --port 8080 -t 4
-
-<span class="c-com"># 然后打开客户端：自动发现引擎 → 选模型 → 开聊</span></div>
-        </div>
-
-        <div class="codebox">
-          <div class="code-head"><span>CLI（可选）</span><button class="copy" data-copy="git clone https://github.com/Huangqia123/termux-ai-harness.git &amp;&amp; cd termux-ai-harness &amp;&amp; bash install.sh">复制</button></div>
-          <div class="code-body"><span class="c-com"># 喜欢纯终端：Linux / macOS</span>
-git clone https://github.com/Huangqia123/termux-ai-harness.git
-cd termux-ai-harness
-bash install.sh
-
-termuxai          <span class="c-com"># 纯聊天</span>
-termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span></div>
-        </div>
-
-        <div class="note">
+        <div class="note" style="margin-top:14px">
           <span class="ic">!</span>
-          <div>这个版本的 llama.cpp 用的是 <b>--port</b> 而不是 <b>-p</b>。参数写错会直接报 <b>invalid argument</b>，引擎根本起不来。</div>
+          <div>Android 版连引擎都打包好了，装上就能用；桌面端只需要系统里能找到一个 <b>llama-server</b>，找不到时应用会直接提示你去哪下、也能手动指定路径。</div>
         </div>
       </div>
     </div>
@@ -835,13 +844,11 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
 
   var termBody = document.getElementById('termBody');
   var lines = [
-    {c:'t-prompt', pre:'~ $ ', t:'termuxai-harness'},
-    {c:'t-com', t:'[Termux AI Harness] scanning local GGUF models...'},
-    {c:'t-info', t:'[Termux AI Harness] found qwen2.5-1.5b-instruct-q4_k_m.gguf'},
-    {c:'t-com', t:'main: loading model (1.12 GiB, 291 tensors)'},
-    {c:'t-ok', t:'main: server is listening on http://127.0.0.1:8080'},
-    {c:'t-info', t:'[Termux AI Harness] engine ready · human in the loop'},
-    {c:'t-prompt', pre:'Task> ', t:'帮我看看下载目录里最大的文件'}
+    {c:'t-ok', pre:'[就绪] ', t:'引擎已启动 · http://127.0.0.1:8080'},
+    {c:'t-info', pre:'[引擎] ', t:'内置 llama-server 正在加载 qwen2.5-1.5b-instruct-q4_k_m.gguf'},
+    {c:'t-com', pre:'[模型] ', t:'1.12 GiB · 291 tensors · 上下文 1024'},
+    {c:'t-ok', pre:'[就绪] ', t:'模型已加载，进入对话（人在回路）'},
+    {c:'t-warn', pre:'[你] ', t:'帮我看看下载目录里最大的文件'}
   ];
 
   var aiText = 'ls -S ~/Download | head -n 1';
@@ -866,9 +873,9 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
       if (i >= lines.length) return;
       var L = lines[i];
       var row = document.createElement('div');
-      row.className = L.c;
+      row.className = 'term-line';
       if (L.pre) {
-        row.innerHTML = '<span class="t-prompt">' + L.pre + '</span><span class="t-cmd">' + L.t + '</span>';
+        row.innerHTML = '<span class="t-prompt">' + L.pre + '</span><span class="' + L.c + '">' + L.t + '</span>';
       } else {
         row.textContent = L.t;
       }
