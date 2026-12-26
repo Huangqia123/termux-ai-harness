@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Termux AI Harness — 你的设备，本来就是一台 AI 服务器</title>
-<meta name="description" content="完全离线的本地 AI 终端。llama.cpp 在本机推理，深度思考、联网搜索、人在回路的命令执行。2.0.0 新增 iOS / iPadOS 与 HarmonyOS NEXT 未签名包。">
-<meta property="og:title" content="Termux AI Harness v2.0.0">
-<meta property="og:description" content="No cloud. No API key. No uploads. Your weights, your machine, your terminal.">
+<title>Termux AI Harness — 不用 Termux，你的设备本身就是 AI 服务器</title>
+<meta name="description" content="Termux AI Harness 备用站。彻底摆脱 Termux 依赖的本地 AI 终端：Android 内置 llama-server 引擎，桌面端自动发现本机引擎，7 端同源，完全离线。">
+<meta property="og:title" content="Termux AI Harness v2.0.0 · 备用站">
+<meta property="og:description" content="不用 Termux，也不用云。你的权重、你的机器、你的终端。">
 <meta property="og:type" content="website">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
 <style>
 :root{
   --ink:#05060A;
@@ -22,24 +21,19 @@
   --violet:#8B5CF6;
   --cyan:#22D3EE;
   --amber:#F5B860;
-  --sans:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   --r:18px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:86px}
-body{
-  background:var(--ink);color:var(--txt);font-family:var(--sans);
-  line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased;
-}
+body{background:var(--ink);color:var(--txt);font-family:var(--sans);line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 ::selection{background:rgba(139,92,246,.35);color:#fff}
 
 .bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .bg-fx::before{
   content:"";position:absolute;inset:0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
   background-size:64px 64px;
   mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 0%,transparent 78%);
   -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 0%,transparent 78%);
@@ -51,16 +45,10 @@ body{
 .wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:0 26px}
 
 nav{position:sticky;top:0;z-index:60;border-bottom:1px solid transparent;transition:background .35s,border-color .35s,backdrop-filter .35s}
-nav.stuck{background:rgba(5,6,10,.72);backdrop-filter:blur(18px) saturate(140%);border-bottom-color:var(--line)}
+nav.stuck{background:rgba(5,6,10,.76);backdrop-filter:blur(18px) saturate(140%);border-bottom-color:var(--line)}
 .nav-in{display:flex;align-items:center;gap:10px;height:66px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--txt);flex-shrink:0}
-.mark{
-  width:32px;height:32px;border-radius:9px;flex-shrink:0;
-  background:linear-gradient(140deg,var(--violet),#4C1D95);
-  display:grid;place-items:center;
-  font:700 17px/1 var(--mono);color:#fff;
-  box-shadow:0 0 0 1px rgba(255,255,255,.09) inset,0 6px 18px -6px rgba(139,92,246,.7);
-}
+.brand img{width:30px;height:30px;border-radius:8px;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 6px 18px -6px rgba(139,92,246,.7)}
 .brand-name{font:700 14.5px/1 var(--mono);letter-spacing:.02em}
 .brand-name b{color:var(--cyan)}
 .nav-links{display:flex;gap:3px;margin-left:auto}
@@ -68,11 +56,7 @@ nav.stuck{background:rgba(5,6,10,.72);backdrop-filter:blur(18px) saturate(140%);
 .nav-links a:hover{color:var(--txt);background:rgba(255,255,255,.05)}
 .nav-links a.on{color:var(--txt)}
 .nav-cta{display:flex;align-items:center;gap:10px;margin-left:10px}
-.ver{
-  font:500 11.5px/1 var(--mono);color:var(--cyan);
-  border:1px solid rgba(34,211,238,.28);background:rgba(34,211,238,.07);
-  padding:6px 9px;border-radius:7px;letter-spacing:.02em;
-}
+.ver{font:500 11.5px/1 var(--mono);color:var(--cyan);border:1px solid rgba(34,211,238,.28);background:rgba(34,211,238,.07);padding:6px 9px;border-radius:7px;letter-spacing:.02em;white-space:nowrap}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   font:500 14px/1 var(--sans);text-decoration:none;cursor:pointer;
@@ -80,10 +64,7 @@ nav.stuck{background:rgba(5,6,10,.72);backdrop-filter:blur(18px) saturate(140%);
   transition:transform .18s,box-shadow .25s,background .2s,border-color .2s;
 }
 .btn:hover{transform:translateY(-1px)}
-.btn-primary{
-  background:linear-gradient(140deg,#8B5CF6,#6D3FE0);color:#fff;
-  box-shadow:0 10px 26px -12px rgba(139,92,246,.95),0 0 0 1px rgba(255,255,255,.1) inset;
-}
+.btn-primary{background:linear-gradient(140deg,#8B5CF6,#6D3FE0);color:#fff;box-shadow:0 10px 26px -12px rgba(139,92,246,.95),0 0 0 1px rgba(255,255,255,.1) inset}
 .btn-primary:hover{box-shadow:0 14px 32px -10px rgba(139,92,246,1),0 0 0 1px rgba(255,255,255,.16) inset}
 .btn-ghost{background:rgba(255,255,255,.035);color:var(--txt);border-color:var(--line-2);backdrop-filter:blur(8px)}
 .btn-ghost:hover{background:rgba(255,255,255,.07);border-color:#39425C}
@@ -91,31 +72,22 @@ nav.stuck{background:rgba(5,6,10,.72);backdrop-filter:blur(18px) saturate(140%);
 
 .hero{position:relative;padding:74px 0 24px}
 .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:52px;align-items:center}
-.badge{
-  display:inline-flex;align-items:center;gap:9px;
-  font:500 12.5px/1 var(--mono);color:#C4B5FD;
-  border:1px solid rgba(139,92,246,.3);background:rgba(139,92,246,.08);
-  padding:8px 13px;border-radius:99px;margin-bottom:26px;
-}
+.badge{display:inline-flex;align-items:center;gap:9px;font:500 12.5px/1 var(--mono);color:#C4B5FD;border:1px solid rgba(139,92,246,.3);background:rgba(139,92,246,.08);padding:8px 13px;border-radius:99px;margin-bottom:26px}
 .badge i{width:6px;height:6px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(34,211,238,.16);animation:pulse 2.2s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
 
 h1{font-size:clamp(2.25rem,4.3vw,3.5rem);line-height:1.16;font-weight:900;letter-spacing:-.022em;margin-bottom:22px}
 .grad{background:linear-gradient(104deg,#A78BFA 0%,#22D3EE 55%,#7DD3FC 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{font-size:16.5px;color:#A6AEC4;max-width:520px;line-height:1.78;font-weight:300}
-.hero p.lead b{color:var(--txt);font-weight:500}
+.hero p.lead{font-size:16.5px;color:#A6AEC4;max-width:540px;line-height:1.78;font-weight:400}
+.hero p.lead b{color:var(--txt);font-weight:600}
+.hero p.lead code{font-family:var(--mono);font-size:13px;color:#C9B8FF;background:rgba(139,92,246,.12);padding:1px 5px;border-radius:4px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .meta-row{display:flex;flex-wrap:wrap;gap:18px;margin-top:26px;font:400 12px/1 var(--mono);color:var(--dim-2)}
 .meta-row span{display:flex;align-items:center;gap:6px}
 .meta-row i{width:4px;height:4px;border-radius:50%;background:#3C445C}
 
 .demo{position:relative;height:430px}
-.win{
-  border-radius:14px;border:1px solid var(--line-2);
-  background:#080A11;
-  box-shadow:0 30px 70px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.03) inset;
-  overflow:hidden;
-}
+.win{border-radius:14px;border:1px solid var(--line-2);background:#080A11;box-shadow:0 30px 70px -30px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.03) inset;overflow:hidden}
 .win-bar{display:flex;align-items:center;gap:6px;padding:10px 13px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.022)}
 .dot{width:9px;height:9px;border-radius:50%}
 .dot.r{background:#FF5F57}.dot.y{background:#FEBC2E}.dot.g{background:#28C840}
@@ -130,12 +102,7 @@ h1{font-size:clamp(2.25rem,4.3vw,3.5rem);line-height:1.16;font-weight:900;letter
 .t-info{color:#56B6F5}
 .t-com{color:#4E576E}
 
-.phone{
-  position:absolute;right:0;bottom:0;width:min(320px,62%);height:392px;
-  border-radius:24px;border:1px solid #2A3149;background:#0A0D15;
-  box-shadow:0 34px 80px -26px rgba(0,0,0,1),0 0 0 6px rgba(255,255,255,.028),0 0 42px -12px rgba(34,211,238,.2);
-  z-index:3;overflow:hidden;
-}
+.phone{position:absolute;right:0;bottom:0;width:min(320px,62%);height:392px;border-radius:24px;border:1px solid #2A3149;background:#0A0D15;box-shadow:0 34px 80px -26px rgba(0,0,0,1),0 0 0 6px rgba(255,255,255,.028),0 0 42px -12px rgba(34,211,238,.2);z-index:3;overflow:hidden}
 .phone::after{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:52px;height:5px;border-radius:99px;background:#20263A}
 .chat{padding:26px 13px 8px;display:flex;flex-direction:column;gap:9px;height:318px;overflow:hidden}
 .msg{max-width:86%;padding:9px 12px;border-radius:13px;font-size:11.8px;line-height:1.6;animation:rise .45s cubic-bezier(.2,.9,.25,1) both}
@@ -148,12 +115,8 @@ h1{font-size:clamp(2.25rem,4.3vw,3.5rem);line-height:1.16;font-weight:900;letter
 .think-head{background:none;border:0;color:#8B93AB;font:500 11px/1.4 var(--sans);cursor:pointer;padding:0;display:flex;align-items:center;gap:5px}
 .think-head em{font-style:normal;color:var(--dim-2);font-family:var(--mono);font-size:10px}
 .think-body{max-height:0;overflow:hidden;transition:max-height .4s ease,opacity .3s;opacity:0;font-size:10.8px;line-height:1.65}
-.think.open .think-body{max-height:82px;opacity:1;margin-top:4px}
-.inputbar{
-  position:absolute;left:0;right:0;bottom:0;padding:9px 11px 11px;
-  display:flex;align-items:center;gap:7px;
-  border-top:1px solid #191E2C;background:rgba(8,10,17,.94);backdrop-filter:blur(10px);
-}
+.think.open .think-body{max-height:96px;opacity:1;margin-top:4px}
+.inputbar{position:absolute;left:0;right:0;bottom:0;padding:9px 11px 11px;display:flex;align-items:center;gap:7px;border-top:1px solid #191E2C;background:rgba(8,10,17,.94);backdrop-filter:blur(10px)}
 .pill{font:500 9.5px/1 var(--mono);color:var(--cyan);border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.09);padding:4px 6px;border-radius:6px;flex-shrink:0}
 .fake-input{flex:1;font-size:11px;color:#545C74;background:#121722;border:1px solid #1E2537;border-radius:8px;padding:7px 9px;white-space:nowrap;overflow:hidden}
 .send{width:26px;height:26px;border-radius:8px;background:linear-gradient(140deg,#8B5CF6,#6036CB);display:grid;place-items:center;color:#fff;font-size:13px;flex-shrink:0}
@@ -168,41 +131,34 @@ h1{font-size:clamp(2.25rem,4.3vw,3.5rem);line-height:1.16;font-weight:900;letter
 .stats-meta a{color:var(--cyan);text-decoration:none}
 
 section{padding:86px 0;position:relative}
-.sec-head{max-width:660px;margin-bottom:46px}
+.sec-head{max-width:680px;margin-bottom:46px}
 .kicker{font:500 11.5px/1 var(--mono);color:var(--violet);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:9px}
 .kicker::before{content:"";width:22px;height:1px;background:var(--violet);opacity:.7}
 h2{font-size:clamp(1.7rem,2.9vw,2.3rem);line-height:1.24;font-weight:900;letter-spacing:-.02em;margin-bottom:15px}
 h2 .soft{color:#7B8399;font-weight:300}
-.sec-head p{color:#969FB6;font-size:15px;font-weight:300;line-height:1.8}
+.sec-head p{color:#969FB6;font-size:15px;font-weight:400;line-height:1.8}
 
 .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.feat{
-  position:relative;padding:26px 24px 28px;border-radius:var(--r);
-  background:linear-gradient(170deg,rgba(255,255,255,.038),rgba(255,255,255,.008));
-  border:1px solid var(--line);transition:border-color .3s,transform .3s,background .3s;overflow:hidden;
-}
-.feat::before{
-  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
-  background:linear-gradient(150deg,rgba(139,92,246,.55),transparent 42%,transparent 62%,rgba(34,211,238,.4));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
-  -webkit-mask-composite:xor;mask-composite:exclude;
-  opacity:0;transition:opacity .35s;pointer-events:none;
-}
+.feat{position:relative;padding:26px 24px 28px;border-radius:var(--r);background:linear-gradient(170deg,rgba(255,255,255,.038),rgba(255,255,255,.008));border:1px solid var(--line);transition:border-color .3s,transform .3s,background .3s;overflow:hidden}
+.feat::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(150deg,rgba(139,92,246,.55),transparent 42%,transparent 62%,rgba(34,211,238,.4));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none}
 .feat:hover{transform:translateY(-3px);border-color:var(--line-2)}
 .feat:hover::before{opacity:1}
 .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:rgba(139,92,246,.11);border:1px solid rgba(139,92,246,.22);margin-bottom:18px;color:#C4B5FD}
 .ico svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .ico.cy{background:rgba(34,211,238,.09);border-color:rgba(34,211,238,.22);color:#67E8F9}
 .feat h3{font-size:15.5px;font-weight:700;margin-bottom:9px;letter-spacing:-.005em}
-.feat p{font-size:13.2px;color:#8D96AC;line-height:1.75;font-weight:300}
+.feat p{font-size:13.2px;color:#8D96AC;line-height:1.75}
 .feat p code{font:500 11.5px/1 var(--mono);color:#C9B8FF;background:rgba(139,92,246,.13);padding:2px 5px;border-radius:4px}
+.feat p a{color:var(--cyan);text-decoration:none}
+.feat.hero-feat{background:linear-gradient(160deg,rgba(139,92,246,.16),rgba(34,211,238,.06));border-color:rgba(139,92,246,.35)}
 
 .start-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:44px;align-items:start}
 .step{display:flex;gap:16px;padding:20px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
 .step:last-child{border-bottom:0}
 .step-n{width:30px;height:30px;flex-shrink:0;border-radius:9px;display:grid;place-items:center;font:700 12px/1 var(--mono);color:#C4B5FD;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.26)}
 .step h4{font-size:14.5px;font-weight:700;margin-bottom:6px}
-.step p{font-size:13px;color:#8A93A9;line-height:1.72;font-weight:300}
+.step p{font-size:13px;color:#8A93A9;line-height:1.72}
+.step p code{font-family:var(--mono);font-size:11.5px;color:#C9B8FF;background:rgba(139,92,246,.12);padding:1px 5px;border-radius:4px}
 
 .codebox{border-radius:13px;border:1px solid var(--line);background:#080A11;overflow:hidden;margin-bottom:14px;box-shadow:0 22px 50px -32px rgba(0,0,0,.9)}
 .code-head{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
@@ -215,39 +171,44 @@ h2 .soft{color:#7B8399;font-weight:300}
 .note{display:flex;gap:10px;padding:13px 15px;border-radius:11px;background:rgba(245,184,96,.06);border:1px solid rgba(245,184,96,.2);font-size:12.4px;color:#D6C39C;line-height:1.7}
 .note b{color:#F5B860;font-weight:600}
 .note .ic{flex-shrink:0;color:#F5B860;font-size:13px}
+.note code{font-family:var(--mono);color:#F5D9A8}
 
-.table-wrap{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
-table{width:100%;border-collapse:collapse;font-size:13px}
+.table-wrap{border:1px solid var(--line);border-radius:var(--r);overflow-x:auto;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:620px}
 thead th{text-align:left;padding:14px 18px;font:500 10.8px/1 var(--mono);color:var(--dim-2);letter-spacing:.1em;text-transform:uppercase;background:rgba(255,255,255,.028);border-bottom:1px solid var(--line)}
 tbody td{padding:17px 18px;border-bottom:1px solid rgba(255,255,255,.045);color:#B9C1D4;vertical-align:top}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover{background:rgba(255,255,255,.022)}
 .tier{font:700 13px/1 var(--sans);color:var(--txt);display:block;margin-bottom:4px}
-.tier-sub{font-size:11.5px;color:var(--dim-2);font-weight:300}
+.tier-sub{font-size:11.5px;color:var(--dim-2)}
 .mono-cell{font:400 12px/1.7 var(--mono);color:#9FB0C9}
 .rec{display:inline-block;font:500 9.5px/1 var(--mono);color:var(--cyan);border:1px solid rgba(34,211,238,.3);background:rgba(34,211,238,.08);padding:3px 6px;border-radius:4px;margin-left:6px;vertical-align:1px}
 
 .measure{margin-top:22px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:20px 22px;text-align:left}
 .measure .h{font:500 11px/1 var(--mono);color:var(--dim-2);letter-spacing:.1em;margin-bottom:10px}
-.measure .b{font-size:13.2px;color:#8F98AE;line-height:1.8;font-weight:300}
+.measure .b{font-size:13.2px;color:#8F98AE;line-height:1.8}
 .measure .b b{color:var(--cyan);font-family:var(--mono)}
 .measure .b code{font-family:var(--mono);color:#C9B8FF}
 
 .dl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.dl{
-  display:flex;flex-direction:column;gap:12px;padding:22px 20px;
-  border-radius:15px;border:1px solid var(--line);
-  background:linear-gradient(175deg,rgba(255,255,255,.036),rgba(255,255,255,.006));
-  text-decoration:none;color:var(--txt);
-  transition:transform .28s,border-color .28s,box-shadow .28s;
-}
+.dl{display:flex;flex-direction:column;gap:12px;padding:22px 20px;border-radius:15px;border:1px solid var(--line);background:linear-gradient(175deg,rgba(255,255,255,.036),rgba(255,255,255,.006));text-decoration:none;color:var(--txt);transition:transform .28s,border-color .28s,box-shadow .28s}
 .dl:hover{transform:translateY(-3px);border-color:rgba(139,92,246,.42);box-shadow:0 20px 44px -26px rgba(139,92,246,.6)}
-.dl-top{display:flex;align-items:center;justify-content:space-between}
+.dl-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .os{font:700 13px/1 var(--sans)}
-.fmt{font:500 9.5px/1 var(--mono);color:var(--dim-2);border:1px solid var(--line-2);padding:3px 6px;border-radius:4px}
+.fmt{font:500 9.5px/1 var(--mono);color:var(--dim-2);border:1px solid var(--line-2);padding:3px 6px;border-radius:4px;white-space:nowrap}
+.fmt.hot{color:var(--cyan);border-color:rgba(34,211,238,.35);background:rgba(34,211,238,.07)}
 .dl-file{font:400 11px/1.6 var(--mono);color:#8E97AD;word-break:break-all}
-.dl-tip{font-size:11.5px;color:var(--dim-2);line-height:1.65;font-weight:300}
+.dl-tip{font-size:11.5px;color:var(--dim-2);line-height:1.65}
 .arrow{margin-top:auto;font:500 11.5px/1 var(--mono);color:var(--violet);display:flex;align-items:center;gap:5px}
+.dl.pending{border-style:dashed;opacity:.78}
+
+.acc-note{color:var(--dim);font-size:12.5px;line-height:1.8;margin:16px 0 10px}
+.acc-note b{color:var(--txt)}
+.acc-note code{font-family:var(--mono);color:#C9B8FF}
+.acc-note a{color:var(--cyan);text-decoration:none;border-bottom:1px solid rgba(34,211,238,.4)}
+.raw-row{display:flex;flex-wrap:wrap;gap:14px;font-family:var(--mono);font-size:11.5px;margin:0 0 4px}
+.raw-row a{color:var(--dim);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:1px}
+.raw-row a:hover{color:var(--cyan)}
 
 .tl{position:relative;padding-left:26px;border-left:1px solid var(--line)}
 .tl-item{position:relative;padding-bottom:34px}
@@ -255,9 +216,10 @@ tbody tr:hover{background:rgba(255,255,255,.022)}
 .tl-item::before{content:"";position:absolute;left:-32px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--ink);border:2px solid var(--line-2)}
 .tl-item.live::before{background:var(--cyan);border-color:rgba(34,211,238,.5);box-shadow:0 0 0 4px rgba(34,211,238,.12)}
 .tl-v{font:700 12.5px/1 var(--mono);color:#C4B5FD;margin-bottom:7px;letter-spacing:.01em}
-.tl-d{font-size:11px;color:var(--dim-2);font-weight:300;margin-bottom:9px;font-family:var(--mono)}
-.tl-b{font-size:13px;color:#8F98AE;line-height:1.75;font-weight:300}
+.tl-d{font-size:11px;color:var(--dim-2);margin-bottom:9px;font-family:var(--mono)}
+.tl-b{font-size:13px;color:#8F98AE;line-height:1.78}
 .tl-b b{color:#CFD6E5;font-weight:500}
+.tl-b code{font-family:var(--mono);color:#C9B8FF}
 
 .faq{border-top:1px solid var(--line)}
 .q{border-bottom:1px solid var(--line)}
@@ -266,14 +228,14 @@ tbody tr:hover{background:rgba(255,255,255,.022)}
 .q-mark{flex-shrink:0;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--dim-2);font:400 14px/1 var(--sans);transition:all .3s}
 .q.open .q-mark{background:rgba(139,92,246,.16);border-color:rgba(139,92,246,.4);color:#C4B5FD;transform:rotate(45deg)}
 .q-body{max-height:0;overflow:hidden;transition:max-height .42s cubic-bezier(.3,.9,.3,1)}
-.q-inner{padding:0 4px 22px;font-size:13.2px;color:#8C95AB;line-height:1.85;font-weight:300;max-width:860px}
+.q-inner{padding:0 4px 22px;font-size:13.2px;color:#8C95AB;line-height:1.85;max-width:880px}
 .q-inner code{font:500 11.5px/1 var(--mono);color:#C9B8FF;background:rgba(139,92,246,.12);padding:2px 5px;border-radius:4px;word-break:break-word}
 
 footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
 .f-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap}
-.f-left{max-width:400px}
+.f-left{max-width:420px}
 .f-left .brand{margin-bottom:16px}
-.f-left p{font-size:12.5px;color:var(--dim-2);line-height:1.8;font-weight:300}
+.f-left p{font-size:12.5px;color:var(--dim-2);line-height:1.8}
 .f-links{display:flex;gap:36px;flex-wrap:wrap}
 .f-col h5{font:500 10.5px/1 var(--mono);color:var(--dim-2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
 .f-col a{display:block;font-size:13px;color:#8B93A9;text-decoration:none;margin-bottom:9px;transition:color .2s}
@@ -307,16 +269,9 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
   .term-body{height:170px}
   .phone{width:100%;height:300px;bottom:0;border-radius:20px}
   .chat{height:236px;padding-top:24px}
-  .table-wrap{overflow-x:auto}
-  table{min-width:620px}
   .f-bottom{flex-direction:column;gap:10px}
+  .ver{display:none}
 }
-.acc-note{color:var(--muted);font-size:12.5px;line-height:1.8;margin:16px 0 10px}
-.acc-note b{color:var(--text)}
-.acc-note a{color:var(--acc);text-decoration:none;border-bottom:1px solid rgba(139,92,246,.4)}
-.raw-row{display:flex;flex-wrap:wrap;gap:14px;font-family:var(--mono);font-size:11.5px;margin:0 0 4px}
-.raw-row a{color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:1px}
-.raw-row a:hover{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -329,7 +284,7 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
 <nav id="nav">
   <div class="wrap nav-in">
     <a class="brand" href="#top">
-      <span class="mark">&gt;</span>
+      <img src="../icon.svg" width="30" height="30" alt="" />
       <span class="brand-name">TERMUX AI <b>HARNESS</b></span>
     </a>
     <div class="nav-links">
@@ -338,7 +293,7 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
       <a href="#models" data-sec="models">模型</a>
       <a href="#download" data-sec="download">下载</a>
       <a href="../web/" data-sec="web">网页版</a>
-      <a href="manual/" data-sec="manual">手册</a>
+      <a href="../manual/" data-sec="manual">手册</a>
       <a href="#faq" data-sec="faq">排错</a>
     </div>
     <div class="nav-cta">
@@ -355,20 +310,20 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <div class="badge"><i></i> 深度思考 + 联网搜索 已上线</div>
+        <div class="badge"><i></i> v2.0.0 · 无需 Termux · 内置引擎</div>
         <h1>你的设备，<br>本来就是一台<br><span class="grad">AI 服务器。</span></h1>
         <p class="lead">
-          不用 API key，不按 token 计费，不上传一句话。<b>llama.cpp</b> 在你自己的机器里跑推理，
-          <b>Termux AI Harness</b> 把它变成一个能聊天、能先想再答、能帮你敲命令的终端。
-          全程只走 <b>127.0.0.1</b>。
+          不用 API Key，不按 token 计费，不上传一句话，<b>也不用再折腾 Termux</b>。
+          <b>Termux AI Harness</b> 把 <b>llama.cpp</b> 和聊天、命令执行打包成一个个能直接装的客户端：
+          Android 安装包内置推理引擎，桌面端自动发现本机引擎，全程只走 <b>127.0.0.1</b>。
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#download">下载客户端</a>
-          <button class="btn btn-ghost" data-copy="git clone https://github.com/Huangqia123/termux-ai-harness.git &amp;&amp; cd termux-ai-harness &amp;&amp; bash install.sh">复制安装命令</button>
+          <a class="btn btn-ghost" href="https://github.com/Huangqia123/termux-ai-harness" target="_blank" rel="noopener">查看源码</a>
         </div>
         <div class="meta-row">
           <span><i></i>MIT License</span>
-          <span><i></i>Android / Win / macOS / Linux</span>
+          <span><i></i>7 端覆盖</span>
           <span><i></i>零云端请求</span>
         </div>
       </div>
@@ -377,21 +332,21 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
         <div class="win term">
           <div class="win-bar">
             <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-            <span class="win-title">termux — llama-server</span>
+            <span class="win-title">termuxai-harness — 本地引擎</span>
           </div>
           <div class="term-body" id="termBody"></div>
         </div>
 
         <div class="win phone">
           <div class="chat">
-            <div class="msg user">帮我看看 /sdcard 里最大的那个文件</div>
+            <div class="msg user">帮我看看下载目录里最大的那个文件</div>
             <div class="think" id="thinkBox">
               <button class="think-head" id="thinkToggle">
                 <span>已思考 <em id="thinkSec">0</em> 秒</span>
               </button>
               <div class="think-body">
                 按大小排序取第一行就行。ls -S 本来就按体积倒序，配 head -n 1 正好。
-                路径在 /sdcard，Termux 里要先确认存储权限。
+                目录是系统下载目录，内置引擎已经解压好了，直接调用本地 shell。
               </div>
             </div>
             <div class="msg ai" id="aiMsg" style="display:none"></div>
@@ -408,10 +363,10 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
     <div class="stats">
       <div class="stat"><div class="n hot" id="lsStars">—</div><div class="l">GitHub Stars</div></div>
       <div class="stat"><div class="n hot" id="lsDl">—</div><div class="l">总下载 Downloads</div></div>
-      <div class="stat"><div class="n">4</div><div class="l">个平台同步</div></div>
-      <div class="stat"><div class="n">6</div><div class="l">个预调模型</div></div>
+      <div class="stat"><div class="n">7</div><div class="l">端同源</div></div>
+      <div class="stat"><div class="n">6</div><div class="l">预调模型</div></div>
       <div class="stat"><div class="n">0</div><div class="l">条云端请求</div></div>
-      <div class="stat"><div class="n">1</div><div class="l">条命令装完</div></div>
+      <div class="stat"><div class="n">0</div><div class="l">Termux 依赖</div></div>
     </div>
     <div class="stats-meta">
       <span id="lsTime">数据来自 GitHub 公开 API · 刷新网页即更新</span>
@@ -425,39 +380,44 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
     <div class="sec-head reveal">
       <div class="kicker">Capabilities</div>
       <h2>该在云上的活，<span class="soft">搬回你自己的机器。</span></h2>
-      <p>一个 GGUF 文件、一个本地端口、一层客户端外壳。没有账号体系，没有额度，没有「本月已用完」。</p>
+      <p>一个 GGUF 文件、一个本地端口、一个能直接装的客户端。不再依赖 Termux，不再依赖账号，不再有「本月已用完」。</p>
     </div>
 
     <div class="feat-grid">
+      <div class="feat hero-feat reveal">
+        <div class="ico cy"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4z"/><path d="M8 21h8M12 17v4"/><path d="M7 11l2 2-2 2M12 14h4"/></svg></div>
+        <h3>内置引擎，彻底脱离 Termux</h3>
+        <p>Android APK 自带 <code>llama-server</code> 启动器与 9 个运行时库，首次打开自动解压，导入模型即跑——不装 Termux、不要 root。桌面端自动在本机寻找 <code>llama-server</code>，找不到再让你手动指定或去下。</p>
+      </div>
       <div class="feat reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 9l2 2-2 2M12 13h4"/></svg></div>
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M8 9h8M8 13h5"/></svg></div>
         <h3>全本地推理</h3>
         <p>权重就在你的存储里，请求不出 <code>127.0.0.1</code>。断网、飞行模式、地下室，照样能聊。</p>
       </div>
       <div class="feat reveal">
         <div class="ico cy"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.4.3.6.7.6 1.1h5.8c0-.4.2-.8.6-1.1A6 6 0 0012 3z"/></svg></div>
         <h3>深度思考</h3>
-        <p>Qwen3、R1 蒸馏这些模型先吐 <code>reasoning_content</code>，客户端单独收进一个灰色思考框；Qwen2.5 这类不支持的就自动降级成普通回复，不报错。</p>
+        <p>Qwen3、DeepSeek-R1 蒸馏等模型先吐 <code>reasoning_content</code>，客户端单独收进灰色思考框；不支持的模型自动降级成普通回复，不报错。</p>
       </div>
       <div class="feat reveal">
         <div class="ico cy"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/><path d="M3 11h2M19 11h2M11 3v2M11 19v2"/></svg></div>
-        <h3>联网搜索</h3>
-        <p>输入框边上一个「联网」开关。开了先搜一遍再喂给模型，还要求它在句尾标来源编号。Bing 优先，DuckDuckGo、中文维基三级回退，全部免费无 key。</p>
+        <h3>联网搜索（可选）</h3>
+        <p>输入框边上的「联网」开关，开了才联网。Bing 优先，DuckDuckGo、中文维基三级回退，全部免费无 Key，并带来源编号。</p>
       </div>
       <div class="feat reveal">
-        <div class="ico cy"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 15l-5-5L5 19"/></svg></div>
-        <h3>网页读取 + 截图</h3>
-        <p>把网址丢进输入框，应用会用离屏窗口真实打开它，取回 JS 渲染后的正文并截一张图，正文和截图一起交给模型。页面里没有的信息，它不会编。v1.4.1 起全平台可用。</p>
-      </div>
-      <div class="feat reveal">
-        <div class="ico cy"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4z"/><path d="M8 20h8M12 16v4"/><path d="M7 9l2 2-2 2M12 13h4"/></svg></div>
-        <h3>网页浏览版</h3>
-        <p>同一套界面直接在浏览器里打开，不用装安装包。引擎仍跑在你本机 Termux 或命令行里，网页只连 <code>127.0.0.1</code>。<a href="../web/">打开网页版 →</a></p>
+        <div class="ico cy"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 15l-5-5-11 9"/></svg></div>
+        <h3>看图 + 读网页 + 截图</h3>
+        <p>图片按钮或 <code>Ctrl+V</code> 直接贴图，配 Qwen2.5-VL 能读图读表。丢个网址进聊天，离屏窗口真实打开它，取渲染后的正文和首屏截图交给模型。</p>
       </div>
       <div class="feat reveal">
         <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M4 4l16 16"/></svg></div>
         <h3>人在回路</h3>
         <p>回复以 <code>CMD:</code> 或 <code>TEXT:</code> 开头分流。命令一定先打印出来，按 <code>y</code> 才执行。<code>rm -rf</code>、<code>mkfs</code>、fork bomb 直接拒绝，连按 y 的机会都不给。</p>
+      </div>
+      <div class="feat reveal">
+        <div class="ico cy"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 18h6"/><path d="M9 9l2 2 4-4"/></svg></div>
+        <h3>能操控手机</h3>
+        <p>模型输出 <code>DEV: input tap 500 800</code>，应用真的执行并把结果回灌。权限优先 Shizuku，其次 root，再退到内嵌 adb / 无线 ADB；黑白名单在 Java 层硬拦。</p>
       </div>
       <div class="feat reveal">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></div>
@@ -466,8 +426,8 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
       </div>
       <div class="feat reveal">
         <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-        <h3>四平台一套协议</h3>
-        <p>Android、Windows 10/11、macOS（Intel 与 Apple 芯片）、Linux。环境变量名完全一致，脚本逻辑也一致，换机器不用重新学。</p>
+        <h3>七端同源</h3>
+        <p>Android、Windows 10/11、macOS（Intel 与 Apple 芯片）、Linux、Web、iOS / iPadOS、HarmonyOS NEXT。同一套协议、同一套变量名，换机器不用重新学。</p>
       </div>
     </div>
   </div>
@@ -478,7 +438,7 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
     <div class="sec-head reveal">
       <div class="kicker">Quick Start</div>
       <h2>三步，<span class="soft">从空机器到能对话。</span></h2>
-      <p>推理端归 llama.cpp，客户端归 Harness。两边都不需要注册任何东西。</p>
+      <p>Android 端引擎已内置，装完就能选模型；桌面端只需本机有一份 llama-server。两边都不需要注册任何东西。</p>
     </div>
 
     <div class="start-grid">
@@ -486,43 +446,49 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
         <div class="step">
           <div class="step-n">1</div>
           <div>
-            <h4>准备 Termux 与依赖</h4>
-            <p>用 F-Droid 或 GitHub 版 Termux，别用 Play 商店那版。装完先更新包列表。</p>
+            <h4>下载对应安装包</h4>
+            <p>Android 直接装 APK（内置引擎）；Windows / macOS / Linux 解压或 chmod +x 后运行；iOS / 鸿蒙需要自签。</p>
           </div>
         </div>
         <div class="step">
           <div class="step-n">2</div>
           <div>
-            <h4>拉起 llama-server</h4>
-            <p>模型自己准备，随便一个 GGUF 都行，小模型够用。窗口保持挂着，关了服务就没了。</p>
+            <h4>准备一个 GGUF 模型</h4>
+            <p>Android 在应用里导入；桌面端界面里直接选或一键下预调模型。小模型够用，3B Q4 是推荐起点。</p>
           </div>
         </div>
         <div class="step">
           <div class="step-n">3</div>
           <div>
-            <h4>装客户端或跑脚本</h4>
-            <p>不想敲命令行就装 APK / 桌面端；想留在终端里，<code>bash install.sh</code> 一把装好两个命令。</p>
+            <h4>打开就聊</h4>
+            <p>引擎默认监听 <code>127.0.0.1:8080</code>，被占自动顺延。健康检查通过后自动切进聊天，也可以继续用终端里的 <code>termuxai-harness</code>。</p>
           </div>
         </div>
       </div>
 
       <div class="reveal">
         <div class="codebox">
-          <div class="code-head"><span>TERMUX</span><button class="copy" data-copy="pkg update &amp;&amp; pkg install curl jq git cmake">复制</button></div>
-          <div class="code-body"><span class="c-com"># 依赖</span>
-pkg update &amp;&amp; pkg install curl jq git cmake</div>
+          <div class="code-head"><span>ANDROID</span><button class="copy" data-copy="下载并安装 TermuxAIHarness-*-android.apk → 首次打开自动解压内置 llama-server → 在应用里导入 GGUF 或一键下载推荐模型 → 自动启动引擎进入聊天（全程不需要 Termux / root）">复制</button></div>
+          <div class="code-body"><span class="c-com"># 不需要 Termux，不需要 root</span>
+1. 安装 TermuxAIHarness-*-android.apk
+2. 首次打开：自动解压内置 llama-server
+3. 导入 .gguf 或一键下载推荐模型
+4. 引擎就绪 → 直接开聊</div>
         </div>
 
         <div class="codebox">
-          <div class="code-head"><span>START SERVER</span><button class="copy" data-copy="llama-server -m qwen2.5-1.5b-instruct-q4_k_m.gguf -c 1024 --port 8080 -t 4">复制</button></div>
-          <div class="code-body"><span class="c-com"># 中配机上跑，-t 别超过大核数</span>
-llama-server -m qwen2.5-1.5b-instruct-q4_k_m.gguf \
-  -c 1024 --port 8080 -t 4</div>
+          <div class="code-head"><span>DESKTOP</span><button class="copy" data-copy="llama-server -m qwen2.5-3b-instruct-q4_k_m.gguf -c 2048 --port 8080 -t 4">复制</button></div>
+          <div class="code-body"><span class="c-com"># 本机任意目录有一份 llama-server 即可（PATH 或手动指定）</span>
+llama-server -m qwen2.5-3b-instruct-q4_k_m.gguf \
+  -c 2048 --port 8080 -t 4
+
+<span class="c-com"># 然后打开客户端：自动发现引擎 → 选模型 → 开聊</span></div>
         </div>
 
         <div class="codebox">
-          <div class="code-head"><span>HARNESS</span><button class="copy" data-copy="git clone https://github.com/Huangqia123/termux-ai-harness.git &amp;&amp; cd termux-ai-harness &amp;&amp; bash install.sh">复制</button></div>
-          <div class="code-body">git clone https://github.com/Huangqia123/termux-ai-harness.git
+          <div class="code-head"><span>CLI（可选）</span><button class="copy" data-copy="git clone https://github.com/Huangqia123/termux-ai-harness.git &amp;&amp; cd termux-ai-harness &amp;&amp; bash install.sh">复制</button></div>
+          <div class="code-body"><span class="c-com"># 喜欢纯终端：Linux / macOS</span>
+git clone https://github.com/Huangqia123/termux-ai-harness.git
 cd termux-ai-harness
 bash install.sh
 
@@ -532,7 +498,7 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
 
         <div class="note">
           <span class="ic">!</span>
-          <div>这个版本的 llama.cpp 用的是 <b>--port</b> 而不是 <b>-p</b>。参数写错会直接报 <b>invalid argument</b>，命令根本没起来。</div>
+          <div>这个版本的 llama.cpp 用的是 <b>--port</b> 而不是 <b>-p</b>。参数写错会直接报 <b>invalid argument</b>，引擎根本起不来。</div>
         </div>
       </div>
     </div>
@@ -576,7 +542,7 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
     </div>
 
     <div class="measure reveal">
-      <div class="h">MEASURED · 荣耀平板 X9 / Termux / 3B Q4_K_M / -c 2048 / -t 4</div>
+      <div class="h">MEASURED · 荣耀平板 X9 / Android APK 内置引擎 / 3B Q4_K_M / -c 2048 / -t 4</div>
       <div class="b">常规对话与长提示 <b>9–15 tok/s</b>；短提示命中 slot 缓存时最高 <b>46 tok/s</b>。3B 不一定比 1.5B 慢，关键在 <code>-c</code> 和线程数别开太大，推理时别同时开一堆应用。</div>
     </div>
   </div>
@@ -586,52 +552,58 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="kicker">Download</div>
-      <h2>安装包 100MB 上下，<span class="soft">模型另算。</span></h2>
-      <p>引擎不内嵌：桌面端用系统上已有的 llama-server，安卓端用 Termux 里编好的那一份。所以安装包不会长成一个 2GB 的胖子。</p>
+      <h2>引擎已经在包里，<span class="soft">不用再装 Termux。</span></h2>
+      <p>Android 版把 llama-server 装进了 APK；桌面端与网页版用你本机的 llama-server（应用自动发现或手动指定）。安装包都很轻，模型按需另下。</p>
     </div>
 
     <div class="dl-grid">
-      <a class="dl reveal" href="../web/">
-        <div class="dl-top"><span class="os">Web</span><span class="fmt">浏览器</span></div>
-        <div class="dl-file">网页浏览版（免安装包）</div>
-        <div class="dl-tip">浏览器打开同一套界面，本机命令行先起 llama-server 即可。无网页截图能力，详见说明。</div>
-        <div class="arrow">打开网页版 <span>→</span></div>
-      </a>
       <a class="dl reveal" data-plat="android" href="https://github.com/Huangqia123/termux-ai-harness/releases/latest" target="_blank" rel="noopener">
-        <div class="dl-top"><span class="os">Android</span><span class="fmt">APK</span></div>
+        <div class="dl-top"><span class="os">Android</span><span class="fmt hot">APK · 内置引擎</span></div>
         <div class="dl-file">TermuxAIHarness-2.0.0-android.apk</div>
-        <div class="dl-tip">界面壳，推理仍走 Termux 里的 llama-server。打开自动扫 8080–8091。</div>
+        <div class="dl-tip">装完即用：自动解压内置 llama-server，导入 GGUF 就能聊；不需要 Termux、不需要 root。</div>
         <div class="arrow">加速下载 <span>→</span></div>
       </a>
       <a class="dl reveal" data-plat="win" href="https://github.com/Huangqia123/termux-ai-harness/releases/latest" target="_blank" rel="noopener">
-        <div class="dl-top"><span class="os">Windows</span><span class="fmt">ZIP</span></div>
+        <div class="dl-top"><span class="os">Windows</span><span class="fmt">ZIP · x64</span></div>
         <div class="dl-file">TermuxAIHarness-2.0.0-win-x64.zip</div>
-        <div class="dl-tip">解压双击 exe。未签名，SmartScreen 会拦一次，点「更多信息 → 仍要运行」。</div>
+        <div class="dl-tip">解压双击 exe，自动找 PATH 里的 llama-server。未签名，SmartScreen 点「更多信息 → 仍要运行」。</div>
         <div class="arrow">加速下载 <span>→</span></div>
       </a>
       <a class="dl reveal" data-plat="mac-arm" href="https://github.com/Huangqia123/termux-ai-harness/releases/latest" target="_blank" rel="noopener">
-        <div class="dl-top"><span class="os">macOS</span><span class="fmt">ZIP</span></div>
-        <div class="dl-file">TermuxAIHarness-2.0.0-mac-arm64.zip / …-mac-x64.zip</div>
-        <div class="dl-tip">Apple 芯片选 arm64。未签名未公证，首次要右键 → 打开。</div>
+        <div class="dl-top"><span class="os">macOS · Apple 芯片</span><span class="fmt">ZIP · arm64</span></div>
+        <div class="dl-file">TermuxAIHarness-2.0.0-mac-arm64.zip</div>
+        <div class="dl-tip">M1 / M2 / M3 / M4 选这个。未签名未公证，首次要右键 → 打开。</div>
+        <div class="arrow">加速下载 <span>→</span></div>
+      </a>
+      <a class="dl reveal" data-plat="mac-intel" href="https://github.com/Huangqia123/termux-ai-harness/releases/latest" target="_blank" rel="noopener">
+        <div class="dl-top"><span class="os">macOS · Intel</span><span class="fmt">ZIP · x64</span></div>
+        <div class="dl-file">TermuxAIHarness-2.0.0-mac-x64.zip</div>
+        <div class="dl-tip">老款 Intel Mac 选这个。同样未签名，首次右键 → 打开。</div>
         <div class="arrow">加速下载 <span>→</span></div>
       </a>
       <a class="dl reveal" data-plat="linux" href="https://github.com/Huangqia123/termux-ai-harness/releases/latest" target="_blank" rel="noopener">
-        <div class="dl-top"><span class="os">Linux</span><span class="fmt">APPIMAGE</span></div>
+        <div class="dl-top"><span class="os">Linux</span><span class="fmt">AppImage</span></div>
         <div class="dl-file">TermuxAIHarness-2.0.0-linux-x86_64.AppImage</div>
-        <div class="dl-tip">AppImage 记得 chmod +x，单文件运行不挑发行版。</div>
+        <div class="dl-tip">单文件 AppImage，记得 chmod +x，不挑发行版。</div>
         <div class="arrow">加速下载 <span>→</span></div>
       </a>
       <a class="dl reveal" data-plat="ios" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/TermuxAIHarness-2.0.0-ios-unsigned.ipa" target="_blank" rel="noopener">
         <div class="dl-top"><span class="os">iOS / iPadOS</span><span class="fmt">IPA · 未签名</span></div>
         <div class="dl-file">TermuxAIHarness-2.0.0-ios-unsigned.ipa</div>
-        <div class="dl-tip">iPhone / iPad 原生外壳，内置网页界面；需用 AltStore / Sideloadly / Xcode 自签后安装。</div>
+        <div class="dl-tip">原生外壳，内置网页界面；需用 AltStore / Sideloadly / Xcode 自签后安装，本地推理后续接入。</div>
         <div class="arrow">GitHub 下载 <span>→</span></div>
       </a>
       <a class="dl reveal" data-plat="harmony" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/TermuxAIHarness-2.0.0-harmonyos-unsigned.hap" target="_blank" rel="noopener">
         <div class="dl-top"><span class="os">HarmonyOS NEXT</span><span class="fmt">HAP · 未签名</span></div>
         <div class="dl-file">TermuxAIHarness-2.0.0-harmonyos-unsigned.hap</div>
-        <div class="dl-tip">ArkUI Web 外壳，支持手机 / 平板；需用 DevEco Studio 或 hap-sign-tool 手动签名。</div>
+        <div class="dl-tip">ArkUI Web 外壳，手机 / 平板通用；需 DevEco Studio 或 hap-sign-tool 手动签名，独立推理后续接入。</div>
         <div class="arrow">GitHub 下载 <span>→</span></div>
+      </a>
+      <a class="dl reveal" href="../web/">
+        <div class="dl-top"><span class="os">Web</span><span class="fmt">浏览器</span></div>
+        <div class="dl-file">docs/web/（免安装）</div>
+        <div class="dl-tip">同一套界面直接在浏览器打开，连本机 llama-server；无网页截图能力，详情见页面内说明。</div>
+        <div class="arrow">打开网页版 <span>→</span></div>
       </a>
     </div>
 
@@ -650,7 +622,7 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
 
     <div class="note" style="margin-top:22px">
       <span class="ic">!</span>
-      <div><b>2.0.0 移动端扩展：</b>iOS / iPadOS 与 HarmonyOS NEXT 现提供<b>未签名</b>原生外壳包（<code>.ipa</code> / <code>.hap</code>），需手动签名后安装；当前内置网页界面，独立 <code>llama.cpp</code> 进程内推理将在后续版本接入。Android 仍建议使用 Termux + APK 获取完整本地推理。</div>
+      <div><b>2.0.0 移动端扩展：</b>Android 已是完整本地推理方案，安装包内置 llama-server，无需 Termux 或任何外部环境；iOS / iPadOS 与 HarmonyOS NEXT 现提供<b>未签名</b>原生外壳包（<code>.ipa</code> / <code>.hap</code>），需手动签名后安装，当前内置网页界面，独立 <code>llama.cpp</code> 进程内推理将在后续版本接入。</div>
     </div>
   </div>
 </section>
@@ -661,25 +633,30 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
       <div class="kicker">Changelog</div>
       <h2>一路修过来的<span class="soft">那些坑。</span></h2>
     </div>
-    <div class="tl reveal" style="max-width:760px">
+    <div class="tl reveal" style="max-width:780px">
       <div class="tl-item live">
         <div class="tl-v">v2.0.0</div>
         <div class="tl-d">2026-12-20 · 移动端扩展</div>
-        <div class="tl-b">新增 <b>iOS / iPadOS</b> 未签名 <code>.ipa</code> 与 <b>HarmonyOS NEXT</b> 未签名 <code>.hap</code>；Android / Linux / Windows / macOS 同步升至 2.0.0，全平台资产附 <code>SHA256SUMS-2.0.0.txt</code>。</div>
+        <div class="tl-b">新增 <b>iOS / iPadOS</b> 未签名 <code>.ipa</code> 与 <b>HarmonyOS NEXT</b> 未签名 <code>.hap</code>；Android / Linux / Windows / macOS 同步升至 2.0.0，全平台资产附 <code>SHA256SUMS-2.0.0.txt</code>。Android 版继续内置 <code>llama-server</code> 引擎。</div>
       </div>
       <div class="tl-item">
-        <div class="tl-v">v1.3.0</div>
-        <div class="tl-d">2026-11-26 · 正式版</div>
-        <div class="tl-b">修掉流式回复开头的 <b>null</b>——llama.cpp 的 SSE 首片常是 JSON <code style="font-family:var(--mono);color:#C9B8FF">null</code>，Android 的 <code style="font-family:var(--mono);color:#C9B8FF">optString</code> 会把它变成字符串拼进正文。</div>
+        <div class="tl-v">v1.8.7</div>
+        <div class="tl-d">2026-12-20 · 品牌图标</div>
+        <div class="tl-b">桌面端、网页版、Android 内置页面顶栏统一换成新 Logo SVG（终端 <code>&gt;_</code> + AI 星芒），修复 Electron 窗口图标。</div>
       </div>
       <div class="tl-item">
-        <div class="tl-v">v1.0.2.7</div>
-        <div class="tl-d">2026-11-26 · 预发布</div>
-        <div class="tl-b">修「明明显示已连上，发消息却报连不上」——健康检查与服务实际可用状态脱钩。</div>
+        <div class="tl-v">v1.8.0</div>
+        <div class="tl-d">2026-12-13 · 云端引擎 + 无线调试</div>
+        <div class="tl-b">内置 adb 走无线调试，摆脱 Shizuku 依赖；新增可切换的云端引擎（地址 / 令牌 / 测试连接）。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-v">v1.6.0</div>
+        <div class="tl-d">2026-11-28 · Android 内置引擎</div>
+        <div class="tl-b">APK 首次把 <code>llama-server</code> 打包进安装包，启动后自动解压并拉起本地引擎——从这一版起不再需要 Termux。</div>
       </div>
       <div class="tl-item">
         <div class="tl-v">v1.0.0</div>
-        <div class="tl-d">首个可用版本</div>
+        <div class="tl-d">2026-11-25 · 首个可用版本</div>
         <div class="tl-b">两条命令、一个端口、人在回路的命令执行。</div>
       </div>
     </div>
@@ -697,7 +674,14 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
       <div class="q">
         <button class="q-head">服务起来了，客户端却说连不上<span class="q-mark">+</span></button>
         <div class="q-body"><div class="q-inner">
-          只在本机用就填 <code>http://127.0.0.1:8080/v1</code>。别的设备要通过 WiFi 访问，llama-server 必须监听 <code>0.0.0.0</code>（默认只监听回环），地址换成平板的内网 IP，两边得在同一个局域网，路由器别开 AP 隔离 / 访客隔离。
+          只在本机用就填 <code>http://127.0.0.1:8080/v1</code>。别的设备要通过 WiFi 访问，llama-server 必须监听 <code>0.0.0.0</code>（默认只监听回环），地址换成平板或电脑的内网 IP，两边得在同一个局域网，路由器别开 AP 隔离 / 访客隔离。
+        </div></div>
+      </div>
+
+      <div class="q">
+        <button class="q-head">Android 端还需要装 Termux 吗？<span class="q-mark">+</span></button>
+        <div class="q-body"><div class="q-inner">
+          不需要。从 v1.6.0 起 APK 已内置 <code>llama-server</code> 引擎（启动器 + 9 个运行时库），首次打开自动解压到应用私有目录。装完直接导入 GGUF 模型或一键下载推荐模型即可；Shizuku 也只是「操控手机」功能的可选权限，不开照样聊天。
         </div></div>
       </div>
 
@@ -711,7 +695,7 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
       <div class="q">
         <button class="q-head">日志刷 failed to find free space in the KV cache<span class="q-mark">+</span></button>
         <div class="q-body"><div class="q-inner">
-          KV 缓存塞满了。<b>把 <code>-c</code> 降下来</b>（2048 → 1024 → 512），顺手加 <code>-ctk q8_0 -ctv q8_0</code> 做 KV 量化。平板内存有限，同时开 QQ、浏览器、相册会进一步挤压，后台清干净再跑。
+          KV 缓存塞满了。<b>把 <code>-c</code> 降下来</b>（2048 → 1024 → 512），顺手加 <code>-ctk q8_0 -ctv q8_0</code> 做 KV 量化。内存有限时同时开 QQ、浏览器、相册会进一步挤压，后台清干净再跑。
         </div></div>
       </div>
 
@@ -723,16 +707,9 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
       </div>
 
       <div class="q">
-        <button class="q-head">control-looking token: 128247 was not control-type，这警告要紧吗<span class="q-mark">+</span></button>
+        <button class="q-head">用着用着引擎突然没了<span class="q-mark">+</span></button>
         <div class="q-body"><div class="q-inner">
-          不要紧，忽略它。这是新版 llama.cpp 在做 token 类型检查时的<b>提示性日志</b>，不是崩溃原因。真正让人以为是它导致的 Segfault，多半来自 FlashAttention 在 ARM + Bionic 环境下自动开启。
-        </div></div>
-      </div>
-
-      <div class="q">
-        <button class="q-head">用着用着服务突然没了<span class="q-mark">+</span></button>
-        <div class="q-body"><div class="q-inner">
-          MagicOS / 各家省电策略把 Termux 后台杀了。<b>电池改成「无限制」</b>，多任务里把 Termux 卡片下拉锁定，再装个 Termux:Boot 顺手搞定开机自启。或者干脆用 <code>tmux</code> 挂着，切走不掉进程。
+          MagicOS / 各家省电策略会冻结后台进程。<b>把应用电池改成「无限制」</b>，多任务里把卡片下拉锁定。桌面端检查一下是不是被系统休眠；引擎日志窗口里会保留最近 80 行输出，先看最后几条报错。
         </div></div>
       </div>
     </div>
@@ -746,7 +723,7 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
     <div class="f-grid">
       <div class="f-left">
         <a class="brand" href="#top">
-          <span class="mark">&gt;</span>
+          <img src="../icon.svg" width="30" height="30" alt="" />
           <span class="brand-name">TERMUX AI <b>HARNESS</b></span>
         </a>
         <p>AI 不该按次计费。它应该装在你已经拥有的设备里，用多久都不再额外收钱。<br>MIT 许可，随便改，随便发。</p>
@@ -769,7 +746,7 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
           <h5>Upstream</h5>
           <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener">llama.cpp</a>
           <a href="https://huggingface.co" target="_blank" rel="noopener">Hugging Face</a>
-          <a href="https://termux.dev" target="_blank" rel="noopener">Termux</a>
+          <a href="https://github.com/Huangqia123/termux-ai-harness/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>
         </div>
       </div>
     </div>
@@ -821,7 +798,7 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
   var toast = document.createElement('div');
   toast.style.cssText = 'position:fixed;left:50%;bottom:34px;transform:translate(-50%,14px);' +
     'background:rgba(20,24,36,.96);color:#EAEEFA;border:1px solid #2B3350;border-radius:11px;' +
-    'padding:10px 18px;font:500 12.5px/1 "JetBrains Mono",monospace;z-index:999;' +
+    'padding:10px 18px;font:500 12.5px/1 ui-monospace,Menlo,Consolas,monospace;z-index:999;' +
     'opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;' +
     'box-shadow:0 18px 40px -18px rgba(0,0,0,.9);backdrop-filter:blur(10px)';
   document.body.appendChild(toast);
@@ -858,16 +835,16 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
 
   var termBody = document.getElementById('termBody');
   var lines = [
-    {c:'t-prompt', pre:'~ $ ', t:'llama-server -m qwen2.5-1.5b-q4_k_m.gguf -c 1024 --port 8080 -t 4'},
-    {c:'t-com', t:'load_backend: CPU (aarch64)'},
-    {c:'t-com', t:'load_tensors: 291 tensors, 1.12 GiB'},
-    {c:'t-info', t:'main: model loaded'},
+    {c:'t-prompt', pre:'~ $ ', t:'termuxai-harness'},
+    {c:'t-com', t:'[Termux AI Harness] scanning local GGUF models...'},
+    {c:'t-info', t:'[Termux AI Harness] found qwen2.5-1.5b-instruct-q4_k_m.gguf'},
+    {c:'t-com', t:'main: loading model (1.12 GiB, 291 tensors)'},
     {c:'t-ok', t:'main: server is listening on http://127.0.0.1:8080'},
-    {c:'t-warn', t:'main: control-looking token — ignorable'},
-    {c:'t-prompt', pre:'~ $ ', t:'termuxai-harness'}
+    {c:'t-info', t:'[Termux AI Harness] engine ready · human in the loop'},
+    {c:'t-prompt', pre:'Task> ', t:'帮我看看下载目录里最大的文件'}
   ];
 
-  var aiText = 'ls -S /sdcard | head -n 1';
+  var aiText = 'ls -S ~/Download | head -n 1';
   var aiMsg = document.getElementById('aiMsg');
   var think = document.getElementById('thinkBox');
   var thinkSec = document.getElementById('thinkSec');
@@ -879,8 +856,7 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
     if (open) {
       span.textContent = '收起思考过程';
     } else {
-      var secs = (think.querySelector('em') || thinkSec).textContent;
-      span.innerHTML = '已思考 <em>' + secs + '</em> 秒';
+      span.innerHTML = '已思考 <em>' + thinkSec.textContent + '</em> 秒';
     }
   });
 
@@ -898,7 +874,7 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
       }
       termBody.appendChild(row);
       i++;
-      setTimeout(nextLine, L.pre ? 640 : 340);
+      setTimeout(nextLine, L.pre ? 700 : 340);
     }
     nextLine();
   }
@@ -907,8 +883,7 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
     var sec = 0;
     var t1 = setInterval(function(){
       sec++;
-      var cur = think.querySelector('em');
-      if (cur) cur.textContent = sec;
+      thinkSec.textContent = sec;
       if (sec >= 6) {
         clearInterval(t1);
         aiMsg.style.display = '';
@@ -1074,8 +1049,8 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
 })();
 </script>
 
-
 <script>
+/* 下载按钮实时对齐 GitHub 最新 Release */
 (function () {
   var OWNER='Huangqia123', REPO='termux-ai-harness';
   var API='https://api.github.com/repos/'+OWNER+'/'+REPO+'/releases?per_page=100';
@@ -1083,8 +1058,8 @@ termuxai-harness  <span class="c-com"># 说人话 → 命令 → 你确认</span
   var PROXY='https://ghfast.top/';
   var PAT={android:/android\.apk$/i,win:/-win-x64\.zip$/i,'mac-arm':/-mac-arm64\.zip$/i,'mac-intel':/-mac-x64\.zip$/i,linux:/-linux-x86_64\.AppImage$/i,ios:/-ios-unsigned\.ipa$/i,harmony:/-harmonyos-unsigned\.hap$/i};
   function verNum(t){var m=String(t||'').match(/(\d+)\.(\d+)\.(\d+)/);return m?(+m[1])*10000+(+m[2])*100+(+m[3]):0;}
-function staticVer(){var el=document.querySelector('[data-ver]');return el?el.textContent.trim():'';}
-function jget(u){return fetch(u,{headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();});}
+  function staticVer(){var el=document.querySelector('[data-ver]');return el?el.textContent.trim():'';}
+  function jget(u){return fetch(u,{headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();});}
   function norm(r){
     return {tag:r.tag_name||r.tag, pre:!!r.prerelease, draft:!!r.draft,
       assets:(r.assets||[]).map(function(a){
@@ -1118,7 +1093,7 @@ function jget(u){return fetch(u,{headers:{Accept:'application/json'}}).then(func
       });
     }
     var sum=null;(latest.assets||[]).forEach(function(a){if(/SHA256SUMS/i.test(a.name||a.url||''))sum=sum||a;});
-    var se=document.getElementById('sumLink'); if(se&&sum) se.href=accel(sum.url);
+    var se=document.getElementById('sumLink'); if(se&&sum){se.href=accel(sum.url); se.textContent=sum.name;}
   }).catch(function(){});
 })();
 </script>
