@@ -32,7 +32,7 @@
 
 ---
 
-> **صدر الإصدار v2.1.5 (2026-12-26)**: الميزة الرئيسية هي **«كل شيء إضافة»** — محرك إضافات مدمج يدعم الإضافات الأصلية وجسر إضافات DeepSeek Harness (DSH) وسوق الإضافات الرسمي. يمكنك التصفح والتثبيت والتشغيل عبر `termuxai plugin`، ويستطيع الوكيل استدعاءها عبر `TOOL:`. مع ترقية Android / سطح المكتب / iOS / HarmonyOS إلى 2.1.5.<br>التنزيل: [Releases v2.1.5](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.5) · سوق الإضافات: [plugins/](https://huangqia123.github.io/termux-ai-harness/plugins/) · المجاميع الاختبارية: [SHA256SUMS-2.1.5.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/SHA256SUMS-2.1.5.txt)
+> **صدر الإصدار v2.1.6 (2026-12-26)**: يضيف Android تكاملًا أصليًا مع MirrorCast — فعّله من الإعدادات، واختر ما إذا كان فتح MirrorCast يضيف `auto_remote` لتشغيل التحكم عن بُعد تلقائيًا، وخصّص اسم حزمة MirrorCast؛ وتضيف شريط المحادثة زر اختصار MirrorCast مع فحص التثبيت والفتح بنقرة واحدة. راجع [إصدار v2.1.6](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.6).
 
 ## نظرة عامة على المشروع 🧊
 

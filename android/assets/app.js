@@ -715,7 +715,10 @@ if ($('btn-dev')) {
 /* ------------------------------------------------- v1.7.1 抽屉与设置 */
 
 const SETTINGS_KEY = 'tah.settings.v171'
-const DEFAULT_SETTINGS = { ctx: 4096, ngl: 0, think: 'mid' }
+const DEFAULT_SETTINGS = {
+  ctx: 4096, ngl: 0, think: 'mid',
+  jpEnabled: false, jpAutoRemote: true, jpPkg: 'com.huangqia.screencast'
+}
 
 function loadSettings() {
   try {
@@ -748,6 +751,10 @@ function openDrawer(open) {
     $('set-ctx').value = String(st.ctx)
     $('set-ngl').value = String(st.ngl)
     $('set-think').value = st.think
+    if ($('set-jp-enabled')) $('set-jp-enabled').checked = !!st.jpEnabled
+    if ($('set-jp-auto-remote')) $('set-jp-auto-remote').checked = st.jpAutoRemote !== false
+    if ($('set-jp-pkg')) $('set-jp-pkg').value = st.jpPkg || DEFAULT_SETTINGS.jpPkg
+    refreshMirrorCastState()
     const rc = (window.api.getRemote && window.api.getRemote()) || { base: '', token: '' }
     $('set-remote-base').value = rc.base || ''
     $('set-remote-token').value = rc.token || ''
@@ -763,6 +770,73 @@ function openDrawer(open) {
     probeAdb()
   }
 }
+
+/* ------------------------------------------------ v2.1.6 镜屏联动 */
+function applyMirrorLinkUI() {
+  const st = loadSettings()
+  const btn = $('btn-open-jp')
+  if (btn) btn.classList.toggle('hidden', !st.jpEnabled)
+}
+
+async function refreshMirrorCastState() {
+  const el = $('jp-state')
+  if (!el) return
+  const pkg = (($('set-jp-pkg') && $('set-jp-pkg').value.trim()) || loadSettings().jpPkg || DEFAULT_SETTINGS.jpPkg)
+  if (!window.api || !window.api.mirrorcastStatus) {
+    el.className = 'rm-state'
+    el.textContent = '这个版本没有镜屏联动桥'
+    return
+  }
+  el.className = 'rm-state'
+  el.textContent = '检测镜屏中…'
+  try {
+    const st = await window.api.mirrorcastStatus(pkg)
+    if (st && st.installed) {
+      el.className = 'rm-state ok'
+      el.textContent = '已安装镜屏 · ' + st.package + (st.version ? ' v' + st.version : '') + (st.launchable === false ? '（不可启动）' : ' · 可联动')
+    } else {
+      el.className = 'rm-state err'
+      el.textContent = '未检测到镜屏（' + pkg + '），请先安装自家镜屏 APK'
+    }
+  } catch (e) {
+    el.className = 'rm-state err'
+    el.textContent = '检测失败：' + e.message
+  }
+}
+
+async function openMirrorCastNow(useControls) {
+  const st = loadSettings()
+  const pkg = (useControls && $('set-jp-pkg') && $('set-jp-pkg').value.trim()) || st.jpPkg || DEFAULT_SETTINGS.jpPkg
+  const enabled = (useControls && $('set-jp-enabled')) ? $('set-jp-enabled').checked : !!st.jpEnabled
+  const autoOpt = (useControls && $('set-jp-auto-remote')) ? $('set-jp-auto-remote').checked : st.jpAutoRemote !== false
+  const autoRemote = !!(enabled && autoOpt)
+  const el = $('jp-state')
+  if (!window.api || !window.api.openMirrorCast) {
+    if (el) { el.className = 'rm-state err'; el.textContent = '这个版本没有镜屏联动桥' }
+    return
+  }
+  try {
+    const r = await window.api.openMirrorCast(pkg, autoRemote)
+    if (!r || !r.ok) {
+      const notInstalled = r && r.error === 'not_installed'
+      const msg = notInstalled ? '未检测到镜屏（' + pkg + '）' : '打开失败：' + ((r && r.error) || '未知原因')
+      if (el) { el.className = 'rm-state err'; el.textContent = msg }
+      addSys((notInstalled ? '镜屏未安装：' : '打开镜屏失败：') + (notInstalled ? pkg : ((r && r.error) || '未知原因')))
+      return
+    }
+    const tip = '已打开镜屏' + (autoRemote ? ' · 已附带自动远控 auto_remote' : ' · 自动远控未开启')
+    if (el) { el.className = 'rm-state ok'; el.textContent = tip }
+    addSys('自家镜屏联动：' + tip)
+  } catch (e) {
+    if (el) { el.className = 'rm-state err'; el.textContent = '打开失败：' + e.message }
+    addSys('打开镜屏失败：' + e.message)
+  }
+}
+
+if ($('btn-jp-open')) $('btn-jp-open').onclick = () => openMirrorCastNow(true)
+if ($('btn-jp-check')) $('btn-jp-check').onclick = refreshMirrorCastState
+if ($('set-jp-pkg')) $('set-jp-pkg').addEventListener('change', refreshMirrorCastState)
+if ($('btn-open-jp')) $('btn-open-jp').onclick = () => openMirrorCastNow(false)
 
 /* ------------------------------------------------ 无线调试（内置 adb） */
 let adbSerial = ''
@@ -1032,14 +1106,19 @@ if ($('btn-menu')) {
   }
 
   $('drawer-apply').onclick = () => {
+    const jpPkg = ($('set-jp-pkg').value || '').trim() || DEFAULT_SETTINGS.jpPkg
     const st = {
       ctx: Number($('set-ctx').value) || 4096,
       ngl: Number($('set-ngl').value) || 0,
-      think: $('set-think').value || 'mid'
+      think: $('set-think').value || 'mid',
+      jpEnabled: !!$('set-jp-enabled').checked,
+      jpAutoRemote: !!$('set-jp-auto-remote').checked,
+      jpPkg
     }
     saveSettings(st)
+    applyMirrorLinkUI()
     openDrawer(false)
-    addSys('设置已保存：上下文 ' + st.ctx + '，GPU 层数 ' + st.ngl + '，推理强度 ' + st.think)
+    addSys('设置已保存：上下文 ' + st.ctx + '，GPU 层数 ' + st.ngl + '，推理强度 ' + st.think + '，镜屏联动 ' + (st.jpEnabled ? '已开启' : '已关闭'))
     if (!selected) return
     addSys('正在重启引擎…')
     window.api.engineStartOptions(st.ctx, st.ngl, state.cpuThreads || 0).then((r) => {
@@ -1098,4 +1177,5 @@ document.addEventListener('langchange', () => {
   try { updateStart() } catch (e) {}
 })
 
+applyMirrorLinkUI()
 boot()

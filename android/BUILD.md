@@ -24,4 +24,4 @@ apksigner sign --ks signing/termux-ai-harness.keystore \
 
 **签名必须一直用 `signing/termux-ai-harness.keystore`**，换 key 会导致老用户无法覆盖安装（`INSTALL_FAILED_UPDATE_INCOMPATIBLE`）。
 
-`versionCode` 每版递增（当前 2100500），小于已装版本会被系统按降级拦截。
+`versionCode` 每版递增（当前 2100600），小于已装版本会被系统按降级拦截。

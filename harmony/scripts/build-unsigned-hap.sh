@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-VER="2.1.5"
+VER="2.1.6"
 DIST="dist"
 OUT="${DIST}/TermuxAIHarness-${VER}-harmonyos-unsigned.hap"
 

@@ -366,6 +366,29 @@
     adbKill: function () { return this._adb('adbKill', []); },
     adbShell: function (serial, cmd) { return this._adb('adbShell', [String(serial || ''), String(cmd || '')]); },
 
+    /* ---------------------------------------------- v2.1.6 镜屏 MirrorCast 联动 */
+    _jp: function (name, args) {
+      return new Promise(function (resolve, reject) {
+        if (!window.AndroidApi || typeof window.AndroidApi[name] !== 'function') {
+          return reject(new Error('这个版本没有镜屏联动桥'));
+        }
+        setTimeout(function () {
+          try {
+            var raw = window.AndroidApi[name].apply(window.AndroidApi, args || []);
+            resolve(JSON.parse(raw || '{}'));
+          } catch (e) {
+            reject(e);
+          }
+        }, 20);
+      });
+    },
+    mirrorcastStatus: function (pkg) {
+      return this._jp('mirrorcastStatus', [String(pkg || '')]);
+    },
+    openMirrorCast: function (pkg, autoRemote) {
+      return this._jp('openMirrorCast', [String(pkg || ''), !!autoRemote]);
+    },
+
     onChunk: function () {},
     onProgress: function () {},
     onEngineLog: function () {},

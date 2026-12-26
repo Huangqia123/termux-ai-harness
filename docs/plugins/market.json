@@ -1,12 +1,12 @@
 {
   "name": "Termux AI Harness Plugin Market",
-  "version": "2.1.5",
+  "version": "2.1.6",
   "updated": "2026-12-26",
   "homepage": "https://huangqia123.github.io/termux-ai-harness/plugins/",
   "plugins": [
     {
       "name": "dsh",
-      "version": "2.1.5",
+      "version": "2.1.6",
       "description": "DeepSeek Harness 桥接：在 TAIH 里直接调用 dsh profile 中安装的所有 DSH / Cordis 插件",
       "type": "dsh",
       "package": "@deepseek-ai/dsh",

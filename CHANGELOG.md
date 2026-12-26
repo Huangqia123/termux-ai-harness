@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.1.6 - 2026-12-26
+
+**Termux AI Harness 2.1.6 · 镜屏联动 (MirrorCast integration)。** Android 版新增与自家镜屏 App 的联动能力，并可在设置中配置。
+
+- 设置抽屉新增「镜屏联动 · 自家远程控制」：启用镜屏联动开关、打开镜屏时自动开启远控（Intent extra `auto_remote=true`）开关、镜屏包名输入框（默认 `com.huangqia.screencast`）、打开镜屏与检测安装按钮及状态提示
+- 聊天页工具栏新增「镜屏」快捷按钮（开启联动后显示），一键拉起自家镜屏；未安装或包名不对时在状态区与会话系统消息中给出明确提示
+- Android Java 桥新增 `mirrorcastStatus(pkg)` / `openMirrorCast(pkg, autoRemote)`；JS 层新增 `window.api.mirrorcastStatus()` / `window.api.openMirrorCast()`
+- 设置持久化新增 `jpEnabled`、`jpAutoRemote`、`jpPkg` 三项，切换设置后即时刷新工具栏按钮显隐
+- 版本：Android `versionCode` 2100600 / `versionName` 2.1.6；Electron 2.1.6；iOS Build 216 / 2.1.6；HarmonyOS versionCode 2100600 / versionName 2.1.6
+- 官网、备用站、使用手册、插件市场与 7 种语言 README 同步升至 2.1.6，新增「自家镜屏联动」特性说明与时间线条目
+- 构建并发布全平台 2.1.6 产物与 `SHA256SUMS-2.1.6.txt`
+
 ## v2.1.5 - 2026-12-26
 
 **Termux AI Harness 2.1.5 · 万物皆插件 (Everything is a plugin)。** 在 2.1.0 的 Rust 核心之上新增插件引擎、DeepSeek Harness (DSH) 插件桥接与官方插件市场；Android、桌面端、iOS、HarmonyOS 同步升至 2.1.5。

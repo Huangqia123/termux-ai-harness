@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    android:versionCode="2100500"
-    android:versionName="2.1.5"
+    android:versionCode="2100600"
+    android:versionName="2.1.6"
     package="io.github.huangqia123.termuxaiharness">
 
     <uses-permission android:name="android.permission.INTERNET" />
@@ -13,6 +13,12 @@
         android:maxSdkVersion="32" />
     <!-- Shizuku：申请 API 权限，App 会出现在 Shizuku 应用的授权列表里 -->
     <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
+    <!-- 镜屏联动：Android 11+ 默认限制查询其他应用包名；自家镜屏包名可自定义，故申请全包可见 -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+
+    <queries>
+        <package android:name="com.huangqia.screencast" />
+    </queries>
 
     <application
         android:allowBackup="true"

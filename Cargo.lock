@@ -76,7 +76,7 @@ dependencies = [
 
 [[package]]
 name = "termux-ai-harness"
-version = "2.1.5"
+version = "2.1.6"
 dependencies = [
  "serde",
  "serde_json",

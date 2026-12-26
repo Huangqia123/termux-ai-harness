@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https: http://127.0.0.1:* http://localhost:*; img-src 'self' data: file:; style-src 'self' 'unsafe-inline'">
 <title>Termux AI Harness</title>
-<link rel="stylesheet" href="style.css?v=1.7.6">
+<link rel="stylesheet" href="style.css?v=2.1.6">
 </head>
 <body>
 
@@ -71,6 +71,7 @@
     <span id="chat-endpoint" class="mono"></span>
     <span class="spacer"></span>
     <button class="btn tiny ghost" id="btn-open-site" data-i18n="chat.site">官网</button>
+    <button class="btn tiny ghost hidden" id="btn-open-jp" type="button" title="打开自家镜屏，远程看/控这台设备">镜屏</button>
     <button class="btn tiny ghost" id="btn-dev" type="button">设备</button>
     <button class="btn tiny ghost" id="btn-restart" data-i18n="chat.restart">重启服务</button>
   </div>
@@ -185,6 +186,24 @@
       <textarea id="adb-log" readonly placeholder="自检/报错的原始输出会落在这里，可长按复制" style="height:120px;resize:vertical"></textarea>
     </div>
 
+    <div class="drawer-remote" id="jp-link-box">
+      <span class="rm-title">镜屏联动 · 自家远程控制</span>
+      <label class="drawer-check">
+        <input type="checkbox" id="set-jp-enabled">
+        <span>启用镜屏联动（聊天页显示「镜屏」快捷入口）</span>
+      </label>
+      <label class="drawer-check">
+        <input type="checkbox" id="set-jp-auto-remote">
+        <span>打开镜屏时自动开启远控（auto_remote）</span>
+      </label>
+      <input id="set-jp-pkg" type="text" placeholder="镜屏包名 com.huangqia.screencast" value="com.huangqia.screencast" autocomplete="off" spellcheck="false">
+      <div class="rm-btns">
+        <button class="btn" id="btn-jp-open" type="button">打开镜屏</button>
+        <button class="btn ghost" id="btn-jp-check" type="button">检测安装</button>
+      </div>
+      <span class="rm-state" id="jp-state">检测中…</span>
+    </div>
+
     <button class="drawer-item primary" id="drawer-apply" type="button">
       <span>应用设置并重启引擎</span>
       <small>上下文和 GPU 层数需要重启才生效</small>
@@ -201,8 +220,8 @@
   </div>
 </div>
 
-<script src="i18n.js?v=1.7.6"></script>
-<script src="android-api.js?v=1.7.6"></script>
-<script src="app.js?v=1.7.6"></script>
+<script src="i18n.js?v=2.1.6"></script>
+<script src="android-api.js?v=2.1.6"></script>
+<script src="app.js?v=2.1.6"></script>
 </body>
 </html>

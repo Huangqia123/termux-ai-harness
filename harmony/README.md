@@ -1,8 +1,8 @@
-# Termux AI Harness — HarmonyOS NEXT 2.1.5
+# Termux AI Harness — HarmonyOS NEXT 2.1.6
 
-当前为 2.1.5 Stage 模型工程骨架：
+当前为 2.1.6 Stage 模型工程骨架：
 
-- `AppScope/app.json5`：bundleName `io.github.huangqia123.termuxaiharness`，versionName `2.1.5`
+- `AppScope/app.json5`：bundleName `io.github.huangqia123.termuxaiharness`，versionName `2.1.6`
 - `entry/src/main/ets/entryability/EntryAbility.ets`：UIAbility 入口
 - `entry/src/main/ets/pages/Index.ets`：ArkUI Web 组件承载内置网页界面
 - `entry/src/main/resources/rawfile/`：内置网页界面、字体与品牌 Logo
@@ -17,7 +17,7 @@ export HVIGORW=/path/to/hvigorw
 bash harmony/scripts/build-unsigned-hap.sh
 ```
 
-产物：`harmony/dist/TermuxAIHarness-2.1.5-harmonyos-unsigned.hap`
+产物：`harmony/dist/TermuxAIHarness-2.1.6-harmonyos-unsigned.hap`
 
 ## 手动签名与安装
 

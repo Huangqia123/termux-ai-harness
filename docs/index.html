@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Termux AI Harness — 你自己的本地 AI 助手</title>
-<meta name="description" content="Termux AI Harness 2.1.5：不依赖 Termux、不需要 API Key 的本地 AI 助手。Android 内置 llama-server 引擎，桌面端一键连接本机引擎，支持 Windows / macOS / Linux / Web / iOS / HarmonyOS。">
-<meta property="og:title" content="Termux AI Harness v2.1.5">
+<meta name="description" content="Termux AI Harness 2.1.6：不依赖 Termux、不需要 API Key 的本地 AI 助手。Android 内置 llama-server 引擎，桌面端一键连接本机引擎，支持 Windows / macOS / Linux / Web / iOS / HarmonyOS。">
+<meta property="og:title" content="Termux AI Harness v2.1.6">
 <meta property="og:description" content="你的设备，就是一台本地 AI 助手。无需 Termux，无需云端，无需 API Key。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://huangqia123.github.io/termux-ai-harness/">
@@ -573,7 +573,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
   <div class="wrap">
     <div class="eyebrow">
       <span class="dot"></span>
-      <span><span data-ver>v2.1.5</span><span data-i18n="hero.badgeRest"> · 本地推理 · 零 API Key · 无需 Termux</span></span>
+      <span><span data-ver>v2.1.6</span><span data-i18n="hero.badgeRest"> · 本地推理 · 零 API Key · 无需 Termux</span></span>
     </div>
 
     <h1 data-i18n="hero.title">给任何一台设备，<br>装上自己的<span class="accent">本地 AI 助手</span>。</h1>
@@ -588,10 +588,10 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
     </div>
 
     <div class="cta-row">
-      <a class="btn btn-primary" id="heroCta" href="https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.5" target="_blank" rel="noopener"><span data-i18n="hero.ctaPre">下载</span> <span data-ver>v2.1.5</span></a>
+      <a class="btn btn-primary" id="heroCta" href="https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.6" target="_blank" rel="noopener"><span data-i18n="hero.ctaPre">下载</span> <span data-ver>v2.1.6</span></a>
       <a class="btn btn-ghost" href="https://github.com/Huangqia123/termux-ai-harness" target="_blank" rel="noopener" data-i18n="hero.cta2">查看源码</a>
     </div>
-    <p class="hero-mobile-note" data-i18n="hero.mobileNote">2.1.5：万物皆插件——原生插件 + DeepSeek Harness (DSH) 插件桥接 + 官方插件市场；iOS / iPadOS 未签名 <code>.ipa</code> 与 HarmonyOS NEXT 未签名 <code>.hap</code> 仍需手动签名后安装。</p>
+    <p class="hero-mobile-note" data-i18n="hero.mobileNote">2.1.6：Android 新增自家镜屏（MirrorCast）联动——设置里可开启联动、自动远控与包名；聊天栏一键唤起镜屏。iOS / iPadOS 未签名 <code>.ipa</code> 与 HarmonyOS NEXT 未签名 <code>.hap</code> 仍需手动签名后安装。</p>
 
     <div class="appwin">
       <div class="appwin-bar">
@@ -660,7 +660,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
     </div>
     <figure class="shot phone reveal">
       <img src="img/ui-android.png" width="1200" height="1868" alt="Termux AI Harness Android 真机实拍界面" loading="lazy" />
-      <figcaption><span class="shot-dot"></span>Termux AI Harness v2.1.5 · Android 真机实拍 · 已裁去系统状态栏</figcaption>
+      <figcaption><span class="shot-dot"></span>Termux AI Harness v2.1.6 · Android 真机实拍 · 已裁去系统状态栏</figcaption>
     </figure>
   </div>
 </section>
@@ -684,56 +684,56 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
     </div>
     <p class="dl-tip reveal" data-i18n="dl.pick">点平台名直接下载当前最新版；版本号、文件名和体积由页面实时从 GitHub 获取。</p>
     <p class="dl-acc reveal"><span data-i18n="dl.acc">下载默认走国内加速节点，文件与 GitHub 原包逐字节一致；节点抽风时用每张卡下面的「GitHub 原链」。</span>
-      <span data-i18n="dl.accSum">校验文件：</span><a id="sumLink" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/SHA256SUMS-2.1.5.txt">SHA256SUMS-2.1.5.txt</a></p>
+      <span data-i18n="dl.accSum">校验文件：</span><a id="sumLink" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.6/SHA256SUMS-2.1.6.txt">SHA256SUMS-2.1.6.txt</a></p>
 
     <div class="dl-grid reveal">
       <div class="dl-card">
         <div class="dl-top"><span class="dl-plat">Android 7.0+</span><span class="badge ok" data-i18n="dl.bEngine">内置引擎</span></div>
         <p data-i18n="dl.android">APK 已内置 llama-server（90 KB 启动器 + 9 个运行时库）。装完打开自动解压引擎，导入 GGUF 即可开聊；不需要 Termux，不需要 root。</p>
-        <a class="dl-btn" data-asset="android" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/TermuxAIHarness-2.1.5-android.apk">TermuxAIHarness-2.1.5-android.apk</a>
-        <a class="dl-raw" data-raw="android" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/TermuxAIHarness-2.1.5-android.apk">GitHub 原链 ↗</a>
+        <a class="dl-btn" data-asset="android" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.6/TermuxAIHarness-2.1.6-android.apk">TermuxAIHarness-2.1.6-android.apk</a>
+        <a class="dl-raw" data-raw="android" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.6/TermuxAIHarness-2.1.6-android.apk">GitHub 原链 ↗</a>
       </div>
 
       <div class="dl-card">
         <div class="dl-top"><span class="dl-plat">Windows 10 / 11</span><span class="badge">x64 · ZIP</span></div>
         <p data-i18n="dl.win">解压双击 exe。自动扫描 PATH 中的 llama-server，找不到会引导你指定路径或下载。未签名，SmartScreen 拦一次点「更多信息 → 仍要运行」。</p>
-        <a class="dl-btn" data-asset="win" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/TermuxAIHarness-2.1.5-win-x64.zip">TermuxAIHarness-2.1.5-win-x64.zip</a>
-        <a class="dl-raw" data-raw="win" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/TermuxAIHarness-2.1.5-win-x64.zip">GitHub 原链 ↗</a>
+        <a class="dl-btn" data-asset="win" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.6/TermuxAIHarness-2.1.6-win-x64.zip">TermuxAIHarness-2.1.6-win-x64.zip</a>
+        <a class="dl-raw" data-raw="win" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.6/TermuxAIHarness-2.1.6-win-x64.zip">GitHub 原链 ↗</a>
       </div>
 
       <div class="dl-card">
         <div class="dl-top"><span class="dl-plat">macOS · Apple 芯片</span><span class="badge">arm64 · ZIP</span></div>
         <p data-i18n="dl.macArm">M1 / M2 / M3 / M4 选这个。未签名未公证，首次右键 → 打开。</p>
-        <a class="dl-btn" data-asset="mac-arm" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/TermuxAIHarness-2.1.5-mac-arm64.zip">TermuxAIHarness-2.1.5-mac-arm64.zip</a>
-        <a class="dl-raw" data-raw="mac-arm" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/TermuxAIHarness-2.1.5-mac-arm64.zip">GitHub 原链 ↗</a>
+        <a class="dl-btn" data-asset="mac-arm" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.6/TermuxAIHarness-2.1.6-mac-arm64.zip">TermuxAIHarness-2.1.6-mac-arm64.zip</a>
+        <a class="dl-raw" data-raw="mac-arm" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.6/TermuxAIHarness-2.1.6-mac-arm64.zip">GitHub 原链 ↗</a>
       </div>
 
       <div class="dl-card">
         <div class="dl-top"><span class="dl-plat">macOS · Intel</span><span class="badge">x64 · ZIP</span></div>
         <p data-i18n="dl.macIntel">老款 Intel Mac 选这个。同样未签名，首次右键 → 打开。</p>
-        <a class="dl-btn" data-asset="mac-intel" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/TermuxAIHarness-2.1.5-mac-x64.zip">TermuxAIHarness-2.1.5-mac-x64.zip</a>
-        <a class="dl-raw" data-raw="mac-intel" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/TermuxAIHarness-2.1.5-mac-x64.zip">GitHub 原链 ↗</a>
+        <a class="dl-btn" data-asset="mac-intel" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.6/TermuxAIHarness-2.1.6-mac-x64.zip">TermuxAIHarness-2.1.6-mac-x64.zip</a>
+        <a class="dl-raw" data-raw="mac-intel" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.6/TermuxAIHarness-2.1.6-mac-x64.zip">GitHub 原链 ↗</a>
       </div>
 
       <div class="dl-card">
         <div class="dl-top"><span class="dl-plat">Linux</span><span class="badge">x86_64 · AppImage</span></div>
         <p data-i18n="dl.linux">单文件 AppImage，加个执行位就能跑，不挑发行版。</p>
-        <a class="dl-btn" data-asset="linux" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/TermuxAIHarness-2.1.5-linux-x86_64.AppImage">TermuxAIHarness-2.1.5-linux-x86_64.AppImage</a>
-        <a class="dl-raw" data-raw="linux" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/TermuxAIHarness-2.1.5-linux-x86_64.AppImage">GitHub 原链 ↗</a>
+        <a class="dl-btn" data-asset="linux" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.6/TermuxAIHarness-2.1.6-linux-x86_64.AppImage">TermuxAIHarness-2.1.6-linux-x86_64.AppImage</a>
+        <a class="dl-raw" data-raw="linux" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.6/TermuxAIHarness-2.1.6-linux-x86_64.AppImage">GitHub 原链 ↗</a>
       </div>
 
       <div class="dl-card">
         <div class="dl-top"><span class="dl-plat">iOS / iPadOS 15+</span><span class="badge warn">IPA · 未签名</span></div>
         <p data-i18n="dl.ios">原生外壳，内置网页界面。未签名，需用 AltStore / Sideloadly 或 Xcode 自签后安装；本地模型推理将在后续版本接入。</p>
-        <a class="dl-btn" data-asset="ios" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/TermuxAIHarness-2.1.5-ios-unsigned.ipa">TermuxAIHarness-2.1.5-ios-unsigned.ipa</a>
-        <a class="dl-raw" data-raw="ios" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/TermuxAIHarness-2.1.5-ios-unsigned.ipa">GitHub 原链 ↗</a>
+        <a class="dl-btn" data-asset="ios" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.6/TermuxAIHarness-2.1.6-ios-unsigned.ipa">TermuxAIHarness-2.1.6-ios-unsigned.ipa</a>
+        <a class="dl-raw" data-raw="ios" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.6/TermuxAIHarness-2.1.6-ios-unsigned.ipa">GitHub 原链 ↗</a>
       </div>
 
       <div class="dl-card">
         <div class="dl-top"><span class="dl-plat">HarmonyOS NEXT</span><span class="badge warn">HAP · 未签名</span></div>
         <p data-i18n="dl.harmony">Stage 工程 + ArkUI Web 外壳，支持手机与平板。未签名，需用 DevEco Studio 或 hap-sign-tool 签名后安装；独立 llama.cpp 推理将在后续版本接入。</p>
-        <a class="dl-btn" data-asset="harmony" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/TermuxAIHarness-2.1.5-harmonyos-unsigned.hap">TermuxAIHarness-2.1.5-harmonyos-unsigned.hap</a>
-        <a class="dl-raw" data-raw="harmony" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/TermuxAIHarness-2.1.5-harmonyos-unsigned.hap">GitHub 原链 ↗</a>
+        <a class="dl-btn" data-asset="harmony" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.6/TermuxAIHarness-2.1.6-harmonyos-unsigned.hap">TermuxAIHarness-2.1.6-harmonyos-unsigned.hap</a>
+        <a class="dl-raw" data-raw="harmony" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.6/TermuxAIHarness-2.1.6-harmonyos-unsigned.hap">GitHub 原链 ↗</a>
       </div>
 
       <div class="dl-card">
@@ -836,6 +836,11 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
         <div class="card-ico">PLUGIN</div>
         <h3 data-i18n="feat.c14.t">万物皆插件</h3>
         <p data-i18n="feat.c14.d">2.1.5 插件引擎：原生插件可扩展工具 / 技能 / 提示词；内置 DSH 桥接直接运行 DeepSeek Harness 的 Cordis 插件；官方插件市场用 <code>termuxai plugin install</code> 一键安装，Agent 通过 <code>TOOL:</code> 调用。</p>
+      </div>
+      <div class="card reveal">
+        <div class="card-ico">MIRROR</div>
+        <h3 data-i18n="feat.c15.t">自家镜屏联动</h3>
+        <p data-i18n="feat.c15.d">2.1.6 Android：设置里可开启「镜屏联动」、控制打开镜屏时是否附带 <code>auto_remote</code> 自动远控，并可自定义镜屏包名；聊天栏新增「镜屏」快捷入口，支持安装检测与一键打开自家镜屏（MirrorCast）。</p>
       </div>
     </div>
   </div>
@@ -1012,7 +1017,7 @@ const I18N = {
     "demo.send": "发送",
     "hero.ctaPre": "下载",
     "hero.cta2": "查看源码",
-    "hero.mobileNote": "2.1.5：万物皆插件——原生插件 + DeepSeek Harness (DSH) 插件桥接 + 官方插件市场；iOS / iPadOS 未签名 <code>.ipa</code> 与 HarmonyOS NEXT 未签名 <code>.hap</code> 仍需手动签名后安装。",
+    "hero.mobileNote": "2.1.6：Android 新增自家镜屏（MirrorCast）联动——设置里可开启联动、自动远控与包名；聊天栏一键唤起镜屏。iOS / iPadOS 未签名 <code>.ipa</code> 与 HarmonyOS NEXT 未签名 <code>.hap</code> 仍需手动签名后安装。",
 
     "term.task": "看看当前目录里最大的文件",
     "term.ask": "你是什么模型",
@@ -1080,6 +1085,8 @@ const I18N = {
     "feat.c13.d": "2.1.0 起 CLI 客户端 <code>termuxai</code>、<code>termuxai-harness</code> 与云端令牌网关 <code>taih-gateway</code> 全部改用 Rust 实现，去掉 Bash + curl + jq 与 Python 运行时依赖，发布为单文件二进制。",
     "feat.c14.t": "万物皆插件",
     "feat.c14.d": "2.1.5 插件引擎：原生插件可扩展工具 / 技能 / 提示词；内置 DSH 桥接直接运行 DeepSeek Harness 的 Cordis 插件；官方插件市场用 <code>termuxai plugin install</code> 一键安装，Agent 通过 <code>TOOL:</code> 调用。",
+    "feat.c15.t": "自家镜屏联动",
+    "feat.c15.d": "2.1.6 Android：设置里可开启「镜屏联动」、控制打开镜屏时是否附带 <code>auto_remote</code> 自动远控，并可自定义镜屏包名；聊天栏新增「镜屏」快捷入口，支持安装检测与一键打开自家镜屏（MirrorCast）。",
 
     "plt.h2": "你在哪台机器上，都行",
     "plt.p": "同一款产品覆盖 7 种设备形态。Android 版把推理引擎装进了安装包；桌面端三平台用原生方式各做了一份，Windows 不需要 Git Bash 或 WSL。",
@@ -1147,7 +1154,7 @@ const I18N = {
     "demo.send": "Send",
     "hero.ctaPre": "Download",
     "hero.cta2": "View source",
-    "hero.mobileNote": "New in 2.1.5: everything is a plugin — native plugins, a DeepSeek Harness (DSH) plugin bridge and an official plugin market. Unsigned iOS / iPadOS <code>.ipa</code> and HarmonyOS NEXT <code>.hap</code> still need manual signing.",
+    "hero.mobileNote": "New in 2.1.6: Android adds native MirrorCast integration — enable it in Settings, toggle auto remote and customise the package name, and launch MirrorCast from the chat toolbar. Unsigned iOS / iPadOS <code>.ipa</code> and HarmonyOS NEXT <code>.hap</code> still need manual signing.",
 
     "term.task": "find the largest file in this directory",
     "term.ask": "what model are you",
@@ -1215,6 +1222,8 @@ const I18N = {
     "feat.c13.d": "Since 2.1.0 the CLI clients <code>termuxai</code> and <code>termuxai-harness</code>, plus the cloud token gateway <code>taih-gateway</code>, are implemented in Rust — no Bash + curl + jq or Python runtime required, shipped as single-file binaries.",
     "feat.c14.t": "Everything is a plugin",
     "feat.c14.d": "The 2.1.5 plugin engine: native plugins add tools, skills and prompt text; the built-in DSH bridge runs DeepSeek Harness Cordis plugins; the official plugin market installs with one <code>termuxai plugin install</code> command and the agent can call plugins through <code>TOOL:</code>.",
+    "feat.c15.t": "Native MirrorCast integration",
+    "feat.c15.d": "New in 2.1.6 for Android: enable MirrorCast integration in Settings, choose whether launching MirrorCast attaches <code>auto_remote</code> to turn on remote control automatically, and customise the MirrorCast package name. The chat toolbar adds a MirrorCast shortcut with install check and one-tap launch.",
 
     "plt.h2": "Whatever you are running it on",
     "plt.p": "One product across seven device shapes. Android carries the engine inside the APK; the three desktop platforms each have their own native build, and Windows needs neither Git Bash nor WSL.",
@@ -1279,8 +1288,8 @@ function applyLang(lang) {
   });
   var meta = document.querySelector('meta[name="description"]');
   if (meta) meta.setAttribute('content', lang === 'zh'
-    ? 'Termux AI Harness 2.1.5：不依赖 Termux、不需要 API Key 的本地 AI 助手。Android 内置 llama-server 引擎，支持 Windows / macOS / Linux / Web / iOS / HarmonyOS。'
-    : 'Termux AI Harness 2.1.5: a local AI assistant with no Termux dependency and no API key. Android bundles llama-server; Windows, macOS, Linux, Web, iOS and HarmonyOS builds included.');
+    ? 'Termux AI Harness 2.1.6：不依赖 Termux、不需要 API Key 的本地 AI 助手。Android 内置 llama-server 引擎，支持 Windows / macOS / Linux / Web / iOS / HarmonyOS。'
+    : 'Termux AI Harness 2.1.6: a local AI assistant with no Termux dependency and no API key. Android bundles llama-server; Windows, macOS, Linux, Web, iOS and HarmonyOS builds included.');
   var t = document.getElementById('lsTime');
   if (t && t.dataset.raw) paintStatsTime(t);
   try { localStorage.setItem('tah-lang', lang); } catch (e) {}

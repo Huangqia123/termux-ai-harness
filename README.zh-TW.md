@@ -30,7 +30,7 @@
 
 ---
 
-> **v2.1.5 已發佈（2026-12-26）**：核心更新「萬物皆插件」——內建外掛引擎支援原生外掛、DeepSeek Harness (DSH) 外掛橋接與官方外掛市場；`termuxai plugin` 一行命令瀏覽 / 安裝 / 執行外掛，Agent 支援 `TOOL:` 呼叫。Android / 桌面端 / iOS / HarmonyOS 同步升至 2.1.5。<br>下載：[Releases v2.1.5](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.5) · 外掛市場：[plugins/](https://huangqia123.github.io/termux-ai-harness/plugins/) · 校驗：[SHA256SUMS-2.1.5.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/SHA256SUMS-2.1.5.txt)
+> **v2.1.6 已發佈（2026-12-26）**：Android 新增自家「鏡屏（MirrorCast）」聯動——設定裡可開啟鏡屏聯動、控制開啟鏡屏時是否附帶 `auto_remote` 自動遠控、自訂鏡屏套件名；聊天列新增「鏡屏」快捷入口，支援安裝檢測與一鍵開啟。詳見 [v2.1.6 發佈頁](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.6)。
 
 ## 專案概述 🧊
 

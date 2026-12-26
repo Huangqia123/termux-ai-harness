@@ -31,6 +31,7 @@ public class MainActivity extends Activity {
     private static final String UA =
             "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Mobile Safari/537.36";
     private static final int MAX_TEXT = 3500;
+    private static final String DEFAULT_MIRRORCAST_PKG = "com.huangqia.screencast";
 
     private WebView web;
     private android.webkit.ValueCallback<Uri[]> filePathCallback;
@@ -336,6 +337,93 @@ public class MainActivity extends Activity {
                 i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                 startActivity(i);
             } catch (Exception ignored) {
+            }
+        }
+
+        /* ---------------- 镜屏 (MirrorCast) 联动 ---------------- */
+
+        private String mirrorcastPkg(String pkg) {
+            return (pkg == null || pkg.trim().isEmpty()) ? DEFAULT_MIRRORCAST_PKG : pkg.trim();
+        }
+
+        @JavascriptInterface
+        public String mirrorcastStatus(String pkg) {
+            String p = mirrorcastPkg(pkg);
+            try {
+                android.content.pm.PackageManager pm = getPackageManager();
+                android.content.pm.PackageInfo pi = pm.getPackageInfo(p, 0);
+                Intent launch = pm.getLaunchIntentForPackage(p);
+                JSONObject o = new JSONObject();
+                o.put("installed", true);
+                o.put("package", p);
+                o.put("version", pi.versionName == null ? "" : pi.versionName);
+                o.put("launchable", launch != null);
+                return o.toString();
+            } catch (Exception e) {
+                JSONObject o = new JSONObject();
+                try {
+                    o.put("installed", false);
+                    o.put("package", p);
+                    o.put("error", "not_installed");
+                } catch (Exception ignored) {
+                }
+                return o.toString();
+            }
+        }
+
+        /** 打开自家镜屏；autoRemote=true 时附带 auto_remote=true（镜屏 2.12.2+ 支持）。 */
+        @JavascriptInterface
+        public String openMirrorCast(String pkg, boolean autoRemote) {
+            String p = mirrorcastPkg(pkg);
+            try {
+                Intent launch = getPackageManager().getLaunchIntentForPackage(p);
+                if (launch == null) {
+                    JSONObject o = new JSONObject();
+                    o.put("ok", false);
+                    o.put("error", "not_installed");
+                    o.put("package", p);
+                    return o.toString();
+                }
+                launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+                if (autoRemote) launch.putExtra("auto_remote", true);
+                final Intent finalLaunch = launch;
+                final String[] err = new String[]{null};
+                final CountDownLatch latch = new CountDownLatch(1);
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        try {
+                            startActivity(finalLaunch);
+                        } catch (Exception e) {
+                            err[0] = String.valueOf(e.getMessage());
+                        } finally {
+                            latch.countDown();
+                        }
+                    }
+                });
+                try {
+                    latch.await(2, TimeUnit.SECONDS);
+                } catch (InterruptedException ignored) {
+                }
+                JSONObject o = new JSONObject();
+                if (err[0] != null) {
+                    o.put("ok", false);
+                    o.put("error", err[0]);
+                } else {
+                    o.put("ok", true);
+                    o.put("package", p);
+                    o.put("auto_remote", autoRemote);
+                }
+                return o.toString();
+            } catch (Exception e) {
+                JSONObject o = new JSONObject();
+                try {
+                    o.put("ok", false);
+                    o.put("error", String.valueOf(e.getMessage()));
+                    o.put("package", p);
+                } catch (Exception ignored) {
+                }
+                return o.toString();
             }
         }
 

@@ -30,7 +30,7 @@ Inférence llama.cpp locale · aucune clé API · fonctionne sans réseau
 
 ---
 
-> **v2.1.5 est disponible (26/12/2026)** : la nouveauté phare est **« tout est un plugin »** — moteur de plugins intégré avec plugins natifs, pont vers les plugins DeepSeek Harness (DSH) et marché officiel de plugins. `termuxai plugin` permet de parcourir, installer et exécuter des plugins ; l’agent peut les appeler via `TOOL:`. Android / bureau / iOS / HarmonyOS passent en 2.1.5.<br>Téléchargement : [Releases v2.1.5](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.5) · Marché de plugins : [plugins/](https://huangqia123.github.io/termux-ai-harness/plugins/) · Sommes de contrôle : [SHA256SUMS-2.1.5.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/SHA256SUMS-2.1.5.txt)
+> **v2.1.6 est disponible (26/12/2026)** : Android ajoute une intégration native MirrorCast — activez-la dans les réglages, choisissez si le lancement de MirrorCast ajoute `auto_remote` pour activer le contrôle à distance, et personnalisez le nom de paquet MirrorCast ; la barre de chat gagne un raccourci MirrorCast avec vérification d’installation et lancement en un tap. Voir la [version v2.1.6](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.6).
 
 ## Vue d’ensemble 🧊
 
