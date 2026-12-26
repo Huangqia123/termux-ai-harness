@@ -30,7 +30,7 @@
 
 ---
 
-> **v2.1.0 已發佈（2026-12-26）**：CLI 用戶端 `termuxai` / `termuxai-harness` 與雲端權杖閘道 `taih-gateway` 全面改用 Rust 重構，發佈為單檔二進位，不再依賴 Bash + curl + jq 或 Python；Android / 桌面端 / iOS / HarmonyOS 同步升至 2.1.0。<br>下載：[Releases v2.1.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.0) · 校驗：[SHA256SUMS-2.1.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/SHA256SUMS-2.1.0.txt)
+> **v2.1.5 已發佈（2026-12-26）**：核心更新「萬物皆插件」——內建外掛引擎支援原生外掛、DeepSeek Harness (DSH) 外掛橋接與官方外掛市場；`termuxai plugin` 一行命令瀏覽 / 安裝 / 執行外掛，Agent 支援 `TOOL:` 呼叫。Android / 桌面端 / iOS / HarmonyOS 同步升至 2.1.5。<br>下載：[Releases v2.1.5](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.5) · 外掛市場：[plugins/](https://huangqia123.github.io/termux-ai-harness/plugins/) · 校驗：[SHA256SUMS-2.1.5.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/SHA256SUMS-2.1.5.txt)
 
 ## 專案概述 🧊
 

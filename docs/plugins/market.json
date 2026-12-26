@@ -1,0 +1,48 @@
+{
+  "name": "Termux AI Harness Plugin Market",
+  "version": "2.1.5",
+  "updated": "2026-12-26",
+  "homepage": "https://huangqia123.github.io/termux-ai-harness/plugins/",
+  "plugins": [
+    {
+      "name": "dsh",
+      "version": "2.1.5",
+      "description": "DeepSeek Harness 桥接：在 TAIH 里直接调用 dsh profile 中安装的所有 DSH / Cordis 插件",
+      "type": "dsh",
+      "package": "@deepseek-ai/dsh",
+      "author": "Huangqia123",
+      "tags": ["builtin", "dsh", "core"],
+      "builtin": true
+    },
+    {
+      "name": "hello",
+      "version": "1.0.0",
+      "description": "官方示例原生插件：返回问候并展示插件环境变量",
+      "type": "native",
+      "url": "https://huangqia123.github.io/termux-ai-harness/plugins/packages/hello-1.0.0.tar.gz",
+      "author": "Huangqia123",
+      "tags": ["official", "example", "native"],
+      "builtin": false
+    },
+    {
+      "name": "dshmarket",
+      "version": "1.88.11",
+      "description": "DeepSeek Harness 可视化插件市场：在 DSH 内浏览、搜索并一键安装社区插件",
+      "type": "dsh",
+      "package": "dshmarket",
+      "author": "dshmarket",
+      "tags": ["dsh", "marketplace", "ui"],
+      "builtin": false
+    },
+    {
+      "name": "dsh-mole",
+      "version": "0.1.12",
+      "description": "DeepSeek Harness 的 Mole 清理技能：用 AI 清理磁盘垃圾与残留（macOS / Windows）",
+      "type": "dsh",
+      "package": "dsh-mole",
+      "author": "tw93",
+      "tags": ["dsh", "cleanup", "skill"],
+      "builtin": false
+    }
+  ]
+}

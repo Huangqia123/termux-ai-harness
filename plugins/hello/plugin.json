@@ -1,0 +1,17 @@
+{
+  "name": "hello",
+  "version": "1.0.0",
+  "description": "官方示例插件：返回问候并展示插件环境",
+  "type": "native",
+  "author": "Huangqia123",
+  "homepage": "https://huangqia123.github.io/termux-ai-harness/plugins/",
+  "tools": [
+    {
+      "name": "greet",
+      "description": "Return a greeting for the given text (reads TAIH_INPUT / {input})",
+      "command": "printf 'Hello, %s! (plugin=%s, dir=%s)\\n' \"$TAIH_INPUT\" \"$TAIH_PLUGIN\" \"$TAIH_PLUGIN_DIR\"",
+      "timeout": 10,
+      "confirm": false
+    }
+  ]
+}

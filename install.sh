@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Installer for Termux AI / Termux AI Harness 2.1.0 (Rust) on Termux, Linux and macOS.
+# Installer for Termux AI / Termux AI Harness 2.1.5 (Rust + plugins) on Termux, Linux and macOS.
 #
 # Usage:
 #   bash install.sh              # user install: ~/.local/bin (Linux/macOS)

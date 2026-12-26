@@ -3,6 +3,7 @@ use std::process::Command;
 
 use crate::client::{self, Message};
 use crate::config::{Config, DEFAULT_AGENT_SYSTEM};
+use crate::plugins::PluginManager;
 use crate::protocol::{self, ReplyKind};
 
 pub fn run(args: &[String]) -> i32 {
@@ -16,6 +17,8 @@ pub fn run(args: &[String]) -> i32 {
         eprintln!("error: {}", e);
         return 2;
     }
+    let pm = PluginManager::new();
+    cfg.system_prompt.push_str(&pm.agent_prompt_addon());
     let auto_retry = std::env::var("TERMUX_AI_AUTO_RETRY")
         .map(|v| v == "1" || v.eq_ignore_ascii_case("true"))
         .unwrap_or(false);
@@ -27,6 +30,7 @@ pub fn run(args: &[String]) -> i32 {
     println!("\x1b[36mTermux AI Harness (Rust {})\x1b[0m", env!("CARGO_PKG_VERSION"));
     println!("endpoint: {}", cfg.api_url);
     println!("mode: human in the loop (chat is answered, commands are shown and need y)");
+    println!("plugins: {} enabled (manage with `termuxai plugin list`)", pm.enabled().len());
     println!("commands: /exit  quit   /help  help");
 
     loop {
@@ -86,6 +90,70 @@ pub fn run_task(cfg: &Config, prompt: &str, auto_retry: bool, max_retry: u32) ->
         if parsed.kind == ReplyKind::Text {
             println!("\n\x1b[32manswer>\x1b[0m\n{}", parsed.body);
             return 0;
+        }
+
+        if parsed.kind == ReplyKind::Tool {
+            let (spec, input) = match protocol::parse_tool_call(&parsed.body) {
+                Some(v) => v,
+                None => {
+                    println!("agent returned a malformed TOOL call: {}", parsed.body);
+                    return 1;
+                }
+            };
+            let (plugin, tool) = spec.split_once('.').unwrap_or(("", ""));
+            let pm = PluginManager::new();
+            let (plugin_obj, tool_spec) = match pm.find_tool(plugin, tool) {
+                Some(v) => v,
+                None => {
+                    println!(
+                        "\x1b[31m[plugin tool not found] {}\x1b[0m (try `termuxai plugin list`)",
+                        spec
+                    );
+                    return 1;
+                }
+            };
+            let needs_confirm = tool_spec.confirm.unwrap_or(true);
+            println!("\n\x1b[36mplugin tool>\x1b[0m \x1b[33m{}\x1b[0m", spec);
+            if !input.is_empty() {
+                println!("\x1b[90minput: {}\x1b[0m", input);
+            }
+            let answer = if auto_retry || !needs_confirm {
+                "y".to_string()
+            } else {
+                print!("run plugin tool? [y/N] ");
+                let _ = io::stdout().flush();
+                let mut line = String::new();
+                match io::stdin().read_line(&mut line) {
+                    Ok(0) | Err(_) => return 0,
+                    Ok(_) => line.trim().to_string(),
+                }
+            };
+            if !matches!(answer.as_str(), "y" | "Y" | "yes" | "YES") {
+                println!("skipped");
+                return 0;
+            }
+            println!("\n\x1b[90m--- plugin output ---\x1b[0m");
+            match pm.run_tool(plugin, tool, &input) {
+                Ok(out) => {
+                    print!("{}", out.output);
+                    if !out.output.ends_with('\n') {
+                        println!();
+                    }
+                    println!("\x1b[90m--- plugin exit code: {} ---\x1b[0m", out.code);
+                    if out.success {
+                        return 0;
+                    }
+                    println!(
+                        "\x1b[31mplugin {} ({}) failed\x1b[0m",
+                        spec, plugin_obj.manifest.name
+                    );
+                    return 1;
+                }
+                Err(e) => {
+                    println!("\x1b[31merror: {}\x1b[0m", e);
+                    return 1;
+                }
+            }
         }
 
         let cmd = protocol::clean_cmd(&parsed.body);

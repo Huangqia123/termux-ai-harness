@@ -30,7 +30,7 @@ Local llama.cpp inference · zero API keys · works without a network
 
 ---
 
-> **v2.1.0 is out (2026-12-26)**: the CLI clients `termuxai` and `termuxai-harness`, plus the cloud token gateway `taih-gateway`, are rebuilt in Rust and shipped as single-file binaries with no Bash + curl + jq or Python runtime; Android / desktop / iOS / HarmonyOS are bumped to 2.1.0.<br>Download: [Releases v2.1.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.0) · Checksums: [SHA256SUMS-2.1.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/SHA256SUMS-2.1.0.txt)
+> **v2.1.5 is out (26 Dec 2026)**: the headline feature is **"everything is a plugin"** — a built-in plugin engine with native plugins, a DeepSeek Harness (DSH) plugin bridge and an official plugin marketplace. Browse, install and run plugins with `termuxai plugin`, and let the agent call them via `TOOL:`. Android / desktop / iOS / HarmonyOS are bumped to 2.1.5.<br>Download: [Releases v2.1.5](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.5) · Plugin market: [plugins/](https://huangqia123.github.io/termux-ai-harness/plugins/) · Checksums: [SHA256SUMS-2.1.5.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/SHA256SUMS-2.1.5.txt)
 
 ## Project Overview 🧊
 
@@ -142,6 +142,21 @@ cd termux-ai-harness
 termuxai              # connect to the local llama-server and chat
 ```
 
+## 🔌 Plugins (2.1.5 · Everything is a plugin)
+
+Since 2.1.5 the Rust core ships a plugin engine: native plugins add tools, skills and prompt text; the built-in `dsh` bridge reuses DeepSeek Harness (DSH) Cordis plugins; and the official plugin market installs them in one command. See the [plugin market](https://huangqia123.github.io/termux-ai-harness/plugins/).
+
+```bash
+termuxai plugin list                          # list installed plugins
+termuxai plugin market --refresh              # refresh the official market index
+termuxai plugin install hello                 # install the official example plugin
+termuxai plugin run hello.greet Huangqiao     # run a plugin tool
+termuxai plugin dsh add dshmarket --profile headless
+termuxai plugin dsh run "summarize this repo" --profile headless
+```
+
+The agent (`termuxai-harness`) injects enabled plugins into its system prompt and can call plugin tools with `TOOL: <plugin>.<tool> <input>`.
+
 ## 🧩 Model Tiers
 
 | Tier | Target device | Recommended model | Size | Context |
@@ -164,6 +179,7 @@ termux-ai-harness/
 │   ├── manual/          # 20-page Chinese manual
 │   └── backup/          # Backup site
 ├── rust/                # Rust core: termuxai / termuxai-harness / taih-gateway (2.1.0+)
+├── plugins/hello/       # 官方示例原生插件 (2.1.5+)
 ├── bin/                 # termuxai / termuxai-harness launchers
 ├── windows/             # PowerShell install and launch scripts
 ├── install.sh           # Termux / Linux installer

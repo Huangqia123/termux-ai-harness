@@ -3,8 +3,8 @@
 set -e
 cd "$(dirname "$0")"
 
-VER_CODE=2100000
-VER_NAME=2.1.0
+VER_CODE=2100500
+VER_NAME=2.1.5
 OUT=TermuxAIHarness-${VER_NAME}-android.apk
 
 SDK=$HOME/android-sdk

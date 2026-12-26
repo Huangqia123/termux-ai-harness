@@ -30,7 +30,7 @@
 
 ---
 
-> **v2.1.0 已发布（2026-12-26）**：CLI 客户端 `termuxai` / `termuxai-harness` 与云端令牌网关 `taih-gateway` 全面改用 Rust 重构，发布为单文件二进制，不再依赖 Bash + curl + jq 或 Python；Android / 桌面端 / iOS / HarmonyOS 同步升至 2.1.0。<br>下载：[Releases v2.1.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.0) · 校验：[SHA256SUMS-2.1.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/SHA256SUMS-2.1.0.txt)
+> **v2.1.5 已发布（2026-12-26）**：核心更新「万物皆插件」——内置插件引擎支持原生插件、DeepSeek Harness (DSH) 插件桥接与官方插件市场；`termuxai plugin` 一条命令浏览 / 安装 / 运行插件，Agent 支持 `TOOL:` 调用。Android / 桌面端 / iOS / HarmonyOS 同步升至 2.1.5。<br>下载：[Releases v2.1.5](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.5) · 插件市场：[plugins/](https://huangqia123.github.io/termux-ai-harness/plugins/) · 校验：[SHA256SUMS-2.1.5.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/SHA256SUMS-2.1.5.txt)
 
 ## 项目概述 🧊
 
@@ -142,6 +142,21 @@ cd termux-ai-harness
 termuxai              # 连接本地 llama-server 进入对话
 ```
 
+## 🔌 插件（2.1.5 · 万物皆插件）
+
+2.1.5 起内置插件引擎：原生插件可扩展工具、技能与提示词；内置 `dsh` 桥接直接复用 DeepSeek Harness (DSH) 的 Cordis 插件；官方插件市场一条命令安装。详见 [插件市场](https://huangqia123.github.io/termux-ai-harness/plugins/)。
+
+```bash
+termuxai plugin list                          # 查看已装插件
+termuxai plugin market --refresh              # 刷新官方插件市场
+termuxai plugin install hello                 # 安装官方示例插件
+termuxai plugin run hello.greet 黄桥           # 运行插件工具
+termuxai plugin dsh add dshmarket --profile headless
+termuxai plugin dsh run "分析这个仓库" --profile headless
+```
+
+Agent 模式（`termuxai-harness`）会自动注入已启用插件，模型可用 `TOOL: <plugin>.<tool> <input>` 调用插件工具。
+
 ## 🧩 模型档位
 
 | 档位 | 适用设备 | 推荐模型 | 体积 | 上下文 |
@@ -162,8 +177,10 @@ termux-ai-harness/
 │   ├── index.html       # 官网（中英双语，下载数据实时拉 Releases）
 │   ├── web/             # 网页版 UI
 │   ├── manual/          # 20 页中文手册
+│   ├── plugins/         # 插件市场（index.html + market.json + packages/）
 │   └── backup/          # 备用站
 ├── rust/                # Rust core: termuxai / termuxai-harness / taih-gateway (2.1.0+)
+├── plugins/hello/       # 官方示例原生插件 (2.1.5+)
 ├── bin/                 # termuxai / termuxai-harness 启动器
 ├── windows/             # PowerShell 安装与启动脚本
 ├── install.sh           # Termux / Linux 安装脚本

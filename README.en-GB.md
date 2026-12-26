@@ -30,7 +30,7 @@ Local llama.cpp inference · zero API keys · works without a network
 
 ---
 
-> **v2.1.0 is out (26 Dec 2026)**: the CLI clients `termuxai` and `termuxai-harness`, plus the cloud token gateway `taih-gateway`, are rebuilt in Rust and shipped as single-file binaries with no Bash + curl + jq or Python runtime; Android / desktop / iOS / HarmonyOS are bumped to 2.1.0.<br>Download: [Releases v2.1.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.0) · Checksums: [SHA256SUMS-2.1.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/SHA256SUMS-2.1.0.txt)
+> **v2.1.5 is out (26 Dec 2026)**: the headline feature is **"everything is a plugin"** — a built-in plugin engine with native plugins, a DeepSeek Harness (DSH) plugin bridge and an official plugin marketplace. Browse, install and run plugins with `termuxai plugin`, and let the agent call them via `TOOL:`. Android / desktop / iOS / HarmonyOS are bumped to 2.1.5.<br>Download: [Releases v2.1.5](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.5) · Plugin market: [plugins/](https://huangqia123.github.io/termux-ai-harness/plugins/) · Checksums: [SHA256SUMS-2.1.5.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/SHA256SUMS-2.1.5.txt)
 
 ## Project Overview 🧊
 

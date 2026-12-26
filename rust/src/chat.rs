@@ -2,6 +2,7 @@ use std::io::{self, BufRead, Write};
 
 use crate::client::{self, Message};
 use crate::config::{Config, DEFAULT_CHAT_SYSTEM};
+use crate::plugins::PluginManager;
 
 pub fn run(args: &[String]) -> i32 {
     if args.iter().any(|a| a == "--version" || a == "-V") {
@@ -14,6 +15,7 @@ pub fn run(args: &[String]) -> i32 {
         eprintln!("error: {}", e);
         return 2;
     }
+    cfg.system_prompt.push_str(&PluginManager::new().chat_prompt_addon());
 
     let mut once: Option<String> = None;
     let mut i = 0;

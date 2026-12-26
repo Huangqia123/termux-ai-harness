@@ -10,8 +10,9 @@ pub const DEFAULT_AGENT_SYSTEM: &str = "You are Termux AI Harness, a shell comma
 Decide what the operator actually wants:
 - If they ask a question, want an explanation, or are just chatting: reply with TEXT: followed by your answer. Never invent a command in this case.
 - If they want something done on the machine: reply with CMD: followed by exactly one shell command. No alternatives, no explanation, no markdown, no comments.
+- If a listed plugin tool is the right way to do it (for example dsh.run for DeepSeek Harness plugins): reply with TOOL: <plugin>.<tool> <input>. One tool call only.
 
-Your reply must begin with CMD: or TEXT: and nothing else. Answer in the language the operator used, but keep the command itself plain ASCII.";
+Your reply must begin with CMD:, TEXT: or TOOL: and nothing else. Answer in the language the operator used, but keep commands and tool names plain ASCII.";
 
 #[derive(Clone, Debug)]
 pub struct Config {

@@ -30,7 +30,7 @@ Inférence llama.cpp locale · aucune clé API · fonctionne sans réseau
 
 ---
 
-> **v2.1.0 est disponible (26/12/2026)** : les clients CLI `termuxai` / `termuxai-harness` et la passerelle à jeton `taih-gateway` sont réécrits en Rust et fournis en binaires uniques, sans Bash + curl + jq ni Python ; Android / bureau / iOS / HarmonyOS passent en 2.1.0.<br>Téléchargement : [Releases v2.1.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.0) · Sommes de contrôle : [SHA256SUMS-2.1.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/SHA256SUMS-2.1.0.txt)
+> **v2.1.5 est disponible (26/12/2026)** : la nouveauté phare est **« tout est un plugin »** — moteur de plugins intégré avec plugins natifs, pont vers les plugins DeepSeek Harness (DSH) et marché officiel de plugins. `termuxai plugin` permet de parcourir, installer et exécuter des plugins ; l’agent peut les appeler via `TOOL:`. Android / bureau / iOS / HarmonyOS passent en 2.1.5.<br>Téléchargement : [Releases v2.1.5](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.5) · Marché de plugins : [plugins/](https://huangqia123.github.io/termux-ai-harness/plugins/) · Sommes de contrôle : [SHA256SUMS-2.1.5.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.5/SHA256SUMS-2.1.5.txt)
 
 ## Vue d’ensemble 🧊
 

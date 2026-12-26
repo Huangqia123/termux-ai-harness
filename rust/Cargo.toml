@@ -1,6 +1,6 @@
 [package]
 name = "termux-ai-harness"
-version = "2.1.0"
+version = "2.1.5"
 edition = "2021"
 license = "MIT"
 description = "Termux AI Harness — local llama.cpp client, shell agent and cloud gateway, now in Rust"

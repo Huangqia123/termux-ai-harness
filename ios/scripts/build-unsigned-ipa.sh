@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-VER="2.1.0"
+VER="2.1.5"
 SCHEME="TermuxAIHarness"
 PROJECT="TermuxAIHarness.xcodeproj"
 BUILD_DIR="build"

@@ -4,6 +4,7 @@ use std::path::Path;
 pub enum ReplyKind {
     Text,
     Cmd,
+    Tool,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -30,7 +31,7 @@ fn strip_code_fences(raw: &str) -> String {
 
 fn strip_prefix_marker(line: &str) -> Option<(ReplyKind, String)> {
     let trimmed = line.trim_start();
-    let markers: [(&str, ReplyKind); 10] = [
+    let markers: [(&str, ReplyKind); 14] = [
         ("CMD:", ReplyKind::Cmd),
         ("CMD：", ReplyKind::Cmd),
         ("【CMD】", ReplyKind::Cmd),
@@ -39,9 +40,17 @@ fn strip_prefix_marker(line: &str) -> Option<(ReplyKind, String)> {
         ("TEXT：", ReplyKind::Text),
         ("【TEXT】", ReplyKind::Text),
         ("[TEXT]", ReplyKind::Text),
+        ("TOOL:", ReplyKind::Tool),
+        ("TOOL：", ReplyKind::Tool),
+        ("【TOOL】", ReplyKind::Tool),
+        ("[TOOL]", ReplyKind::Tool),
         ("cmd:", ReplyKind::Cmd),
         ("text:", ReplyKind::Text),
     ];
+    let trimmed_lower = trimmed.to_ascii_lowercase();
+    if trimmed_lower.starts_with("tool:") {
+        return Some((ReplyKind::Tool, trimmed[5..].trim_start().to_string()));
+    }
     for (marker, kind) in markers {
         if let Some(rest) = trimmed.strip_prefix(marker) {
             return Some((kind, rest.trim_start().to_string()));
@@ -141,6 +150,29 @@ pub fn parse_reply(raw: &str) -> Reply {
             body,
         }
     }
+}
+
+/// Parse a `TOOL:` body as `<plugin>.<tool> <input...>`.
+pub fn parse_tool_call(body: &str) -> Option<(String, String)> {
+    let trimmed = body.trim();
+    if trimmed.is_empty() {
+        return None;
+    }
+    let mut parts = trimmed.splitn(2, char::is_whitespace);
+    let spec = parts.next().unwrap_or("").trim();
+    let input = parts.next().unwrap_or("").trim().to_string();
+    let (plugin, tool) = spec.split_once('.')?;
+    if plugin.is_empty() || tool.is_empty() {
+        return None;
+    }
+    if !plugin
+        .chars()
+        .chain(tool.chars())
+        .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
+    {
+        return None;
+    }
+    Some((format!("{}.{}", plugin, tool), input))
 }
 
 fn ltrim_line(s: &str) -> &str {
@@ -285,6 +317,19 @@ mod tests {
         assert!(is_dangerous(":(){ :|:& };:"));
         assert!(!is_dangerous("echo rm -rf is dangerous"));
         assert!(!is_dangerous("ls -la"));
+    }
+
+    #[test]
+    fn tool_marker() {
+        let r = parse_reply("TOOL: dsh.run 帮我总结 README");
+        assert_eq!(r.kind, ReplyKind::Tool);
+        let (spec, input) = parse_tool_call(&r.body).unwrap();
+        assert_eq!(spec, "dsh.run");
+        assert_eq!(input, "帮我总结 README");
+        assert_eq!(parse_tool_call("no-dot"), None);
+        assert_eq!(parse_tool_call("../x.y"), None);
+        let r = parse_reply("```text\n【TOOL】 hello.greet Bob\n```");
+        assert_eq!(r.kind, ReplyKind::Tool);
     }
 
     #[test]

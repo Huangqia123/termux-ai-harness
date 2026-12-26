@@ -1,5 +1,22 @@
 # Changelog
 
+## v2.1.5 - 2026-12-26
+
+**Termux AI Harness 2.1.5 · 万物皆插件 (Everything is a plugin)。** 在 2.1.0 的 Rust 核心之上新增插件引擎、DeepSeek Harness (DSH) 插件桥接与官方插件市场；Android、桌面端、iOS、HarmonyOS 同步升至 2.1.5。
+
+- 新增 Rust 插件模块 `rust/src/plugins.rs`：
+  - `native` 原生插件：目录 + `plugin.json`，可声明工具（shell 命令，支持 `TAIH_INPUT` / `{input}` / `TAIH_PLUGIN` / `TAIH_PLUGIN_DIR` / `TAIH_HOME`）、技能文件 `skills` 与附加系统提示词 `prompt`
+  - 内置 `dsh` 插件（DSH bridge）：通过 DeepSeek Harness CLI 管理指定 profile 的插件并提供 `dsh.run` / `dsh.list` 工具；支持 `TAIH_DSH_PROFILE` / `DSH_PROFILE`（默认 `headless`）、`DSH_BIN`、`DSH_JS`、`DSH_HOME`
+  - 官方插件市场：`termuxai plugin market [--refresh] [关键词]`，读取 `docs/plugins/market.json`，离线自动回退内置目录与本地缓存
+  - 安装/卸载/启停：`termuxai plugin install <市场名|本地目录|plugin.json|URL|dsh:npm包>`、`remove`、`enable`、`disable`、`info`、`list`、`run <plugin>.<tool>`、`path`
+- Agent 协议新增 `TOOL:`：`termuxai-harness` 系统提示词自动注入已启用插件的工具、技能与提示词；模型可回复 `TOOL: <plugin>.<tool> <input>`，经 `y/N` 确认后执行插件工具（`dsh.run` 默认需确认，`hello.greet` 默认直接运行）
+- 新增官方示例插件 `plugins/hello/`（`hello.greet`）与可安装包 `docs/plugins/packages/hello-1.0.0.tar.gz`
+- 新增插件市场页面 `docs/plugins/index.html`（与官网同一套暗色视觉，动态读取 `market.json`，带兜底目录）与 `docs/plugins/market.json`（内置 `dsh`、`hello`、`dshmarket`、`dsh-mole`）
+- 官网首页、备用站、使用手册与 7 种语言 README 同步更新 2.1.5，并新增「万物皆插件」特性卡与插件入口；备用站时间线新增 v2.1.5 条目
+- 版本：Android `versionCode` 2100500 / `versionName` 2.1.5；Electron 2.1.5；iOS Build 215 / 2.1.5；HarmonyOS versionCode 2100500 / versionName 2.1.5
+- 新增插件系统单元测试并通过（含原生插件安装运行、DSH 输入解析、市场搜索、禁用隐藏、`TOOL:` 协议解析），共 17 个单测通过
+- 实测：`termuxai plugin install ./plugins/hello`、`plugin run hello.greet`、`plugin dsh status`、`plugin dsh add dshmarket --profile headless`、`plugin dsh list`，以及本地 mock 模型下 Agent `TOOL:` 调用 `hello.greet` 全链路通过
+
 ## v2.1.0 - 2026-12-26
 
 **Termux AI Harness 2.1.0 · Rust 重构版。** CLI 客户端与云端令牌网关从 Bash + curl + jq / Python 重写为 Rust，发布为单文件二进制；桌面端、Android、iOS、HarmonyOS 同步升至 2.1.0。

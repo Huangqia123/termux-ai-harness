@@ -1,6 +1,6 @@
-# Termux AI Harness — iOS / iPadOS 2.1.0
+# Termux AI Harness — iOS / iPadOS 2.1.5
 
-当前为 2.1.0 原生外壳骨架：
+当前为 2.1.5 原生外壳骨架：
 
 - `TermuxAIHarness/App/TermuxAIHarnessApp.swift`：SwiftUI 入口
 - `TermuxAIHarness/App/WebShellView.swift`：WKWebView 承载内置 `Resources/www` 网页界面
@@ -15,7 +15,7 @@
 bash ios/scripts/build-unsigned-ipa.sh
 ```
 
-产物：`ios/dist/TermuxAIHarness-2.1.0-ios-unsigned.ipa`
+产物：`ios/dist/TermuxAIHarness-2.1.5-ios-unsigned.ipa`
 
 也可以直接打开 `ios/TermuxAIHarness.xcodeproj`，在 Xcode 中选择自己的 Team 签名后真机运行。
 

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>插件市场 — Termux AI Harness 2.1.5 · 万物皆插件</title>
+<meta name="description" content="Termux AI Harness 2.1.5 插件市场：原生插件、DeepSeek Harness (DSH) 插件桥接与一条命令安装。">
+<meta property="og:title" content="Termux AI Harness v2.1.5 · 万物皆插件">
+<meta property="og:description" content="原生插件 + DeepSeek Harness 插件 + 自己的插件市场。">
+<link rel="canonical" href="https://huangqia123.github.io/termux-ai-harness/plugins/">
+<link rel="icon" href="../icon-mark.svg" type="image/svg+xml">
+<style>
+:root {
+  --bg: #07080c;
+  --surface: #0e1016;
+  --surface-2: #14171f;
+  --line: #1e2330;
+  --line-2: #2a3244;
+  --text: #e6e9ef;
+  --muted: #8b94a7;
+  --accent: #00e5a0;
+  --accent-soft: rgba(0, 229, 160, .08);
+  --blue: #5b9dff;
+  --amber: #ffb86b;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 78px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 229, 160, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 229, 160, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 20%, transparent 75%);
+}
+.wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+nav {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: rgba(7, 8, 12, 0.82);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner { max-width: 1080px; margin: 0 auto; padding: 13px 24px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.02em; font-size: 15px; color: var(--text); text-decoration: none; flex-shrink: 0; }
+.brand-mark { width: 26px; height: 26px; border-radius: 6px; display: block; box-shadow: 0 0 18px rgba(0, 229, 160, 0.25); }
+.nav-links { display: flex; gap: 18px; font-size: 14px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.nav-links a { color: var(--muted); text-decoration: none; transition: color .2s; white-space: nowrap; }
+.nav-links a:hover { color: var(--accent); }
+.nav-links a.active { color: var(--accent); }
+.hero { padding: 76px 0 44px; position: relative; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 12px; color: var(--accent);
+  border: 1px solid rgba(0, 229, 160, 0.28); background: rgba(0, 229, 160, 0.06);
+  padding: 6px 12px; border-radius: 999px; margin-bottom: 20px;
+}
+.eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+h1 { font-size: clamp(32px, 5vw, 54px); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 18px; }
+h1 em { font-style: normal; color: var(--accent); }
+.lead { max-width: 780px; color: var(--muted); font-size: 17px; margin-bottom: 26px; }
+.lead strong { color: var(--text); font-weight: 600; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border-radius: 10px; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; transition: all .18s; border: 1px solid transparent; font-family: inherit; }
+.btn-primary { background: var(--accent); color: #04120c; box-shadow: 0 6px 24px rgba(0, 229, 160, 0.2); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(0, 229, 160, 0.28); }
+.btn-ghost { background: var(--surface); color: var(--text); border-color: var(--line-2); }
+.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.term {
+  margin-top: 30px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 14px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+}
+.term-bar { display: flex; align-items: center; gap: 8px; padding: 11px 15px; border-bottom: 1px solid var(--line); background: var(--surface-2); font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #2c3445; }
+.term pre { padding: 18px 20px; overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.75; color: #cfd7e7; }
+.term .p { color: var(--accent); }
+.term .c { color: #6e7a90; }
+.term .g { color: var(--accent); }
+.term .b { color: var(--blue); }
+section { padding: 44px 0; position: relative; }
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 20px; flex-wrap: wrap; }
+.sec-kicker { font-family: var(--mono); font-size: 12px; color: var(--accent); letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.02em; line-height: 1.25; }
+.sec-desc { color: var(--muted); font-size: 15px; margin-top: 8px; max-width: 760px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px;
+  transition: border-color .2s, transform .2s;
+}
+.card:hover { border-color: var(--line-2); transform: translateY(-2px); }
+.market-card { display: flex; flex-direction: column; gap: 10px; }
+.market-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.plug-name { font-weight: 700; font-size: 17px; font-family: var(--mono); }
+.badge { font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--muted); white-space: nowrap; }
+.badge.native { color: var(--accent); border-color: rgba(0, 229, 160, .3); background: rgba(0, 229, 160, .07); }
+.badge.dsh { color: var(--blue); border-color: rgba(91, 157, 255, .3); background: rgba(91, 157, 255, .08); }
+.market-desc { color: var(--muted); font-size: 14px; flex: 1; }
+.market-meta { display: flex; gap: 8px; flex-wrap: wrap; color: #61708a; font-family: var(--mono); font-size: 11px; }
+.cmd-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  background: #0a0c11; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px;
+  font-family: var(--mono); font-size: 12px; color: #cfd7e7; overflow-x: auto;
+}
+.copy-btn { background: transparent; border: 1px solid var(--line-2); color: var(--muted); border-radius: 6px; padding: 3px 8px; cursor: pointer; font-size: 11px; font-family: inherit; flex-shrink: 0; }
+.copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.step-n { font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 8px; }
+.step h3 { font-size: 17px; margin-bottom: 6px; }
+.step p { color: var(--muted); font-size: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.panel + .panel { margin-top: 16px; }
+.panel h3 { font-size: 19px; margin-bottom: 8px; }
+.panel p { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+.panel pre { background: #0a0c11; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; overflow-x: auto; font-family: var(--mono); font-size: 12.5px; line-height: 1.7; color: #cfd7e7; margin: 10px 0; }
+.two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+code.inline { font-family: var(--mono); font-size: .9em; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; color: #dbe5f7; }
+.note { margin-top: 14px; color: #6f7d94; font-size: 13px; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 13px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--accent); }
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 16px); background: var(--accent); color: #04120c; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: all .2s; z-index: 100; }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 640px) {
+  .hero { padding-top: 52px; }
+  .nav-links { gap: 12px; font-size: 13px; }
+  .nav-links a.hide-sm { display: none; }
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="../"><img class="brand-mark" src="../icon-mark.svg" alt=""> Termux AI Harness</a>
+    <div class="nav-links">
+      <a href="../">首页</a>
+      <a href="../manual/">手册</a>
+      <a class="active" href="./">插件市场</a>
+      <a class="hide-sm" href="../backup/">备用站</a>
+      <a href="https://github.com/Huangqia123/termux-ai-harness" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><i></i> v2.1.5 · 万物皆插件 · Everything is a plugin</div>
+    <h1>把能力做成插件，<br>把插件装成<em>生态</em>。</h1>
+    <p class="lead">Termux AI Harness 2.1.5 内置插件引擎：<strong>原生插件</strong>扩展工具、技能与提示词；内置 <strong>DSH 桥接</strong>直接复用 DeepSeek Harness 的 Cordis 插件；还有<strong>自己的插件市场</strong>，一条命令浏览、安装、运行。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#market">浏览插件市场</a>
+      <a class="btn btn-ghost" href="https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.5" target="_blank" rel="noopener">下载 v2.1.5</a>
+    </div>
+
+    <div class="term">
+      <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>termuxai plugin</span></div>
+<pre><span class="p">$</span> termuxai plugin list
+<span class="g">NAME           VERSION    TYPE     STATUS</span>
+dsh            2.1.5      dsh*     enabled
+hello          1.0.0      native   enabled
+
+<span class="p">$</span> termuxai plugin run hello.greet 黄桥
+Hello, 黄桥! (plugin=hello, dir=~/.termux-ai-harness/plugins/hello)
+
+<span class="p">$</span> termuxai plugin dsh add dshmarket --profile headless
+DeepSeek Harness: installed dshmarket into dsh profile 'headless'
+
+<span class="p">$</span> termuxai plugin dsh run "帮我整理这个仓库的 TODO" --profile headless
+<span class="c"># 任务交给 DSH，自动加载该 profile 里的所有 DSH / Cordis 插件</span></pre>
+    </div>
+  </div>
+</header>
+
+<section id="market">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Official Market</div>
+        <h2>官方插件市场</h2>
+        <p class="sec-desc">数据来自 <code class="inline">plugins/market.json</code>。CLI 每次刷新会缓存到本地，离线时也能浏览已缓存的目录。</p>
+      </div>
+      <button class="btn btn-ghost" id="refreshBtn" type="button">刷新市场</button>
+    </div>
+    <div class="grid" id="marketGrid">
+      <div class="card"><div class="market-desc">正在加载插件市场…</div></div>
+    </div>
+    <p class="note" id="marketNote"></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Three Steps</div>
+        <h2>三步用上插件</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="card step">
+        <div class="step-n">01 / 浏览</div>
+        <h3>搜市场</h3>
+        <p>先刷新索引，再按关键词筛选原生插件或 DSH 插件。</p>
+        <div class="cmd-row"><span>termuxai plugin market --refresh</span><button class="copy-btn" data-copy="termuxai plugin market --refresh">复制</button></div>
+      </div>
+      <div class="card step">
+        <div class="step-n">02 / 安装</div>
+        <h3>一条命令</h3>
+        <p>原生插件下载官方包并解压到本地插件目录；DSH 插件自动转发给 <code class="inline">dsh plugin add</code>。</p>
+        <div class="cmd-row"><span>termuxai plugin install dshmarket</span><button class="copy-btn" data-copy="termuxai plugin install dshmarket">复制</button></div>
+      </div>
+      <div class="card step">
+        <div class="step-n">03 / 使用</div>
+        <h3>命令行或 Agent</h3>
+        <p>直接 <code class="inline">plugin run</code>，或在 Agent 里回复 <code class="inline">TOOL: dsh.run …</code> 让模型自动调用。</p>
+        <div class="cmd-row"><span>termuxai plugin run hello.greet 黄桥</span><button class="copy-btn" data-copy="termuxai plugin run hello.greet 黄桥">复制</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dsh">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">DeepSeek Harness Bridge</div>
+        <h2>直接复用 DSH 插件生态</h2>
+        <p class="sec-desc">内置 <code class="inline">dsh</code> 插件不是模拟：它直接调用 DeepSeek Harness CLI，在指定 profile 里安装并运行官方 Cordis 插件。默认 profile 为 <code class="inline">headless</code>，可用 <code class="inline">--profile</code> 或 <code class="inline">TAIH_DSH_PROFILE</code> 覆盖。</p>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="panel">
+        <h3>安装与查看 DSH 插件</h3>
+        <p>通过 TAIH 市场安装会自动走 DSH bridge；也可以直接指定 npm 包。</p>
+        <pre># 查看 DSH 桥接状态
+termuxai plugin dsh status
+
+# 安装市场里的 DSH 插件
+termuxai plugin install dshmarket --profile headless
+termuxai plugin install dsh-mole --profile headless
+
+# 或直接安装任意 DSH npm 插件
+termuxai plugin install dsh:&lt;npm-package&gt; --profile headless
+
+# 查看该 profile 已安装的插件
+termuxai plugin dsh list --profile headless</pre>
+      </div>
+      <div class="panel">
+        <h3>把任务交给 DSH</h3>
+        <p>dsh 会加载该 profile 的全部插件执行一次性任务，输出直接回到终端；Agent 也可通过 <code class="inline">TOOL: dsh.run</code> 调用。</p>
+        <pre># 命令行执行任务
+termuxai plugin dsh run "分析这个仓库的结构" --profile headless
+
+# Agent 自动调用（TOOL 行）
+TOOL: dsh.run 分析这个仓库的结构
+
+# 高级：JSON 指定 profile / 权限模式
+TOOL: dsh.run {"prompt":"修复测试","profile":"headless","permission_mode":"workspace-write"}
+
+# 环境变量
+# DSH_BIN=/path/to/dsh  或 DSH_JS=/path/to/lib/bin.js
+# DSH_HOME=~/.dsh       TAIH_DSH_PROFILE=headless</pre>
+      </div>
+    </div>
+    <p class="note">要求：本机已安装 Node.js 与 DeepSeek Harness（<code class="inline">npm i -g @deepseek-ai/dsh</code>），或者用 <code class="inline">DSH_BIN</code> / <code class="inline">DSH_JS</code> 指向现成的 dsh。找不到时，<code class="inline">dsh.run</code> 会给出明确安装提示。</p>
+  </div>
+</section>
+
+<section id="authoring">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">Build Your Own</div>
+        <h2>写一个原生插件</h2>
+        <p class="sec-desc">一个目录 + 一个 <code class="inline">plugin.json</code> 就是插件。工具命令可以通过环境变量 <code class="inline">TAIH_INPUT</code>、<code class="inline">TAIH_PLUGIN</code>、<code class="inline">TAIH_PLUGIN_DIR</code>、<code class="inline">TAIH_HOME</code> 获取输入与路径，也支持用 <code class="inline">{input}</code> 占位符替换。</p>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="panel">
+        <h3>plugin.json</h3>
+<pre>{
+  "name": "hello",
+  "version": "1.0.0",
+  "description": "官方示例插件",
+  "type": "native",
+  "author": "Huangqia123",
+  "tools": [
+    {
+      "name": "greet",
+      "description": "Return a greeting",
+      "command": "printf 'Hello, %s!\\n' \"$TAIH_INPUT\"",
+      "timeout": 10,
+      "confirm": false
+    }
+  ],
+  "skills": [],
+  "prompt": "Optional extra system prompt for the agent"
+}</pre>
+      </div>
+      <div class="panel">
+        <h3>本地安装与调试</h3>
+        <p>目录里放好 <code class="inline">plugin.json</code> 后直接安装；也可以把 <code class="inline">plugin.json</code> 或打包好的 <code class="inline">.tar.gz</code> 放到网上，加进 <code class="inline">market.json</code>。</p>
+        <pre># 从本地目录安装
+termuxai plugin install ./my-plugin
+
+# 运行工具
+termuxai plugin run my-plugin.greet 黄桥
+
+# 查看 / 停用 / 启用 / 卸载
+termuxai plugin list
+termuxai plugin info my-plugin
+termuxai plugin disable my-plugin
+termuxai plugin enable my-plugin
+termuxai plugin remove my-plugin
+
+# 查看插件目录
+termuxai plugin path</pre>
+      </div>
+    </div>
+    <p class="note">Agent 模式（<code class="inline">termuxai-harness</code>）会自动把所有已启用插件的工具、技能和提示词注入系统提示词；模型只能用已安装的插件工具，不支持调用未安装的插件名。</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Termux AI Harness v2.1.5 · 万物皆插件 · MIT License</span>
+    <span><a href="../">首页</a> · <a href="../manual/">使用手册</a> · <a href="../backup/">备用站</a> · <a href="market.json">market.json</a></span>
+  </div>
+</footer>
+
+<div id="toast">已复制</div>
+<script>
+(function () {
+  var FALLBACK = [
+    { name: 'dsh', version: '2.1.5', type: 'dsh', builtin: true, author: 'Huangqia123', description: 'DeepSeek Harness 桥接：在 TAIH 里直接调用 dsh profile 中安装的所有 DSH / Cordis 插件', tags: ['builtin', 'dsh', 'core'] },
+    { name: 'hello', version: '1.0.0', type: 'native', author: 'Huangqia123', description: '官方示例原生插件：返回问候并展示插件环境变量', tags: ['official', 'example', 'native'] },
+    { name: 'dshmarket', version: '1.88.11', type: 'dsh', author: 'dshmarket', description: 'DeepSeek Harness 可视化插件市场：在 DSH 内浏览、搜索并一键安装社区插件', tags: ['dsh', 'marketplace', 'ui'] },
+    { name: 'dsh-mole', version: '0.1.12', type: 'dsh', author: 'tw93', description: 'DeepSeek Harness 的 Mole 清理技能：用 AI 清理磁盘垃圾与残留（macOS / Windows）', tags: ['dsh', 'cleanup', 'skill'] }
+  ];
+  var grid = document.getElementById('marketGrid');
+  var note = document.getElementById('marketNote');
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function installCmd(e) {
+    if (e.builtin || e.name === 'dsh') return 'termuxai plugin dsh status';
+    return 'termuxai plugin install ' + e.name;
+  }
+
+  function render(entries, source) {
+    if (!entries.length) {
+      grid.innerHTML = '<div class="card"><div class="market-desc">没有找到插件。</div></div>';
+      return;
+    }
+    grid.innerHTML = entries.map(function (e) {
+      var kind = e.type === 'dsh' ? 'DSH 桥接' : '原生插件';
+      var tags = (e.tags || []).map(function (t) { return '<span>#' + esc(t) + '</span>'; }).join(' ');
+      var cmd = installCmd(e);
+      var disabled = '';
+      var status = '';
+      if (e.builtin || e.name === 'dsh') {
+        status = '<div class="badge native">内置</div>';
+      } else {
+        status = '<button class="btn btn-ghost install-btn" style="padding:7px 12px;font-size:12px" data-cmd="' + esc(cmd) + '">安装</button>';
+      }
+      return '<div class="card market-card">' +
+        '<div class="market-top"><span class="plug-name">' + esc(e.name) + '</span>' +
+        '<span class="badge ' + (e.type === 'dsh' ? 'dsh' : 'native') + '">' + kind + '</span></div>' +
+        '<div class="market-desc">' + esc(e.description) + '</div>' +
+        '<div class="market-meta"><span>v' + esc(e.version || '—') + '</span>' + (e.author ? '<span>by ' + esc(e.author) + '</span>' : '') + '</div>' +
+        '<div class="market-meta">' + tags + '</div>' +
+        '<div class="cmd-row"><span>' + esc(cmd) + '</span>' +
+        '<span style="display:flex;gap:6px;flex-shrink:0">' + status +
+        '<button class="copy-btn" data-copy="' + esc(cmd) + '">复制</button></span></div>' +
+        '</div>';
+    }).join('');
+    note.textContent = source === 'remote'
+      ? '已从线上 market.json 加载 ' + entries.length + ' 个插件。'
+      : '线上索引暂时不可用，当前显示内置兜底目录（共 ' + entries.length + ' 个）。';
+  }
+
+  function load() {
+    return fetch('market.json', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (data) {
+        var list = Array.isArray(data.plugins) ? data.plugins : [];
+        render(list, 'remote');
+      })
+      .catch(function () {
+        render(FALLBACK, 'fallback');
+      });
+  }
+
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest('[data-copy]');
+    if (!btn) return;
+    var text = btn.getAttribute('data-copy');
+    if (!text) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(showToast).catch(fallbackCopy);
+    } else {
+      fallbackCopy();
+    }
+    function fallbackCopy() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast();
+    }
+  });
+
+  var toastTimer;
+  function showToast() {
+    var el = document.getElementById('toast');
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1400);
+  }
+
+  var refresh = document.getElementById('refreshBtn');
+  if (refresh) refresh.addEventListener('click', function () {
+    refresh.disabled = true;
+    refresh.textContent = '刷新中…';
+    load().finally(function () {
+      refresh.disabled = false;
+      refresh.textContent = '刷新市场';
+    });
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>
