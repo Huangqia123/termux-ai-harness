@@ -371,8 +371,8 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
                 <span>已思考 <em id="thinkSec">0</em> 秒</span>
               </button>
               <div class="think-body">
-                按大小排序取第一行就行。ls -S 本来就按体积倒序，配 head -n 1 正好。
-                目录是系统下载目录，内置引擎已经解压好了，直接调用本地 shell。
+                先打开下载目录，按文件大小排个序，取最大的那个就行。
+                文件列表直接问应用里的本地助手，不用自己敲任何命令。
               </div>
             </div>
             <div class="msg ai" id="aiMsg" style="display:none"></div>
@@ -438,7 +438,7 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
       <div class="feat reveal">
         <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M4 4l16 16"/></svg></div>
         <h3>人在回路</h3>
-        <p>回复以 <code>CMD:</code> 或 <code>TEXT:</code> 开头分流。命令一定先打印出来，按 <code>y</code> 才执行。<code>rm -rf</code>、<code>mkfs</code>、fork bomb 直接拒绝，连按 y 的机会都不给。</p>
+        <p>普通回答直接显示；需要在你设备上动手的步骤，一定先列出来给你看，你点了确认才执行。<code>rm -rf</code>、<code>mkfs</code> 这类危险操作直接拒绝，连确认的机会都不给。</p>
       </div>
       <div class="feat reveal">
         <div class="ico cy"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M9 18h6"/><path d="M9 9l2 2 4-4"/></svg></div>
@@ -851,7 +851,7 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
     {c:'t-warn', pre:'[你] ', t:'帮我看看下载目录里最大的文件'}
   ];
 
-  var aiText = 'ls -S ~/Download | head -n 1';
+  var aiText = '下载目录里最大的是 TermuxAIHarness-2.0.0-linux-x86_64.AppImage，约 102 MB。';
   var aiMsg = document.getElementById('aiMsg');
   var think = document.getElementById('thinkBox');
   var thinkSec = document.getElementById('thinkSec');
@@ -894,10 +894,6 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
       if (sec >= 6) {
         clearInterval(t1);
         aiMsg.style.display = '';
-        var head = document.createElement('span');
-        head.className = 'cmd-tag';
-        head.textContent = 'CMD:';
-        aiMsg.appendChild(head);
         var body = document.createElement('span');
         aiMsg.appendChild(body);
 
@@ -906,10 +902,6 @@ footer{padding:60px 0 44px;border-top:1px solid var(--line);margin-top:20px}
           body.textContent = aiText.slice(0, n++);
           if (n > aiText.length) {
             clearInterval(t2);
-            var foot = document.createElement('span');
-            foot.className = 'conf';
-            foot.textContent = 'run it? [y/N]  ← 等你按 y';
-            aiMsg.appendChild(foot);
           }
         }, 55);
       }

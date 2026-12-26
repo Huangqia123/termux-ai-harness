@@ -577,13 +577,13 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
 
     <h1 data-i18n="hero.title">给任何一台设备，<br>装上自己的<span class="accent">本地 AI 助手</span>。</h1>
 
-    <p class="hero-sub" data-i18n="hero.sub">一台平板、一台旧笔记本、一块开发板。引擎内置，装上即跑——<strong>不用再装 Termux</strong>，不用 API Key，不上传一句话。<br>图形界面打开就进聊天：模型把命令以 <code>CMD:</code> 交给你，先展示，按 <code>y</code> 才执行。</p>
+    <p class="hero-sub" data-i18n="hero.sub">一台平板、一台旧笔记本、一块开发板。引擎内置，装上即跑——<strong>不用再装 Termux</strong>，不用 API Key，不上传一句话。<br>图形界面打开就进聊天：直接说人话，模型自己看文件、答问题；要动手时先把步骤摆给你看，你点了确认才执行。</p>
 
     <div class="hero-pills" data-i18n="hero.pills">
       <span>Android 内置 <b>llama-server</b></span>
       <span><b>0</b> 条云端请求</span>
       <span><b>7</b> 端同源</span>
-      <span><b>CMD / TEXT</b> 人在回路</span>
+      <span><b>人在回路</b> 动手前先确认</span>
     </div>
 
     <div class="cta-row">
@@ -607,10 +607,8 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
       <div class="appwin-chat">
         <div class="bubble user" data-i18n="term.task">看看当前目录里最大的文件</div>
         <div class="bubble ai">
-          <div class="bubble-think"><span class="mini-tag">THINK</span><span data-i18n="demo.think">先按体积排序，再取第一行告诉你。</span></div>
-          <div class="bubble-cmd"><span class="cmd-prefix">CMD:</span> ls -S | head -n 1</div>
-          <div class="bubble-conf"><span data-i18n="demo.confirm">run it? [y/N]</span> <span class="bubble-y">y</span></div>
-          <div class="bubble-out">— output —<br>qwen2.5-3b-instruct-q4_k_m.gguf<br>— exit code: 0 —</div>
+          <div class="bubble-think"><span class="mini-tag">THINK</span><span data-i18n="demo.think">先看下载目录，按体积排个序，取最大的那个告诉你。</span></div>
+          <div class="bubble-out" data-i18n="demo.ans">下载目录里最大的是 qwen2.5-3b-instruct-q4_k_m.gguf，约 1.8 GB。</div>
         </div>
         <div class="bubble user" data-i18n="term.ask">你是什么模型</div>
         <div class="bubble ai" data-i18n="term.answer">我是 Qwen2.5-3B，跑在 127.0.0.1:8080，不联网也能回答。</div>
@@ -781,12 +779,12 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
       <div class="card reveal">
         <div class="card-ico">ROUTE</div>
         <h3 data-i18n="feat.c3.t">聊天和命令分开走</h3>
-        <p data-i18n="feat.c3.d">回复以 <code>CMD:</code> 或 <code>TEXT:</code> 开头。<code>TEXT</code> 直接当回答打印，永不进 shell；<code>CMD</code> 才展示、等确认。模型忘了标记时按形状兜底，宁可把命令当话，也不把话当命令。</p>
+        <p data-i18n="feat.c3.d">普通回答直接显示；需要在你设备上动手的步骤会先以行动卡片列出来，等你确认，绝不偷偷执行。</p>
       </div>
       <div class="card reveal">
         <div class="card-ico">GUARD</div>
         <h3 data-i18n="feat.c4.t">人在回路</h3>
-        <p data-i18n="feat.c4.d">生成的命令先打印出来，按 <code>y</code> 才执行。递归删除、磁盘格式化、关机重启、fork bomb 直接拒绝，连确认机会都不给。</p>
+        <p data-i18n="feat.c4.d">涉及动手的步骤一定先展示给你、点了确认才执行。递归删除、磁盘格式化、关机重启等危险操作直接拒绝，连确认机会都不给。</p>
       </div>
       <div class="card reveal">
         <div class="card-ico">RETRY</div>
@@ -821,12 +819,12 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
       <div class="card reveal">
         <div class="card-ico">CROSS</div>
         <h3 data-i18n="feat.c11.t">七端同源，一套协议</h3>
-        <p data-i18n="feat.c11.d">Android · Windows · macOS（Intel / Apple 芯片）· Linux · Web · iOS / iPadOS · HarmonyOS NEXT。同一套界面、同一套 <code>CMD:</code> / <code>TEXT:</code> 协议、同一套环境变量，换设备不用重新学。</p>
+        <p data-i18n="feat.c11.d">Android · Windows · macOS（Intel / Apple 芯片）· Linux · Web · iOS / iPadOS · HarmonyOS NEXT。同一套界面、同一套交互协议、同一套配置项，换设备不用重新学。</p>
       </div>
       <div class="card reveal">
         <div class="card-ico">MODEL</div>
         <h3 data-i18n="feat.c12.t">6 个预调模型，3B 起步更稳</h3>
-        <p data-i18n="feat.c12.d">中英文各三档，全部 Q4_K_M。推荐 Qwen2.5-3B-Instruct（约 1.8 GB），平板实测常规 9–15 token/s，命中缓存可到 46–50，而且守得住 <code>CMD:</code> / <code>TEXT:</code> 协议。</p>
+        <p data-i18n="feat.c12.d">中英文各三档，全部 Q4_K_M。推荐 Qwen2.5-3B-Instruct（约 1.8 GB），平板实测常规 9–15 token/s，命中缓存可到 46–50，而且稳稳守住「回答 / 动手」分流协议。</p>
       </div>
     </div>
   </div>
@@ -990,12 +988,12 @@ const I18N = {
 
     "hero.badgeRest": " · 本地推理 · 零 API Key · 无需 Termux",
     "hero.title": "给任何一台设备，<br>装上自己的<span class=\"accent\">本地 AI 助手</span>。",
-    "hero.sub": "一台平板、一台旧笔记本、一块开发板。引擎内置，装上即跑——<strong>不用再装 Termux</strong>，不用 API Key，不上传一句话。<br>图形界面打开就进聊天：模型把命令以 <code>CMD:</code> 交给你，先展示，按 <code>y</code> 才执行。",
-    "hero.pills": "<span>Android 内置 <b>llama-server</b></span><span><b>0</b> 条云端请求</span><span><b>7</b> 端同源</span><span><b>CMD / TEXT</b> 人在回路</span>",
+    "hero.sub": "一台平板、一台旧笔记本、一块开发板。引擎内置，装上即跑——<strong>不用再装 Termux</strong>，不用 API Key，不上传一句话。<br>图形界面打开就进聊天：直接说人话，模型自己看文件、答问题；要动手时先把步骤摆给你看，你点了确认才执行。",
+    "hero.pills": "<span>Android 内置 <b>llama-server</b></span><span><b>0</b> 条云端请求</span><span><b>7</b> 端同源</span><span><b>人在回路</b> 动手前先确认</span>",
     "demo.ready": "服务已就绪",
     "demo.actions": "设备 · 重启服务",
-    "demo.think": "先按体积排序，再取第一行告诉你。",
-    "demo.confirm": "run it? [y/N]",
+    "demo.think": "先看下载目录，按体积排个序，取最大的那个告诉你。",
+    "demo.ans": "下载目录里最大的是 qwen2.5-3b-instruct-q4_k_m.gguf，约 1.8 GB。",
     "demo.img": "图片",
     "demo.placeholder": "问点什么，或让它干活…（支持粘贴图片）",
     "demo.net": "联网",
@@ -1047,9 +1045,9 @@ const I18N = {
     "feat.c2.t": "全链路 127.0.0.1",
     "feat.c2.d": "推理在本机，请求不出网卡。断网、飞行模式、无 SIM 卡，照常工作。没有账号体系，没有配额，没有「本月额度已用尽」。",
     "feat.c3.t": "聊天和命令分开走",
-    "feat.c3.d": "回复以 <code>CMD:</code> 或 <code>TEXT:</code> 开头。<code>TEXT</code> 直接当回答打印，永不进 shell；<code>CMD</code> 才展示、等确认。模型忘了标记时按形状兜底，宁可把命令当话，也不把话当命令。",
+    "feat.c3.d": "Replies come as either a plain answer or an action proposal. Plain answers show up straight away; anything that needs to act on your device is listed first and runs only after you confirm.",
     "feat.c4.t": "人在回路",
-    "feat.c4.d": "生成的命令先打印出来，按 <code>y</code> 才执行。递归删除、磁盘格式化、关机重启、fork bomb 直接拒绝，连确认机会都不给。",
+    "feat.c4.d": "涉及动手的步骤一定先展示给你、点了确认才执行。递归删除、磁盘格式化、关机重启等危险操作直接拒绝，连确认机会都不给。",
     "feat.c5.t": "失败回灌",
     "feat.c5.d": "命令报错时，把命令原文和输出一起交回模型，让它给出修正版本，最多重试 <code>TERMUX_AI_MAX_RETRY</code> 次。",
     "feat.c6.t": "深度思考",
@@ -1063,9 +1061,9 @@ const I18N = {
     "feat.c10.t": "打开就进聊天",
     "feat.c10.d": "自动扫本地 GGUF、按内存推荐档位、一键下模型、拉起引擎；<code>8080</code> 被占自动顺延到 <code>8091</code>，健康检查通过就切进对话，不用配任何参数。",
     "feat.c11.t": "七端同源，一套协议",
-    "feat.c11.d": "Android · Windows · macOS（Intel / Apple 芯片）· Linux · Web · iOS / iPadOS · HarmonyOS NEXT。同一套界面、同一套 <code>CMD:</code> / <code>TEXT:</code> 协议、同一套环境变量，换设备不用重新学。",
+    "feat.c11.d": "Android · Windows · macOS (Intel / Apple silicon) · Linux · Web · iOS / iPadOS · HarmonyOS NEXT. Same UI, same interaction protocol, same settings — nothing to relearn when you switch devices.",
     "feat.c12.t": "6 个预调模型，3B 起步更稳",
-    "feat.c12.d": "中英文各三档，全部 Q4_K_M。推荐 Qwen2.5-3B-Instruct（约 1.8 GB），平板实测常规 9–15 token/s，命中缓存可到 46–50，而且守得住 <code>CMD:</code> / <code>TEXT:</code> 协议。",
+    "feat.c12.d": "Three tiers each for Chinese and English, all Q4_K_M. Recommended: Qwen2.5-3B-Instruct (~1.8 GB) — 9–15 tok/s typical on a tablet, 46–50 on cache hits, and it reliably keeps answers and actions apart.",
 
     "plt.h2": "你在哪台机器上，都行",
     "plt.p": "同一款产品覆盖 7 种设备形态。Android 版把推理引擎装进了安装包；桌面端三平台用原生方式各做了一份，Windows 不需要 Git Bash 或 WSL。",
@@ -1120,12 +1118,12 @@ const I18N = {
 
     "hero.badgeRest": " · Local inference · No API key · No Termux needed",
     "hero.title": "Turn any device into<br>your own <span class=\"accent\">local AI assistant</span>.",
-    "hero.sub": "A tablet, an old laptop, a single-board computer. The engine is built in, so it runs the moment you install it — <strong>no Termux required</strong>, no API key, nothing uploaded.<br>Open the app and you are in chat: the model hands commands over as <code>CMD:</code>, shows them first, and runs them only after you press <code>y</code>.",
-    "hero.pills": "<span>Android ships <b>llama-server</b></span><span><b>Zero cloud</b> calls</span><span><b>7</b> platforms, one app</span><span><b>CMD / TEXT</b> human in the loop</span>",
+    "hero.sub": "A tablet, an old laptop, a single-board computer. The engine is built in, so it runs the moment you install it — <strong>no Termux required</strong>, no API key, nothing uploaded.<br>Open the app and you are in chat: just talk. The model reads files and answers on its own; before it touches anything it lays the steps out for you and waits for your tap.",
+    "hero.pills": "<span>Android ships <b>llama-server</b></span><span><b>Zero cloud</b> calls</span><span><b>7</b> platforms, one app</span><span><b>Human in the loop</b> confirm first</span>",
     "demo.ready": "Engine ready",
     "demo.actions": "Device · Restart",
-    "demo.think": "Sort by size, then take the first line.",
-    "demo.confirm": "run it? [y/N]",
+    "demo.think": "Check Downloads, sort by size, tell you the biggest one.",
+    "demo.ans": "The biggest file in Downloads is qwen2.5-3b-instruct-q4_k_m.gguf, about 1.8 GB.",
     "demo.img": "Image",
     "demo.placeholder": "Ask anything, or tell it to do something… (paste images too)",
     "demo.net": "Web",
@@ -1177,7 +1175,7 @@ const I18N = {
     "feat.c2.t": "Everything on 127.0.0.1",
     "feat.c2.d": "Inference runs locally; requests never leave the network card. Airplane mode, no SIM, no wifi — it still works. No account, no quota, no \u201cyou have reached your monthly limit\u201d.",
     "feat.c3.t": "Chat and shell take different roads",
-    "feat.c3.d": "Replies start with <code>CMD:</code> or <code>TEXT:</code>. <code>TEXT</code> is printed as an answer and never reaches the shell; <code>CMD</code> is shown and waits for you. If the model forgets the prefix, shape decides — and when unsure, text wins.",
+    "feat.c3.d": "Replies come as either a plain answer or an action proposal. Plain answers show up straight away; anything that needs to act on your device is listed first and runs only after you confirm.",
     "feat.c4.t": "Human in the loop",
     "feat.c4.d": "The generated command is printed first and runs only after you press <code>y</code>. Recursive deletes, disk formatting, shutdown, fork bombs are refused outright — with no confirmation prompt at all.",
     "feat.c5.t": "Failure feedback",
@@ -1193,9 +1191,9 @@ const I18N = {
     "feat.c10.t": "Launch straight into chat",
     "feat.c10.d": "Scans local GGUF, recommends a tier by RAM, downloads models in one tap, starts the engine and falls forward from port <code>8080</code> to <code>8091</code>. No configuration needed.",
     "feat.c11.t": "Seven platforms, one protocol",
-    "feat.c11.d": "Android · Windows · macOS (Intel / Apple silicon) · Linux · Web · iOS / iPadOS · HarmonyOS NEXT. Same UI, same <code>CMD:</code> / <code>TEXT:</code> protocol, same environment variables — nothing new to learn when you switch devices.",
+    "feat.c11.d": "Android · Windows · macOS (Intel / Apple silicon) · Linux · Web · iOS / iPadOS · HarmonyOS NEXT. Same UI, same interaction protocol, same settings — nothing to relearn when you switch devices.",
     "feat.c12.t": "Six tuned models; 3B holds the format",
-    "feat.c12.d": "Three tiers each for Chinese and English, all Q4_K_M. Recommended: Qwen2.5-3B-Instruct (~1.8 GB) — 9–15 tok/s typical on a tablet, 46–50 on cache hits, and it keeps the <code>CMD:</code> / <code>TEXT:</code> protocol that 1.5B often drops.",
+    "feat.c12.d": "Three tiers each for Chinese and English, all Q4_K_M. Recommended: Qwen2.5-3B-Instruct (~1.8 GB) — 9–15 tok/s typical on a tablet, 46–50 on cache hits, and it reliably keeps answers and actions apart.",
 
     "plt.h2": "Whatever you are running it on",
     "plt.p": "One product across seven device shapes. Android carries the engine inside the APK; the three desktop platforms each have their own native build, and Windows needs neither Git Bash nor WSL.",
