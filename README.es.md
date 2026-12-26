@@ -100,13 +100,6 @@ Android / Linux / Windows / macOS / Web — el mismo renderer y el mismo protoco
 
 </div>
 
-## 🎬 Vídeo de presentación de 60 segundos
-
-Una película con subtítulos en dos idiomas, 1920×1080 / 30 fps, renderizada fotograma a fotograma por código con música sintetizada por código.
-
-- 🇨🇳 [Versión en chino `TermuxAIHarness-1.5.0-intro.mp4`](https://github.com/Huangqia123/termux-ai-harness/releases/download/v1.5.0/TermuxAIHarness-1.5.0-intro.mp4)
-- 🌍 [Versión en inglés `TermuxAIHarness-1.5.0-intro-en.mp4`](https://github.com/Huangqia123/termux-ai-harness/releases/download/v1.5.0/TermuxAIHarness-1.5.0-intro-en.mp4)
-
 ## 📦 Descarga e instalación
 
 > [!IMPORTANT]

@@ -102,13 +102,6 @@ Android / Linux / Windows / macOS / Web — نفس العارض ونفس الب�
 
 </div>
 
-## 🎬 فيديو تعريفي في 60 ثانية
-
-فيلم واحد بترجمات بلغتين، بدقة 1920×1080 / 30 إطارًا في الثانية، مُولَّد إطارًا بإطار بالشيفرة مع موسيقى مُصنَّعة برمجيًا.
-
-- 🇨🇳 [النسخة الصينية `TermuxAIHarness-1.5.0-intro.mp4`](https://github.com/Huangqia123/termux-ai-harness/releases/download/v1.5.0/TermuxAIHarness-1.5.0-intro.mp4)
-- 🌍 [النسخة الإنجليزية `TermuxAIHarness-1.5.0-intro-en.mp4`](https://github.com/Huangqia123/termux-ai-harness/releases/download/v1.5.0/TermuxAIHarness-1.5.0-intro-en.mp4)
-
 ## 📦 التنزيل والتثبيت
 
 > [!IMPORTANT]

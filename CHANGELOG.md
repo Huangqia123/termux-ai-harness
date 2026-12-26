@@ -187,7 +187,6 @@ Android WebView 版暂未接入账号（`android-api.js` 没有 profile 接口�
 - Android versionCode 1050000（可直接覆盖安装 1.4.x，签名不变）
 - 静态资源后缀升到 `?v=1.5.0`，避免浏览器 / WebView 缓存旧 JS
 - 官网下载区、手册页、备用站链接统一指向 `v1.5.0` 资产
-- Release 附 60 秒版本介绍视频 `TermuxAIHarness-1.5.0-intro.mp4`
 
 功能沿用 v1.4.4：四端覆盖、中英双语切换、深度思考、联网搜索、多模态看图、完全离线无需 API Key。
 

@@ -100,13 +100,6 @@ Android / Linux / Windows / macOS / Web — the same renderer and the same proto
 
 </div>
 
-## 🎬 60-second intro video
-
-One film with subtitles in two languages, both 1920×1080 / 30fps, rendered frame by frame in code with code-synthesized music.
-
-- 🇨🇳 [Chinese version `TermuxAIHarness-1.5.0-intro.mp4`](https://github.com/Huangqia123/termux-ai-harness/releases/download/v1.5.0/TermuxAIHarness-1.5.0-intro.mp4)
-- 🌍 [English version `TermuxAIHarness-1.5.0-intro-en.mp4`](https://github.com/Huangqia123/termux-ai-harness/releases/download/v1.5.0/TermuxAIHarness-1.5.0-intro-en.mp4)
-
 ## 📦 Download and Install
 
 > [!IMPORTANT]

@@ -100,13 +100,6 @@ Android / Linux / Windows / macOS / 網頁版，同一套 renderer，同一套�
 
 </div>
 
-## 🎬 60 秒介紹片
-
-一部片子兩版字幕語言，都是 1920×1080 / 30fps，程式碼逐幀渲染 + 程式碼合成配樂。
-
-- 🇨🇳 [中文版 `TermuxAIHarness-1.5.0-intro.mp4`](https://github.com/Huangqia123/termux-ai-harness/releases/download/v1.5.0/TermuxAIHarness-1.5.0-intro.mp4)
-- 🌍 [English version `TermuxAIHarness-1.5.0-intro-en.mp4`](https://github.com/Huangqia123/termux-ai-harness/releases/download/v1.5.0/TermuxAIHarness-1.5.0-intro-en.mp4)
-
 ## 📦 下載安裝
 
 > [!IMPORTANT]
