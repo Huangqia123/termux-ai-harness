@@ -358,6 +358,8 @@ h2 {
 /* ---------- preview screenshot ---------- */
 .shot { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: var(--surface); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); }
 .shot img { display: block; width: 100%; height: auto; }
+.shot.phone { max-width: 880px; margin: 0 auto; background: #05060a; }
+.shot.phone img { width: auto; max-width: min(100%, 392px); max-height: 780px; margin: 0 auto; }
 .shot figcaption { display: flex; align-items: center; gap: 8px; padding: 11px 16px; border-top: 1px solid var(--line); color: var(--muted); font-family: var(--mono); font-size: 12px; }
 .shot-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); flex-shrink: 0; }
 
@@ -655,11 +657,11 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
     <div class="section-head reveal">
       <div class="section-label">Preview</div>
       <h2 data-i18n="prev.h2">实机界面</h2>
-      <p data-i18n="prev.p">Linux 桌面端 2.0.0 实机截图：本地模型已就绪，端到端 127.0.0.1，断网也能聊。</p>
+      <p data-i18n="prev.p">Android 真机实拍，状态栏已裁掉：打开应用就是图形界面，顶栏显示环境与引擎状态，底部直接输入对话。</p>
     </div>
-    <figure class="shot reveal">
-      <img src="img/ui-desktop.png" width="1040" height="760" alt="Termux AI Harness Linux 桌面端 2.0.0 实机界面" loading="lazy" />
-      <figcaption><span class="shot-dot"></span>Termux AI Harness v2.0.0 · Linux x86_64 · Qwen2.5-0.5B · llama.cpp</figcaption>
+    <figure class="shot phone reveal">
+      <img src="img/ui-android.png" width="1200" height="1868" alt="Termux AI Harness Android 真机实拍界面" loading="lazy" />
+      <figcaption><span class="shot-dot"></span>Termux AI Harness v2.0.0 · Android 真机实拍 · 已裁去系统状态栏</figcaption>
     </figure>
   </div>
 </section>
@@ -1014,7 +1016,7 @@ const I18N = {
     "live.repo": "查看仓库",
 
     "prev.h2": "实机界面",
-    "prev.p": "Linux 桌面端 2.0.0 实机截图：本地模型已就绪，端到端 127.0.0.1，断网也能聊。",
+    "prev.p": "Android 真机实拍，状态栏已裁掉：打开应用就是图形界面，顶栏显示环境与引擎状态，底部直接输入对话。",
 
     "dl.h2": "挑你的设备，装上就用",
     "dl.p": "Android 版已内置 llama-server 推理引擎，安装完直接从应用里选模型——全程不需要 Termux，也不需要 root。桌面端三平台开箱即用，iOS 与鸿蒙提供可自签的外壳包。",
@@ -1144,7 +1146,7 @@ const I18N = {
     "live.repo": "View repository",
 
     "prev.h2": "Real screenshot",
-    "prev.p": "Captured from the Linux desktop build 2.0.0: the local model is ready and chatting entirely on 127.0.0.1.",
+    "prev.p": "Taken on a real Android device with the system status bar cropped out: open the app and you are right in the GUI, engine status up top, chat input at the bottom.",
 
     "dl.h2": "Pick your device and go",
     "dl.p": "The Android build bundles the llama-server engine — install it and choose a model right inside the app, with no Termux and no root. Desktop builds work out of the box; iOS and HarmonyOS ship self-signable shells.",
