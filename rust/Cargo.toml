@@ -1,0 +1,27 @@
+[package]
+name = "termux-ai-harness"
+version = "2.1.0"
+edition = "2021"
+license = "MIT"
+description = "Termux AI Harness — local llama.cpp client, shell agent and cloud gateway, now in Rust"
+authors = ["Huangqia123 <tryq_0813@qq.com>"]
+
+[lib]
+name = "taih"
+path = "src/lib.rs"
+
+[[bin]]
+name = "termuxai"
+path = "src/bin/termuxai.rs"
+
+[[bin]]
+name = "termuxai-harness"
+path = "src/bin/termuxai-harness.rs"
+
+[[bin]]
+name = "taih-gateway"
+path = "src/bin/taih-gateway.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

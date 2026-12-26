@@ -1,7 +1,7 @@
 import SwiftUI
 import WebKit
 
-/// 2.0.0 iOS/iPadOS 外壳：先承载内置网页界面，后续接入 llama.cpp xcframework 做进程内推理。
+/// 2.1.0 iOS/iPadOS 外壳：先承载内置网页界面，后续接入 llama.cpp xcframework 做进程内推理。
 struct WebShellView: UIViewRepresentable {
     func makeCoordinator() -> Coordinator { Coordinator() }
 

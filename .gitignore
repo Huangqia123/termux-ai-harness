@@ -3,6 +3,9 @@
 *.log
 .venv/
 
+# rust target
+/target/
+
 # electron app build artifacts
 app/node_modules/
 app/dist-app/

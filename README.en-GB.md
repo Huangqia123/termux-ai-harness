@@ -30,7 +30,7 @@ Local llama.cpp inference · zero API keys · works without a network
 
 ---
 
-> **v2.0.0 is out (20 Dec 2026)**: adds unsigned iOS / iPadOS `.ipa` and HarmonyOS NEXT `.hap` builds (manual signing required), with Android / Linux / Windows / macOS upgraded to 2.0.0. The mobile packages currently wrap the built-in web UI; standalone in-process `llama.cpp` inference is coming in a later release.<br>Download: [Releases v2.0.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.0.0) · Checksums: [SHA256SUMS-2.0.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/SHA256SUMS-2.0.0.txt)
+> **v2.1.0 is out (26 Dec 2026)**: the CLI clients `termuxai` and `termuxai-harness`, plus the cloud token gateway `taih-gateway`, are rebuilt in Rust and shipped as single-file binaries with no Bash + curl + jq or Python runtime; Android / desktop / iOS / HarmonyOS are bumped to 2.1.0.<br>Download: [Releases v2.1.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.0) · Checksums: [SHA256SUMS-2.1.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/SHA256SUMS-2.1.0.txt)
 
 ## Project Overview 🧊
 
@@ -163,6 +163,7 @@ termux-ai-harness/
 │   ├── web/             # Web UI
 │   ├── manual/          # 20-page Chinese manual
 │   └── backup/          # Backup site
+├── rust/                # Rust core: termuxai / termuxai-harness / taih-gateway (2.1.0+)
 ├── bin/                 # termuxai / termuxai-harness launchers
 ├── windows/             # PowerShell install and launch scripts
 ├── install.sh           # Termux / Linux installer

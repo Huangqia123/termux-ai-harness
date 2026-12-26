@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Termux AI Harness — 你自己的本地 AI 助手</title>
-<meta name="description" content="Termux AI Harness 2.0.0：不依赖 Termux、不需要 API Key 的本地 AI 助手。Android 内置 llama-server 引擎，桌面端一键连接本机引擎，支持 Windows / macOS / Linux / Web / iOS / HarmonyOS。">
-<meta property="og:title" content="Termux AI Harness v2.0.0">
+<meta name="description" content="Termux AI Harness 2.1.0：不依赖 Termux、不需要 API Key 的本地 AI 助手。Android 内置 llama-server 引擎，桌面端一键连接本机引擎，支持 Windows / macOS / Linux / Web / iOS / HarmonyOS。">
+<meta property="og:title" content="Termux AI Harness v2.1.0">
 <meta property="og:description" content="你的设备，就是一台本地 AI 助手。无需 Termux，无需云端，无需 API Key。">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://huangqia123.github.io/termux-ai-harness/">
@@ -572,7 +572,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
   <div class="wrap">
     <div class="eyebrow">
       <span class="dot"></span>
-      <span><span data-ver>v2.0.0</span><span data-i18n="hero.badgeRest"> · 本地推理 · 零 API Key · 无需 Termux</span></span>
+      <span><span data-ver>v2.1.0</span><span data-i18n="hero.badgeRest"> · 本地推理 · 零 API Key · 无需 Termux</span></span>
     </div>
 
     <h1 data-i18n="hero.title">给任何一台设备，<br>装上自己的<span class="accent">本地 AI 助手</span>。</h1>
@@ -587,10 +587,10 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
     </div>
 
     <div class="cta-row">
-      <a class="btn btn-primary" id="heroCta" href="https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.0.0" target="_blank" rel="noopener"><span data-i18n="hero.ctaPre">下载</span> <span data-ver>v2.0.0</span></a>
+      <a class="btn btn-primary" id="heroCta" href="https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.0" target="_blank" rel="noopener"><span data-i18n="hero.ctaPre">下载</span> <span data-ver>v2.1.0</span></a>
       <a class="btn btn-ghost" href="https://github.com/Huangqia123/termux-ai-harness" target="_blank" rel="noopener" data-i18n="hero.cta2">查看源码</a>
     </div>
-    <p class="hero-mobile-note" data-i18n="hero.mobileNote">2.0.0 新增：iOS / iPadOS 未签名 <code>.ipa</code> 与 HarmonyOS NEXT 未签名 <code>.hap</code>，需手动签名后安装。</p>
+    <p class="hero-mobile-note" data-i18n="hero.mobileNote">2.1.0：CLI 客户端与云端网关改用 Rust 重构；iOS / iPadOS 未签名 <code>.ipa</code> 与 HarmonyOS NEXT 未签名 <code>.hap</code> 仍需手动签名后安装。</p>
 
     <div class="appwin">
       <div class="appwin-bar">
@@ -659,7 +659,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
     </div>
     <figure class="shot phone reveal">
       <img src="img/ui-android.png" width="1200" height="1868" alt="Termux AI Harness Android 真机实拍界面" loading="lazy" />
-      <figcaption><span class="shot-dot"></span>Termux AI Harness v2.0.0 · Android 真机实拍 · 已裁去系统状态栏</figcaption>
+      <figcaption><span class="shot-dot"></span>Termux AI Harness v2.1.0 · Android 真机实拍 · 已裁去系统状态栏</figcaption>
     </figure>
   </div>
 </section>
@@ -683,56 +683,56 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
     </div>
     <p class="dl-tip reveal" data-i18n="dl.pick">点平台名直接下载当前最新版；版本号、文件名和体积由页面实时从 GitHub 获取。</p>
     <p class="dl-acc reveal"><span data-i18n="dl.acc">下载默认走国内加速节点，文件与 GitHub 原包逐字节一致；节点抽风时用每张卡下面的「GitHub 原链」。</span>
-      <span data-i18n="dl.accSum">校验文件：</span><a id="sumLink" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/SHA256SUMS-2.0.0.txt">SHA256SUMS-2.0.0.txt</a></p>
+      <span data-i18n="dl.accSum">校验文件：</span><a id="sumLink" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/SHA256SUMS-2.1.0.txt">SHA256SUMS-2.1.0.txt</a></p>
 
     <div class="dl-grid reveal">
       <div class="dl-card">
         <div class="dl-top"><span class="dl-plat">Android 7.0+</span><span class="badge ok" data-i18n="dl.bEngine">内置引擎</span></div>
         <p data-i18n="dl.android">APK 已内置 llama-server（90 KB 启动器 + 9 个运行时库）。装完打开自动解压引擎，导入 GGUF 即可开聊；不需要 Termux，不需要 root。</p>
-        <a class="dl-btn" data-asset="android" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/TermuxAIHarness-2.0.0-android.apk">TermuxAIHarness-2.0.0-android.apk</a>
-        <a class="dl-raw" data-raw="android" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/TermuxAIHarness-2.0.0-android.apk">GitHub 原链 ↗</a>
+        <a class="dl-btn" data-asset="android" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/TermuxAIHarness-2.1.0-android.apk">TermuxAIHarness-2.1.0-android.apk</a>
+        <a class="dl-raw" data-raw="android" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/TermuxAIHarness-2.1.0-android.apk">GitHub 原链 ↗</a>
       </div>
 
       <div class="dl-card">
         <div class="dl-top"><span class="dl-plat">Windows 10 / 11</span><span class="badge">x64 · ZIP</span></div>
         <p data-i18n="dl.win">解压双击 exe。自动扫描 PATH 中的 llama-server，找不到会引导你指定路径或下载。未签名，SmartScreen 拦一次点「更多信息 → 仍要运行」。</p>
-        <a class="dl-btn" data-asset="win" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/TermuxAIHarness-2.0.0-win-x64.zip">TermuxAIHarness-2.0.0-win-x64.zip</a>
-        <a class="dl-raw" data-raw="win" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/TermuxAIHarness-2.0.0-win-x64.zip">GitHub 原链 ↗</a>
+        <a class="dl-btn" data-asset="win" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/TermuxAIHarness-2.1.0-win-x64.zip">TermuxAIHarness-2.1.0-win-x64.zip</a>
+        <a class="dl-raw" data-raw="win" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/TermuxAIHarness-2.1.0-win-x64.zip">GitHub 原链 ↗</a>
       </div>
 
       <div class="dl-card">
         <div class="dl-top"><span class="dl-plat">macOS · Apple 芯片</span><span class="badge">arm64 · ZIP</span></div>
         <p data-i18n="dl.macArm">M1 / M2 / M3 / M4 选这个。未签名未公证，首次右键 → 打开。</p>
-        <a class="dl-btn" data-asset="mac-arm" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/TermuxAIHarness-2.0.0-mac-arm64.zip">TermuxAIHarness-2.0.0-mac-arm64.zip</a>
-        <a class="dl-raw" data-raw="mac-arm" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/TermuxAIHarness-2.0.0-mac-arm64.zip">GitHub 原链 ↗</a>
+        <a class="dl-btn" data-asset="mac-arm" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/TermuxAIHarness-2.1.0-mac-arm64.zip">TermuxAIHarness-2.1.0-mac-arm64.zip</a>
+        <a class="dl-raw" data-raw="mac-arm" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/TermuxAIHarness-2.1.0-mac-arm64.zip">GitHub 原链 ↗</a>
       </div>
 
       <div class="dl-card">
         <div class="dl-top"><span class="dl-plat">macOS · Intel</span><span class="badge">x64 · ZIP</span></div>
         <p data-i18n="dl.macIntel">老款 Intel Mac 选这个。同样未签名，首次右键 → 打开。</p>
-        <a class="dl-btn" data-asset="mac-intel" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/TermuxAIHarness-2.0.0-mac-x64.zip">TermuxAIHarness-2.0.0-mac-x64.zip</a>
-        <a class="dl-raw" data-raw="mac-intel" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/TermuxAIHarness-2.0.0-mac-x64.zip">GitHub 原链 ↗</a>
+        <a class="dl-btn" data-asset="mac-intel" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/TermuxAIHarness-2.1.0-mac-x64.zip">TermuxAIHarness-2.1.0-mac-x64.zip</a>
+        <a class="dl-raw" data-raw="mac-intel" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/TermuxAIHarness-2.1.0-mac-x64.zip">GitHub 原链 ↗</a>
       </div>
 
       <div class="dl-card">
         <div class="dl-top"><span class="dl-plat">Linux</span><span class="badge">x86_64 · AppImage</span></div>
         <p data-i18n="dl.linux">单文件 AppImage，加个执行位就能跑，不挑发行版。</p>
-        <a class="dl-btn" data-asset="linux" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/TermuxAIHarness-2.0.0-linux-x86_64.AppImage">TermuxAIHarness-2.0.0-linux-x86_64.AppImage</a>
-        <a class="dl-raw" data-raw="linux" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/TermuxAIHarness-2.0.0-linux-x86_64.AppImage">GitHub 原链 ↗</a>
+        <a class="dl-btn" data-asset="linux" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/TermuxAIHarness-2.1.0-linux-x86_64.AppImage">TermuxAIHarness-2.1.0-linux-x86_64.AppImage</a>
+        <a class="dl-raw" data-raw="linux" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/TermuxAIHarness-2.1.0-linux-x86_64.AppImage">GitHub 原链 ↗</a>
       </div>
 
       <div class="dl-card">
         <div class="dl-top"><span class="dl-plat">iOS / iPadOS 15+</span><span class="badge warn">IPA · 未签名</span></div>
         <p data-i18n="dl.ios">原生外壳，内置网页界面。未签名，需用 AltStore / Sideloadly 或 Xcode 自签后安装；本地模型推理将在后续版本接入。</p>
-        <a class="dl-btn" data-asset="ios" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/TermuxAIHarness-2.0.0-ios-unsigned.ipa">TermuxAIHarness-2.0.0-ios-unsigned.ipa</a>
-        <a class="dl-raw" data-raw="ios" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/TermuxAIHarness-2.0.0-ios-unsigned.ipa">GitHub 原链 ↗</a>
+        <a class="dl-btn" data-asset="ios" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/TermuxAIHarness-2.1.0-ios-unsigned.ipa">TermuxAIHarness-2.1.0-ios-unsigned.ipa</a>
+        <a class="dl-raw" data-raw="ios" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/TermuxAIHarness-2.1.0-ios-unsigned.ipa">GitHub 原链 ↗</a>
       </div>
 
       <div class="dl-card">
         <div class="dl-top"><span class="dl-plat">HarmonyOS NEXT</span><span class="badge warn">HAP · 未签名</span></div>
         <p data-i18n="dl.harmony">Stage 工程 + ArkUI Web 外壳，支持手机与平板。未签名，需用 DevEco Studio 或 hap-sign-tool 签名后安装；独立 llama.cpp 推理将在后续版本接入。</p>
-        <a class="dl-btn" data-asset="harmony" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/TermuxAIHarness-2.0.0-harmonyos-unsigned.hap">TermuxAIHarness-2.0.0-harmonyos-unsigned.hap</a>
-        <a class="dl-raw" data-raw="harmony" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/TermuxAIHarness-2.0.0-harmonyos-unsigned.hap">GitHub 原链 ↗</a>
+        <a class="dl-btn" data-asset="harmony" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/TermuxAIHarness-2.1.0-harmonyos-unsigned.hap">TermuxAIHarness-2.1.0-harmonyos-unsigned.hap</a>
+        <a class="dl-raw" data-raw="harmony" href="https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/TermuxAIHarness-2.1.0-harmonyos-unsigned.hap">GitHub 原链 ↗</a>
       </div>
 
       <div class="dl-card">
@@ -826,6 +826,11 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
         <h3 data-i18n="feat.c12.t">6 个预调模型，3B 起步更稳</h3>
         <p data-i18n="feat.c12.d">中英文各三档，全部 Q4_K_M。推荐 Qwen2.5-3B-Instruct（约 1.8 GB），平板实测常规 9–15 token/s，命中缓存可到 46–50，而且稳稳守住「回答 / 动手」分流协议。</p>
       </div>
+      <div class="card reveal">
+        <div class="card-ico">RUST</div>
+        <h3 data-i18n="feat.c13.t">Rust 重构核心</h3>
+        <p data-i18n="feat.c13.d">2.1.0 起 CLI 客户端 <code>termuxai</code>、<code>termuxai-harness</code> 与云端令牌网关 <code>taih-gateway</code> 全部改用 Rust 实现，去掉 Bash + curl + jq 与 Python 运行时依赖，发布为单文件二进制。</p>
+      </div>
     </div>
   </div>
 </section>
@@ -901,7 +906,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 60px; margin-top: 30
     </div>
     <div class="note reveal">
       <div class="ico">-</div>
-      <p data-i18n="plt.note"><strong>关于移动端：</strong>Android 已是完整本地推理方案，安装包内含引擎，无需任何外部环境。iOS / iPadOS 与 HarmonyOS NEXT 自 2.0.0 起提供未签名的原生外壳包（<code>.ipa</code> / <code>.hap</code>），需自行签名安装；独立 <code>llama.cpp</code> 进程内推理将在后续版本接入。</p>
+      <p data-i18n="plt.note"><strong>关于移动端：</strong>Android 已是完整本地推理方案，安装包内含引擎，无需任何外部环境。iOS / iPadOS 与 HarmonyOS NEXT 自 2.1.0 起提供未签名的原生外壳包（<code>.ipa</code> / <code>.hap</code>），需自行签名安装；独立 <code>llama.cpp</code> 进程内推理将在后续版本接入。</p>
     </div>
   </div>
 </section>
@@ -1000,7 +1005,7 @@ const I18N = {
     "demo.send": "发送",
     "hero.ctaPre": "下载",
     "hero.cta2": "查看源码",
-    "hero.mobileNote": "2.0.0 新增：iOS / iPadOS 未签名 <code>.ipa</code> 与 HarmonyOS NEXT 未签名 <code>.hap</code>，需手动签名后安装。",
+    "hero.mobileNote": "2.1.0：CLI 客户端与云端网关改用 Rust 重构；iOS / iPadOS 未签名 <code>.ipa</code> 与 HarmonyOS NEXT 未签名 <code>.hap</code> 仍需手动签名后安装。",
 
     "term.task": "看看当前目录里最大的文件",
     "term.ask": "你是什么模型",
@@ -1061,9 +1066,11 @@ const I18N = {
     "feat.c10.t": "打开就进聊天",
     "feat.c10.d": "自动扫本地 GGUF、按内存推荐档位、一键下模型、拉起引擎；<code>8080</code> 被占自动顺延到 <code>8091</code>，健康检查通过就切进对话，不用配任何参数。",
     "feat.c11.t": "七端同源，一套协议",
-    "feat.c11.d": "Android · Windows · macOS (Intel / Apple silicon) · Linux · Web · iOS / iPadOS · HarmonyOS NEXT. Same UI, same interaction protocol, same settings — nothing to relearn when you switch devices.",
+    "feat.c11.d": "Android · Windows · macOS（Intel / Apple 芯片）· Linux · Web · iOS / iPadOS · HarmonyOS NEXT。同一套界面、同一套交互协议、同一套配置项，换设备不用重新学。",
     "feat.c12.t": "6 个预调模型，3B 起步更稳",
-    "feat.c12.d": "Three tiers each for Chinese and English, all Q4_K_M. Recommended: Qwen2.5-3B-Instruct (~1.8 GB) — 9–15 tok/s typical on a tablet, 46–50 on cache hits, and it reliably keeps answers and actions apart.",
+    "feat.c12.d": "中英文各三档，全部 Q4_K_M。推荐 Qwen2.5-3B-Instruct（约 1.8 GB），平板实测常规 9–15 token/s，命中缓存可到 46–50，而且稳稳守住「回答 / 动手」分流协议。",
+    "feat.c13.t": "Rust 重构核心",
+    "feat.c13.d": "2.1.0 起 CLI 客户端 <code>termuxai</code>、<code>termuxai-harness</code> 与云端令牌网关 <code>taih-gateway</code> 全部改用 Rust 实现，去掉 Bash + curl + jq 与 Python 运行时依赖，发布为单文件二进制。",
 
     "plt.h2": "你在哪台机器上，都行",
     "plt.p": "同一款产品覆盖 7 种设备形态。Android 版把推理引擎装进了安装包；桌面端三平台用原生方式各做了一份，Windows 不需要 Git Bash 或 WSL。",
@@ -1082,7 +1089,7 @@ const I18N = {
     "tbl.ios": "自签后安装；本地推理将在后续版本接入",
     "tbl.harmony": "ArkUI Web 外壳，手机 / 平板通用；需手动签名",
     "warn.text": "<strong>黑名单是模式匹配，不是沙箱。</strong>换个写法的破坏性命令仍可能绕过去。它挡的是手滑和模型犯傻，不是恶意构造。执行前请自己看一眼那行命令。",
-    "plt.note": "<strong>关于移动端：</strong>Android 已是完整本地推理方案，安装包内含引擎，无需任何外部环境。iOS / iPadOS 与 HarmonyOS NEXT 自 2.0.0 起提供未签名的原生外壳包（<code>.ipa</code> / <code>.hap</code>），需自行签名安装；独立 <code>llama.cpp</code> 进程内推理将在后续版本接入。",
+    "plt.note": "<strong>关于移动端：</strong>Android 已是完整本地推理方案，安装包内含引擎，无需任何外部环境。iOS / iPadOS 与 HarmonyOS NEXT 自 2.1.0 起提供未签名的原生外壳包（<code>.ipa</code> / <code>.hap</code>），需自行签名安装；独立 <code>llama.cpp</code> 进程内推理将在后续版本接入。",
 
     "ins.h2": "三步，五分钟",
     "ins.p": "Android 用户只需要装 APK 并导入一个 GGUF 模型；桌面端与网页版先准备一份 llama-server，再打开应用选模型。模型文件不放进 git——几百 MB 到几 GB 的二进制不该被版本管理。",
@@ -1130,7 +1137,7 @@ const I18N = {
     "demo.send": "Send",
     "hero.ctaPre": "Download",
     "hero.cta2": "View source",
-    "hero.mobileNote": "New in 2.0.0: unsigned iOS / iPadOS <code>.ipa</code> and HarmonyOS NEXT <code>.hap</code> builds — sign them manually before installing.",
+    "hero.mobileNote": "New in 2.1.0: the CLI clients and cloud gateway are rebuilt in Rust. Unsigned iOS / iPadOS <code>.ipa</code> and HarmonyOS NEXT <code>.hap</code> still need manual signing.",
 
     "term.task": "find the largest file in this directory",
     "term.ask": "what model are you",
@@ -1194,6 +1201,8 @@ const I18N = {
     "feat.c11.d": "Android · Windows · macOS (Intel / Apple silicon) · Linux · Web · iOS / iPadOS · HarmonyOS NEXT. Same UI, same interaction protocol, same settings — nothing to relearn when you switch devices.",
     "feat.c12.t": "Six tuned models; 3B holds the format",
     "feat.c12.d": "Three tiers each for Chinese and English, all Q4_K_M. Recommended: Qwen2.5-3B-Instruct (~1.8 GB) — 9–15 tok/s typical on a tablet, 46–50 on cache hits, and it reliably keeps answers and actions apart.",
+    "feat.c13.t": "Rust core",
+    "feat.c13.d": "Since 2.1.0 the CLI clients <code>termuxai</code> and <code>termuxai-harness</code>, plus the cloud token gateway <code>taih-gateway</code>, are implemented in Rust — no Bash + curl + jq or Python runtime required, shipped as single-file binaries.",
 
     "plt.h2": "Whatever you are running it on",
     "plt.p": "One product across seven device shapes. Android carries the engine inside the APK; the three desktop platforms each have their own native build, and Windows needs neither Git Bash nor WSL.",
@@ -1212,7 +1221,7 @@ const I18N = {
     "tbl.ios": "Sign before installing; on-device inference arrives in a later release",
     "tbl.harmony": "ArkUI Web shell for phones and tablets; manual signing required",
     "warn.text": "<strong>The blacklist is pattern matching, not a sandbox.</strong> A reworded destructive command can still slip through. It stops slips and model mistakes, not deliberate construction. Read the command before confirming.",
-    "plt.note": "<strong>About mobile:</strong> Android is already a complete on-device inference setup — the engine is inside the APK, no external environment needed. Since 2.0.0, iOS / iPadOS and HarmonyOS NEXT ship unsigned native shell packages (<code>.ipa</code> / <code>.hap</code>) that you sign yourself; standalone in-process <code>llama.cpp</code> inference is coming in a later release.",
+    "plt.note": "<strong>About mobile:</strong> Android is already a complete on-device inference setup — the engine is inside the APK, no external environment needed. Since 2.1.0, iOS / iPadOS and HarmonyOS NEXT ship unsigned native shell packages (<code>.ipa</code> / <code>.hap</code>) that you sign yourself; standalone in-process <code>llama.cpp</code> inference is coming in a later release.",
 
     "ins.h2": "Three steps, five minutes",
     "ins.p": "On Android you only install the APK and import a GGUF model. On desktop and web, prepare a llama-server first and then open the app to pick a model. Model files never enter git — hundreds of megabytes to several gigabytes of binary do not belong in version control.",
@@ -1258,8 +1267,8 @@ function applyLang(lang) {
   });
   var meta = document.querySelector('meta[name="description"]');
   if (meta) meta.setAttribute('content', lang === 'zh'
-    ? 'Termux AI Harness 2.0.0：不依赖 Termux、不需要 API Key 的本地 AI 助手。Android 内置 llama-server 引擎，支持 Windows / macOS / Linux / Web / iOS / HarmonyOS。'
-    : 'Termux AI Harness 2.0.0: a local AI assistant with no Termux dependency and no API key. Android bundles llama-server; Windows, macOS, Linux, Web, iOS and HarmonyOS builds included.');
+    ? 'Termux AI Harness 2.1.0：不依赖 Termux、不需要 API Key 的本地 AI 助手。Android 内置 llama-server 引擎，支持 Windows / macOS / Linux / Web / iOS / HarmonyOS。'
+    : 'Termux AI Harness 2.1.0: a local AI assistant with no Termux dependency and no API key. Android bundles llama-server; Windows, macOS, Linux, Web, iOS and HarmonyOS builds included.');
   var t = document.getElementById('lsTime');
   if (t && t.dataset.raw) paintStatsTime(t);
   try { localStorage.setItem('tah-lang', lang); } catch (e) {}

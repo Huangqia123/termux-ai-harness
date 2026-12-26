@@ -32,7 +32,7 @@
 
 ---
 
-> **صدر الإصدار v2.0.0 (2026-12-20)**: يضيف حزم iOS / iPadOS غير الموقّعة `.ipa` وحزم HarmonyOS NEXT غير الموقّعة `.hap` (يلزم التوقيع اليدوي)، مع ترقية Android / Linux / Windows / macOS إلى 2.0.0. تغلّف حزم الجوال حاليًا واجهة الويب المدمجة؛ وسيأتي استدلال `llama.cpp` المستقل داخل العملية في إصدار لاحق.<br>التنزيل: [Releases v2.0.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.0.0) · المجاميع الاختبارية: [SHA256SUMS-2.0.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/SHA256SUMS-2.0.0.txt)
+> **صدر الإصدار v2.1.0 (2026-12-26)**: أُعيد بناء عميلَي CLI ‏`termuxai` و`termuxai-harness` وبوابة الرموز السحابية `taih-gateway` بلغة Rust وتُوزَّع كملفات ثنائية مستقلة دون Bash + curl + jq أو Python؛ مع ترقية Android / سطح المكتب / iOS / HarmonyOS إلى 2.1.0.<br>التنزيل: [Releases v2.1.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.0) · المجاميع الاختبارية: [SHA256SUMS-2.1.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/SHA256SUMS-2.1.0.txt)
 
 ## نظرة عامة على المشروع 🧊
 
@@ -165,6 +165,7 @@ termux-ai-harness/
 │   ├── web/             # واجهة الويب
 │   ├── manual/          # دليل صيني من 20 صفحة
 │   └── backup/          # موقع احتياطي
+├── rust/                # Rust core: termuxai / termuxai-harness / taih-gateway (2.1.0+)
 ├── bin/                 # مشغّلات termuxai / termuxai-harness
 ├── windows/             # سكربتات PowerShell للتثبيت والتشغيل
 ├── install.sh           # مثبّت Termux / Linux

@@ -3,16 +3,19 @@
 平板只做客户端，模型跑在一台性能更好的机器上。这一层由三部分组成：
 
 ```
-平板 App  ──https──▶  公网隧道  ──▶  gateway.py (8766)  ──▶  ollama (11434)
+平板 App  ──https──▶  公网隧道  ──▶  taih-gateway (8766)  ──▶  ollama (11434)
 ```
 
 ## 组成
 
 | 文件 | 作用 |
 | --- | --- |
-| `gateway.py` | 纯标准库令牌网关。强制 `X-Exam-Token`，CORS 全开，SSE 流式转发，body 上限 128KB、`max_tokens` 上限 800 |
-| `启动.sh` | Linux 一键起 Ollama + 网关 + 隧道，打印当次公网地址和令牌 |
+| `taih-gateway`（Rust，见 `rust/src/gateway.rs`） | 2.1.0 起的默认令牌网关。强制 `X-Exam-Token`，CORS 全开，SSE 流式转发，body 上限 128KB、`max_tokens` 上限 800；不支持 TLS，公网请走隧道 |
+| `gateway.py` | 旧版纯标准库令牌网关，仅作未安装 Rust 二进制时的后备 |
+| `启动.sh` | Linux 一键起 Ollama + 网关 + 隧道，优先用 `taih-gateway`，打印当次公网地址和令牌 |
 | `隧道看门狗.sh` | 每 30 秒巡检隧道，连续 3 次失败才重开，新地址写入 `当前地址.txt` |
+
+构建 Rust 网关：`cargo build --release --bin taih-gateway`，产物在 `target/release/taih-gateway`；也可用 `install.sh` 安装到 PATH。
 
 ## 快速开始（Linux）
 

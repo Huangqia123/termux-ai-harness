@@ -30,7 +30,7 @@
 
 ---
 
-> **v2.0.0 已发布（2026-12-20）**：新增 iOS / iPadOS 未签名 `.ipa` 与 HarmonyOS NEXT 未签名 `.hap`，均需手动签名后安装；Android / Linux / Windows / macOS 同步升级。当前移动端为内置网页外壳，独立 `llama.cpp` 进程内推理将在后续版本接入。<br>下载：[Releases v2.0.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.0.0) · 校验：[SHA256SUMS-2.0.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/SHA256SUMS-2.0.0.txt)
+> **v2.1.0 已发布（2026-12-26）**：CLI 客户端 `termuxai` / `termuxai-harness` 与云端令牌网关 `taih-gateway` 全面改用 Rust 重构，发布为单文件二进制，不再依赖 Bash + curl + jq 或 Python；Android / 桌面端 / iOS / HarmonyOS 同步升至 2.1.0。<br>下载：[Releases v2.1.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.0) · 校验：[SHA256SUMS-2.1.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/SHA256SUMS-2.1.0.txt)
 
 ## 项目概述 🧊
 
@@ -138,8 +138,8 @@ AppImage / zip / APK 直接打开即可。应用会自己扫模型、自己拉 `
 ```bash
 git clone https://github.com/Huangqia123/termux-ai-harness.git
 cd termux-ai-harness
-./install.sh          # 装 termuxai / termuxai-harness 到 ~/.local/bin
-termuxai              # 起引擎 + 进对话
+./install.sh          # 构建并安装 Rust 版 termuxai / termuxai-harness / taih-gateway
+termuxai              # 连接本地 llama-server 进入对话
 ```
 
 ## 🧩 模型档位
@@ -163,6 +163,7 @@ termux-ai-harness/
 │   ├── web/             # 网页版 UI
 │   ├── manual/          # 20 页中文手册
 │   └── backup/          # 备用站
+├── rust/                # Rust core: termuxai / termuxai-harness / taih-gateway (2.1.0+)
 ├── bin/                 # termuxai / termuxai-harness 启动器
 ├── windows/             # PowerShell 安装与启动脚本
 ├── install.sh           # Termux / Linux 安装脚本
@@ -180,6 +181,10 @@ npm run dist
 
 # Android（需要 android-sdk build-tools 34 + JDK）
 cd android && cat BUILD.md
+
+# Rust CLI 与云端网关（需要 Rust 工具链）
+cargo build --release
+cargo test --offline
 ```
 
 桌面端三平台产物由 `electron-builder` 产出（`app/dist-app/`）；Android 走 `aapt2 → d8 → zipalign → apksigner`，**签名必须沿用 `android/signing/termux-ai-harness.keystore`**，换 key 会导致老用户无法覆盖安装。

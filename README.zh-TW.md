@@ -30,7 +30,7 @@
 
 ---
 
-> **v2.0.0 已發佈（2026-12-20）**：新增 iOS / iPadOS 未簽名 `.ipa` 與 HarmonyOS NEXT 未簽名 `.hap`，均需手動簽名後安裝；Android / Linux / Windows / macOS 同步升級。目前行動端為內建網頁外殼，獨立 `llama.cpp` 行程內推理將在後續版本接入。<br>下載：[Releases v2.0.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.0.0) · 校驗：[SHA256SUMS-2.0.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/SHA256SUMS-2.0.0.txt)
+> **v2.1.0 已發佈（2026-12-26）**：CLI 用戶端 `termuxai` / `termuxai-harness` 與雲端權杖閘道 `taih-gateway` 全面改用 Rust 重構，發佈為單檔二進位，不再依賴 Bash + curl + jq 或 Python；Android / 桌面端 / iOS / HarmonyOS 同步升至 2.1.0。<br>下載：[Releases v2.1.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.0) · 校驗：[SHA256SUMS-2.1.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/SHA256SUMS-2.1.0.txt)
 
 ## 專案概述 🧊
 
@@ -163,6 +163,7 @@ termux-ai-harness/
 │   ├── web/             # 網頁版 UI
 │   ├── manual/          # 20 頁中文手冊
 │   └── backup/          # 備用站
+├── rust/                # Rust core: termuxai / termuxai-harness / taih-gateway (2.1.0+)
 ├── bin/                 # termuxai / termuxai-harness 啟動器
 ├── windows/             # PowerShell 安裝與啟動指令碼
 ├── install.sh           # Termux / Linux 安裝指令碼

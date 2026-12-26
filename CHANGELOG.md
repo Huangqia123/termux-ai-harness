@@ -1,5 +1,20 @@
 # Changelog
 
+## v2.1.0 - 2026-12-26
+
+**Termux AI Harness 2.1.0 · Rust 重构版。** CLI 客户端与云端令牌网关从 Bash + curl + jq / Python 重写为 Rust，发布为单文件二进制；桌面端、Android、iOS、HarmonyOS 同步升至 2.1.0。
+
+- 新增 Rust workspace（根 `Cargo.toml` + `rust/`，包名 `termux-ai-harness`，版本 2.1.0），仅依赖 `serde` 与 `serde_json`，离线可编译
+- 新增 `termuxai`（聊天 REPL，支持 `/clear`、`/exit`、`--once`、`--api-url`、`--model`）与 `termuxai-harness`（人机回环 agent，`TEXT:` / `CMD:` 协议解析、多行命令合并、危险命令拦截、`y/N` 确认、失败回灌重试）
+- 新增 `taih-gateway`（重写 `cloud/gateway.py`）：令牌鉴权（`X-Exam-Token` / `Bearer` / `?token=`）、CORS、`/health`、`/v1/models`、`/v1/chat/completions`、Ollama 上游 SSE 流式转发、body 128KB 与 `max_tokens` 上限
+- 内置 HTTP/1.1 客户端（`http.rs`），支持 Content-Length、chunked 与 EOF 三种响应 framing，不引入 reqwest/tokio 等重型依赖
+- `bin/termuxai`、`bin/termuxai-harness` 改为 Rust 二进制的薄启动脚本；`install.sh` 改为用 cargo 构建并安装三个二进制（Termux 缺 Rust 时自动 `pkg install rust`）
+- `cloud/启动.sh` 优先启动 `taih-gateway`，未安装 Rust 二进制时回退 `gateway.py`
+- 新增 11 个单元测试并通过；端到端验证聊天、agent 确认/拦截、网关鉴权与 SSE 流式转发
+- Android `versionCode` 2100000 / `versionName` 2.1.0；Electron 2.1.0；iOS Build 210 / 2.1.0；HarmonyOS versionCode 2100000 / versionName 2.1.0
+- 官网、备用站、使用手册与 7 种语言 README 同步更新 2.1.0 与 Rust 说明
+- 清理：移除 2.0.0 加入的抖音宣传片生成器与 README 视频引用（上一提交 `e61b95f`）
+
 ## v2.0.0 - 2026-12-20
 
 **Termux AI Harness 2.0.0 · 移动端扩展版。** 在 1.8.7 的全平台桌面/Android 版本之上，新增 iOS / iPadOS 与 HarmonyOS NEXT 的未签名安装包。

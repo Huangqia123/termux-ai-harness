@@ -3,7 +3,7 @@
 # 会话/环境重置后重新跑一遍，会自动打印新的接口地址和令牌。
 set -u
 BASE=/home/user/cloudpc
-GW="/home/user/Doubao/chats/117467409666050/云电脑"
+GW="${GW_DIR:-$(cd "$(dirname "$0")" && pwd)}"
 TOKF="$GW/gateway_token.txt"
 
 log(){ printf '[%s] %s\n' "$(date +%H:%M:%S)" "$*"; }
@@ -32,7 +32,19 @@ if ss -ltn 2>/dev/null | grep -q ':8766'; then
   log "网关已在跑 (8766)"
 else
   log "启动网关 8766 …"
-  setsid python3 "$GW/gateway.py" > "$GW/gateway.log" 2>&1 < /dev/null &
+  GW_BIN="${TAIH_GATEWAY_BIN:-}"
+  if [ -z "$GW_BIN" ]; then
+    for cand in "$GW/taih-gateway" "$(dirname "$0")/../target/release/taih-gateway" "/home/user/Doubao/chats/117467409666050/termux-ai-harness/target/release/taih-gateway"; do
+      [ -x "$cand" ] && { GW_BIN="$cand"; break; }
+    done
+  fi
+  if [ -n "$GW_BIN" ] && [ -x "$GW_BIN" ]; then
+    log "gateway engine: Rust ($GW_BIN)"
+    setsid "$GW_BIN" --port 8766 --token-file "$TOKF" > "$GW/gateway.log" 2>&1 < /dev/null &
+  else
+    log "gateway engine: Python fallback"
+    setsid python3 "$GW/gateway.py" > "$GW/gateway.log" 2>&1 < /dev/null &
+  fi
   for i in $(seq 1 15); do sleep 1; ss -ltn 2>/dev/null | grep -q ':8766' && break; done
 fi
 TOKEN=$(cat "$TOKF" 2>/dev/null || echo "")

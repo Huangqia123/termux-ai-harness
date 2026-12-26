@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Installer for Termux AI / Termux AI Harness on Termux, Linux and macOS.
+# Installer for Termux AI / Termux AI Harness 2.1.0 (Rust) on Termux, Linux and macOS.
 #
 # Usage:
 #   bash install.sh              # user install: ~/.local/bin (Linux/macOS)
@@ -41,26 +41,36 @@ fi
 info "platform: $PLATFORM"
 info "target:   $BIN_DIR"
 
-info "checking dependencies"
-for dep in curl jq; do
-    if ! command -v "$dep" >/dev/null 2>&1; then
-        if [ "$PLATFORM" = "termux" ]; then
-            warn "$dep missing, installing with pkg"
-            pkg install -y "$dep"
-        else
-            fail "$dep missing. Install it first (apt/dnf/pacman/brew install $dep)."
-        fi
+ensure_cargo() {
+    if command -v cargo >/dev/null 2>&1; then
+        return 0
     fi
-done
+    if [ -x "$HOME/.cargo/bin/cargo" ]; then
+        export PATH="$HOME/.cargo/bin:$PATH"
+        return 0
+    fi
+    if [ "$PLATFORM" = "termux" ]; then
+        warn "cargo missing, installing Rust with pkg (this can take a while)"
+        pkg install -y rust
+    else
+        fail "cargo missing. Install Rust first: https://rustup.rs (or apt/dnf/pacman/brew install rust)"
+    fi
+}
+ensure_cargo
 
 mkdir -p "$BIN_DIR" 2>/dev/null || true
 if [ ! -w "$BIN_DIR" ]; then
     fail "no write permission on $BIN_DIR, run with sudo or use --system"
 fi
 
-info "installing binaries"
-for f in termuxai termuxai-harness; do
-    install -m 755 "$SRC_DIR/bin/$f" "$BIN_DIR/$f"
+info "building Rust binaries (release)"
+cargo build --release --manifest-path "$SRC_DIR/Cargo.toml" \
+    --bin termuxai --bin termuxai-harness --bin taih-gateway
+
+BIN_SRC="${CARGO_TARGET_DIR:-$SRC_DIR/target}/release"
+info "installing binaries to $BIN_DIR"
+for f in termuxai termuxai-harness taih-gateway; do
+    install -m 755 "$BIN_SRC/$f" "$BIN_DIR/$f"
     info "installed $f"
 done
 
@@ -77,3 +87,4 @@ printf '  llama-server -m ./your-model.gguf -c 1024 --port 8080\n\n'
 printf 'Then run:\n'
 printf '  termuxai            # offline chat\n'
 printf '  termuxai-harness    # shell agent\n'
+printf '  taih-gateway        # token gateway for a remote Ollama/llama-server\n'

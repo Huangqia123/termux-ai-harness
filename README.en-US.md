@@ -30,7 +30,7 @@ Local llama.cpp inference · zero API keys · works without a network
 
 ---
 
-> **v2.0.0 is out (2026-12-20)**: adds unsigned iOS / iPadOS `.ipa` and HarmonyOS NEXT `.hap` builds (manual signing required), with Android / Linux / Windows / macOS upgraded to 2.0.0. The mobile packages currently wrap the built-in web UI; standalone in-process `llama.cpp` inference is coming in a later release.<br>Download: [Releases v2.0.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.0.0) · Checksums: [SHA256SUMS-2.0.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.0.0/SHA256SUMS-2.0.0.txt)
+> **v2.1.0 is out (2026-12-26)**: the CLI clients `termuxai` and `termuxai-harness`, plus the cloud token gateway `taih-gateway`, are rebuilt in Rust and shipped as single-file binaries with no Bash + curl + jq or Python runtime; Android / desktop / iOS / HarmonyOS are bumped to 2.1.0.<br>Download: [Releases v2.1.0](https://github.com/Huangqia123/termux-ai-harness/releases/tag/v2.1.0) · Checksums: [SHA256SUMS-2.1.0.txt](https://github.com/Huangqia123/termux-ai-harness/releases/download/v2.1.0/SHA256SUMS-2.1.0.txt)
 
 ## Project Overview 🧊
 
@@ -138,8 +138,8 @@ Open the AppImage / zip / APK directly. The app scans for models and locates `ll
 ```bash
 git clone https://github.com/Huangqia123/termux-ai-harness.git
 cd termux-ai-harness
-./install.sh          # install termuxai / termuxai-harness into ~/.local/bin
-termuxai              # start the engine and open the chat
+./install.sh          # build and install Rust termuxai / termuxai-harness / taih-gateway
+termuxai              # connect to the local llama-server and chat
 ```
 
 ## 🧩 Model Tiers
@@ -163,6 +163,7 @@ termux-ai-harness/
 │   ├── web/             # Web UI
 │   ├── manual/          # 20-page Chinese manual
 │   └── backup/          # Backup site
+├── rust/                # Rust core: termuxai / termuxai-harness / taih-gateway (2.1.0+)
 ├── bin/                 # termuxai / termuxai-harness launchers
 ├── windows/             # PowerShell install and launch scripts
 ├── install.sh           # Termux / Linux installer
@@ -180,6 +181,10 @@ npm run dist
 
 # Android (requires android-sdk build-tools 34 + JDK)
 cd android && cat BUILD.md
+
+# Rust CLI and cloud gateway (requires Rust toolchain)
+cargo build --release
+cargo test --offline
 ```
 
 Desktop builds for all three platforms are produced by `electron-builder` (`app/dist-app/`); Android goes through `aapt2 → d8 → zipalign → apksigner`. **Signing must keep using `android/signing/termux-ai-harness.keystore`** — changing the key prevents existing users from installing an upgrade.

@@ -1,6 +1,6 @@
 import { webview } from '@kit.ArkWeb';
 
-/// 2.0.0 HarmonyOS NEXT 外壳：先承载内置网页界面，后续通过 NAPI 接入 llama.cpp 进程内推理。
+/// 2.1.0 HarmonyOS NEXT 外壳：先承载内置网页界面，后续通过 NAPI 接入 llama.cpp 进程内推理。
 @Entry
 @Component
 struct Index {
